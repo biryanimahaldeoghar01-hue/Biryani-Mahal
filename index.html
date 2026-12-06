@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -1112,7 +1112,6 @@
         </div>
         <div>
           <h4 class="font-display text-xl font-extrabold text-royal-950">Admin Login • Biryani Mahal (देवघर)</h4>
-          <p class="text-xs text-stone-500 mt-1">सभी ऑर्डर, टेबल बुकिंग और मैसेज देखने व एडिट करने के लिए Admin ID और Password डालें</p>
         </div>
         <div class="max-w-sm mx-auto space-y-2.5 text-left">
           <div>
@@ -1120,7 +1119,7 @@
             <input
               type="text"
               id="admin-user-input"
-              placeholder="Enter admin username (suraj)"
+              autocomplete="username"
               onkeydown="if(event.key==='Enter') verifyAdminCredentials()"
               class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-stone-300 focus:border-royal-900 outline-none text-sm font-medium"
             />
@@ -1130,7 +1129,8 @@
             <input
               type="password"
               id="admin-pass-input"
-              placeholder="Enter password (8065)"
+              autocomplete="current-password"
+              aria-label="Admin Password"
               onkeydown="if(event.key==='Enter') verifyAdminCredentials()"
               class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-stone-300 focus:border-royal-900 outline-none text-sm font-bold tracking-widest"
             />
@@ -1139,9 +1139,6 @@
             <i class="fa-solid fa-right-to-bracket"></i> Login to Admin Dashboard
           </button>
         </div>
-        <p class="text-[11px] text-stone-400">
-          Authorized Admin Access Only • देवघर
-        </p>
       </div>
 
       <!-- Mobile Number Lookup Bar -->
@@ -1934,10 +1931,10 @@
 
             <!-- Update Admin Username / Password -->
             <div class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-ivory-200/80">Update Admin ID / Pass:</span>
+              <span class="text-xs text-ivory-200/80">Update Admin Credentials:</span>
               <div class="flex flex-wrap items-center gap-2">
-                <input id="admin-new-user-input" type="text" placeholder="New user (suraj)" class="px-2.5 py-1 rounded-lg bg-white text-royal-950 text-xs outline-none w-28" />
-                <input id="admin-new-pass-input" type="password" placeholder="New pass (8065)" class="px-2.5 py-1 rounded-lg bg-white text-royal-950 text-xs outline-none w-28" />
+                <input id="admin-new-user-input" type="text" autocomplete="off" aria-label="New Admin Username" class="px-2.5 py-1 rounded-lg bg-white text-royal-950 text-xs outline-none w-28" />
+                <input id="admin-new-pass-input" type="password" autocomplete="new-password" aria-label="New Password" class="px-2.5 py-1 rounded-lg bg-white text-royal-950 text-xs outline-none w-28" />
                 <button type="button" onclick="adminChangeCredentials()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">Save</button>
               </div>
             </div>
@@ -2516,4 +2513,3 @@
   </script>
 </body>
 </html>
-```
