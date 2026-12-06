@@ -1,380 +1,368 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biryani Mahal (बिरयानी महल) - Deoghar</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <style>
-        :root {
-            --primary: #8B0000;
-            --secondary: #D4AF37;
-            --dark: #1a1a1a;
-            --light: #fdfbf7;
-            --veg: #1e7e34;
-            --nonveg: #c82333;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biryani Mahal – Royal Biryani, Indian &amp; Chinese Restaurant, Deoghar</title>
+<meta name="description" content="Biryani Mahal Deoghar: Dum Biryani, Indian main course, tandoor, Chinese &amp; rolls. Online order, table booking, call 99340 02286.">
+<meta name="theme-color" content="#8b1e2d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Biryani Mahal","telephone":"+91-99340-02286","servesCuisine":["Biryani","Indian","Chinese"],"address":{"@type":"PostalAddress","streetAddress":"Kunda Bypass Road, Near Ritu Ceramics, Ganga Nagar, Hathgarh","addressLocality":"Deoghar","addressRegion":"Jharkhand","postalCode":"814143","addressCountry":"IN"}}</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff8ee;--card:#fff;--tx:#2b1a14;--mu:#7a6358;--pri:#8b1e2d;--gold:#c8962e;--bd:#ecdcc6;--ok:#2e7d32;--wa:#1faa55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1110;--card:#261917;--tx:#f6e9dc;--mu:#b9a394;--pri:#e0566a;--gold:#e2b04a;--bd:#3a2a26}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1110;--card:#261917;--tx:#f6e9dc;--mu:#b9a394;--pri:#e0566a;--gold:#e2b04a;--bd:#3a2a26}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:80px}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--pri);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri);z-index:30}
+header b{font-size:18px;letter-spacing:.3px;flex:1}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:19}
+nav a{white-space:nowrap;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:14px;border:1px solid var(--bd)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:600 15px inherit;background:var(--pri);color:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.btn.g{background:var(--gold);color:#2b1a14}.btn.w{background:var(--wa)}.btn.o{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}.btn.s{padding:6px 12px;font-size:13px}
+header .btn{padding:7px 12px;font-size:14px}
+.hero{padding:34px 18px;text-align:center;background:linear-gradient(160deg,#5d0f1c,#8b1e2d 60%,#b3532a);color:#fff}
+.hero h1{margin:4px 0;font-size:34px}.hero p{margin:6px 0 18px;opacity:.92}
+.hero .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tag{font-size:12px;letter-spacing:2px;color:#f5d58a}
+section{max-width:900px;margin:0 auto;padding:26px 14px}
+h2{margin:0 0 12px;color:var(--pri);font-size:24px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:18px;padding:5px 12px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 10px}
+label{font-size:13px;color:var(--mu)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--bd)}
+.item:last-child{border:0}
+.dot{display:inline-block;width:12px;height:12px;border:2px solid var(--ok);border-radius:3px;margin-right:6px;position:relative;vertical-align:-1px}
+.dot:after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--ok)}
+.dot.nv{border-color:#b71c1c}.dot.nv:after{background:#b71c1c}
+.pr{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pb{border:1.5px solid var(--pri);color:var(--pri);background:transparent;border-radius:8px;padding:5px 9px;font:600 13px inherit;cursor:pointer}
+.pb:active{background:var(--pri);color:#fff}
+.bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:8px}
+.bar .btn{flex:1;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 90px}
+.ov.on{display:block}.ov .in{max-width:640px;margin:0 auto;background:var(--bg);border-radius:16px;padding:16px}
+.st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;background:var(--gold);color:#2b1a14}
+.st.Delivered,.st.Confirmed,.st.Resolved{background:var(--ok);color:#fff}.st.Cancelled{background:#b71c1c;color:#fff}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.steps span{font-size:12px;padding:3px 8px;border-radius:10px;border:1px solid var(--bd);color:var(--mu)}.steps .d{background:var(--ok);color:#fff;border-color:var(--ok)}
+.m{color:var(--mu);font-size:14px}.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:10px 0}
+details{border-bottom:1px solid var(--bd);padding:10px 0}summary{font-weight:600;cursor:pointer}
+footer{background:#2b1a14;color:#f6e9dc;padding:24px 16px;text-align:center;font-size:14px}
+footer a{color:#f5d58a}
+#toast{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 18px;border-radius:20px;z-index:60;display:none}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+h1,h2,.serif{font-family:Georgia,"Times New Roman",serif}
+section h2{font-size:30px;text-align:center;margin-bottom:4px}
+.sub2{text-align:center;color:var(--mu);margin:0 0 20px}
+.hero{position:relative;overflow:hidden;padding:60px 18px 76px;background:radial-gradient(circle at 15% 10%,rgba(226,176,74,.28),transparent 40%),radial-gradient(circle at 90% 90%,rgba(255,255,255,.08),transparent 35%),linear-gradient(160deg,#45091a,#8b1e2d 55%,#b3532a)}
+.hero h1{font-size:clamp(34px,9vw,58px);line-height:1.1;margin:8px 0}
+.hero .hi{font-size:clamp(18px,4.5vw,24px);color:#f5d58a;margin:0}
+.hero .big{font-size:60px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:900px;margin:-38px auto 0;padding:0 14px;position:relative;z-index:2}
+.stats div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 4px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.14);font-size:12px;color:var(--mu)}
+.stats b{display:block;color:var(--pri);font-size:20px;font-family:Georgia,serif}
+.dishes,.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.dish{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.dish .pic{height:112px;display:flex;align-items:center;justify-content:center;font-size:54px;background:linear-gradient(135deg,#f6d9a6,#e8a057)}
+.dish .bd{padding:12px 14px 14px}.dish h3{margin:0 0 2px;font-size:17px}.dish p{margin:0 0 10px;font-size:13px;color:var(--mu)}
+.dish .row2{display:flex;gap:8px}.dish .row2 .btn{flex:1;padding:8px 4px;font-size:13px}
+.badge{display:inline-block;background:var(--gold);color:#2b1a14;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;margin-bottom:6px}
+.feat .card{text-align:center;margin:0}.feat .ic{font-size:32px}.feat b{display:block;margin:4px 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
+.how .card{position:relative;padding-top:30px;margin:0;counter-increment:s}
+.how .card:before{content:counter(s);position:absolute;top:-14px;left:14px;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.band{background:linear-gradient(160deg,#45091a,#8b1e2d);color:#fff;padding:34px 14px;text-align:center}
+.band h2{color:#f5d58a}.band .btn{margin:4px}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+@media(max-width:480px){.stats b{font-size:17px}.hours{grid-template-columns:1fr}}
 
-        body {
-            background-color: var(--light);
-            color: #333;
-        }
+/* ===== v4 attractive design ===== */
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-shadow:0 2px 12px rgba(0,0,0,.45);background:linear-gradient(rgba(40,5,15,.80),rgba(110,25,30,.62)),var(--himg,none),linear-gradient(160deg,#45091a,#8b1e2d 55%,#b3532a);background-size:cover;background-position:center}
+.hero .big{font-size:64px;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.hero .btn{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ticker{background:#2b0a12;color:#f5d58a;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:600;padding:7px 0}
+.ticker span{display:inline-block;padding-left:100%;animation:tk 26s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+section h2:after{content:"";display:block;width:64px;height:3px;border-radius:3px;margin:8px auto 0;background:linear-gradient(90deg,var(--gold),var(--pri))}
+.pic{position:relative;height:170px!important;overflow:hidden}
+.pic img,.simg img,.gal figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish:hover .pic img,.gal figure:hover img{transform:scale(1.08)}
+.dish{transition:transform .3s,box-shadow .3s}.dish:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.18)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.simg{position:relative;min-height:280px;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:70px;background:linear-gradient(135deg,#f6d9a6,#e8a057);box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.story h2{text-align:left}.story h2:after{margin-left:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gal figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#f6d9a6,#e8a057);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 10px 8px;color:#fff;font-size:12px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:24;display:flex;flex-direction:column;gap:10px}
+.fab a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);color:#fff}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:640px){.story{grid-template-columns:1fr}.story h2{text-align:center}.story h2:after{margin-left:auto}.hero{min-height:80vh}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ticker span,.hero .big{animation:none}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<header><b>🍛 Biryani Mahal</b><a class="btn g" href="tel:+919934002286">📞 Call</a><button class="btn" style="background:#000" onclick="openAdmin()">Admin</button></header>
+<nav><a href="#special">Specials</a><a href="#menu">Menu</a><a href="#offers">Offers</a><a href="#gallery">Gallery</a><a href="#book">Table Booking</a><a href="#track">Order Status</a><a href="#support">Support</a><a href="#contact">Contact</a></nav>
 
-        /* Header & Navigation */
-        header {
-            background: var(--dark);
-            color: white;
-            padding: 12px 4%;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            border-bottom: 3px solid var(--secondary);
-        }
+<div class="hero" id="hero">
+<p class="big">🍛</p>
+<div class="tag">ROYAL BIRYANI • INDIAN CUISINE • CHINESE CORNER</div>
+<h1>बिरयानी महल</h1>
+<p class="hi">शाही स्वाद, घर जैसा एहसास</p>
+<p style="max-width:560px;margin:10px auto 6px;opacity:.92">Freshly prepared &amp; served hot — Dum Biryani, Indian gravies, Tandoor breads, Chinese &amp; Rolls. Hathgarh, Deoghar.</p>
+<p id="openNow" style="font-weight:700"></p>
+<div class="row"><a class="btn g" href="#menu">🛒 Order Online</a><a class="btn w" href="https://wa.me/919934002286?text=Hello%20Biryani%20Mahal" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" style="color:#fff;border-color:#fff" href="#book">Book a Table</a></div>
+</div>
+<div class="stats"><div><b>50+</b>Dishes</div><div><b>Free</b>Raita &amp; Salan</div><div><b>Veg</b>+ Non-Veg</div><div><b>11–11</b>Roz khula</div></div>
 
-        .logo h1 {
-            color: var(--secondary);
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-        }
+<div class="ticker"><span>🎁 Har biryani ke saath Free Raita &amp; Salan &nbsp;•&nbsp; 🏷️ Code MAHAL10: ₹999+ par 10% off &nbsp;•&nbsp; 🛵 Home Delivery &nbsp;•&nbsp; 🪑 Online Table Booking &nbsp;•&nbsp; 🍲 Bulk &amp; Party Orders: 99340 02286</span></div>
+<section id="story"><div class="story"><div class="simg" data-img="story" data-alt="Biryani Mahal">🍽️</div><div><h2>Shahi Swaad, Ghar Jaisa Ehsaas</h2><p>Biryani Mahal mein dum biryani, tandoor, Indian gravies aur Chinese corner — sab ek hi jagah. Har order freshly prepared aur garam serve hota hai.</p><p class="m">📍 Kunda Bypass Road, Hathgarh, Deoghar &nbsp;•&nbsp; Prop.: Suraj Kumar</p><a class="btn" href="#menu">Menu dekhein</a></div></div></section>
 
-        .logo p {
-            font-size: 0.75rem;
-            color: #ddd;
-        }
+<section id="special">
+<h2>Signature Dishes</h2><p class="sub2">Sabse zyada pasand kiye jaane wale — ek tap mein cart mein</p>
+<div class="dishes">
+<div class="dish"><div class="pic" data-img="mutton" data-alt="Dum Mutton Biryani">🍖</div><div class="bd"><span class="badge">Bestseller</span><h3>Dum Mutton Biryani</h3><p>Dum par pakka tender mutton, Raita &amp; Salan ke saath</p><div class="row2"><button class="btn o" onclick="quick('Dum Mutton Biryani','Half',180)">Half ₹180</button><button class="btn" onclick="quick('Dum Mutton Biryani','Full',320)">Full ₹320</button></div></div></div>
+<div class="dish"><div class="pic" data-img="chicken" data-alt="Chicken Dum Biryani">🍗</div><div class="bd"><span class="badge">Most Ordered</span><h3>Chicken Dum Biryani</h3><p>Hyderabadi style, khushboodar masale</p><div class="row2"><button class="btn o" onclick="quick('Chicken Dum Biryani','Half',130)">Half ₹130</button><button class="btn" onclick="quick('Chicken Dum Biryani','Full',230)">Full ₹230</button></div></div></div>
+<div class="dish"><div class="pic" data-img="paneer" data-alt="Paneer Tikka Biryani">🧀</div><div class="bd"><span class="badge">Pure Veg</span><h3>Paneer Tikka Biryani</h3><p>Tandoori paneer aur dum rice</p><div class="row2"><button class="btn o" onclick="quick('Paneer Tikka Biryani','Half',120)">Half ₹120</button><button class="btn" onclick="quick('Paneer Tikka Biryani','Full',210)">Full ₹210</button></div></div></div>
+<div class="dish"><div class="pic" data-img="handi" data-alt="Mutton Handi">🍲</div><div class="bd"><span class="badge">Desi Special</span><h3>Mutton Handi / Dehati</h3><p>Handi style masaledar gravy, naan ya roti ke saath best</p><div class="row2"><button class="btn o" onclick="quick('Mutton Handi / Dehati Mutton','Half',220)">Half ₹220</button><button class="btn" onclick="quick('Mutton Handi / Dehati Mutton','Full',400)">Full ₹400</button></div></div></div>
+</div></section>
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+<section id="why">
+<h2>Biryani Mahal kyun?</h2><p class="sub2">Swaad, safai aur bharpoor quantity</p>
+<div class="feat">
+<div class="card"><div class="ic">🔥</div><b>Garam &amp; Fresh</b><span class="m">Order par freshly prepared aur hot serve</span></div>
+<div class="card"><div class="ic">🥗</div><b>Free Raita &amp; Salan</b><span class="m">Har biryani ke saath bilkul free</span></div>
+<div class="card"><div class="ic">🌿</div><b>Veg + Non-Veg</b><span class="m">Poore parivar ke liye har tarah ka khana</span></div>
+<div class="card"><div class="ic">🎉</div><b>Party &amp; Bulk</b><span class="m">Birthday, office aur shaadi ke order</span></div>
+</div></section>
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: 0.3s;
-        }
+<section id="how">
+<h2>Order kaise karein?</h2><p class="sub2">Sirf 3 aasan steps</p>
+<div class="how">
+<div class="card"><b>Menu se dish chunein</b><p class="m">Half ya Full ka button dabayein, dish cart mein aa jayegi.</p></div>
+<div class="card"><b>Cart mein details bharein</b><p class="m">Naam, mobile, address aur coupon (agar ho) daalein.</p></div>
+<div class="card"><b>Order Place karein</b><p class="m">Order ID milegi aur WhatsApp par confirmation bhej sakte hain.</p></div>
+</div></section>
 
-        nav a:hover {
-            color: var(--secondary);
-        }
+<section id="menu">
+<h2>Menu</h2>
+<input id="q" placeholder="🔍 Dish search karein…" oninput="drawMenu()">
+<div class="chips" id="cats"></div>
+<div class="chips"><button class="chip on" data-f="all">Sab</button><button class="chip" data-f="v"><span class="dot"></span>Veg</button><button class="chip" data-f="n"><span class="dot nv"></span>Non-Veg</button></div>
+<div id="menuList"></div>
+<p class="m">* Sabhi biryani ke saath Raita &amp; Salan free. Prices ₹ mein.</p>
+</section>
 
-        .btn-admin {
-            background: transparent;
-            border: 1px solid var(--secondary);
-            color: var(--secondary);
-            padding: 6px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
+<section id="offers">
+<h2>Offers</h2>
+<div class="g2"><div class="card"><b>🎁 Free Raita &amp; Salan</b><p class="m">Har biryani ke saath bilkul free.</p></div>
+<div class="card"><b>🏷️ Code: MAHAL10</b><p class="m">₹999+ ke order par 10% off. Cart mein code daalein.</p></div></div>
+<div class="card"><b>🍲 Bulk / Party Order</b><p class="m">Birthday, office party ya shaadi ke liye advance order dein.</p><a class="btn w s" href="https://wa.me/919934002286?text=Bulk%20order%20ki%20jankari%20chahiye" target="_blank" rel="noopener">WhatsApp par puchhein</a></div>
+</section>
 
-        .btn-admin:hover {
-            background: var(--secondary);
-            color: var(--dark);
-        }
+<section id="gallery">
+<h2>Food Gallery</h2><p class="sub2">Dum biryani se tandoor aur Chinese tak</p>
+<div class="gal">
+<figure data-img="g1" data-alt="Dum Biryani"><figcaption>Royal Dum Biryani</figcaption></figure>
+<figure data-img="g2" data-alt="Tandoori"><figcaption>Tandoori Platter</figcaption></figure>
+<figure data-img="g3" data-alt="Butter Chicken"><figcaption>Butter Chicken &amp; Naan</figcaption></figure>
+<figure data-img="g4" data-alt="Noodles"><figcaption>Hakka Noodles</figcaption></figure>
+<figure data-img="g5" data-alt="Paneer"><figcaption>Paneer Masala</figcaption></figure>
+<figure data-img="g6" data-alt="Family dining"><figcaption>Family Dining</figcaption></figure>
+</div></section>
 
-        .cart-btn {
-            cursor: pointer;
-            background: var(--primary);
-            border: 1px solid var(--secondary);
-            padding: 7px 14px;
-            border-radius: 20px;
-            color: white;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
+<section id="book">
+<h2>Table Booking</h2>
+<div class="card">
+<div class="g2"><div><label>Naam</label><input id="bn"></div><div><label>Mobile</label><input id="bp" type="tel" inputmode="numeric" maxlength="10"></div></div>
+<div class="g2"><div><label>Date</label><input id="bd" type="date"></div><div><label>Time</label><input id="bt" type="time" value="19:00"></div></div>
+<div class="g2"><div><label>Guests</label><select id="bg"></select></div><div><label>Note (optional)</label><input id="bnote" placeholder="Birthday, family…"></div></div>
+<button class="btn" onclick="book()">Table Book Karein</button>
+</div>
+</section>
 
-        #cart-count {
-            background: var(--secondary);
-            color: var(--dark);
-            border-radius: 50%;
-            padding: 2px 7px;
-            font-size: 0.75rem;
-            margin-left: 5px;
-            font-weight: 700;
-        }
+<section id="track">
+<h2>Order / Booking Status</h2>
+<div class="card"><label>Order ID (BM1234 / TB1234) ya Mobile number</label>
+<div style="display:flex;gap:8px"><input id="tq" placeholder="BM1234 ya 9934002286" style="margin:0"><button class="btn" onclick="track()">Check</button></div>
+<div id="tres" style="margin-top:12px"></div></div>
+</section>
 
-        /* Offer Banner */
-        .offer-banner {
-            background: linear-gradient(90deg, var(--primary), #b30000);
-            color: white;
-            text-align: center;
-            padding: 12px 15px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            border-bottom: 2px dashed var(--secondary);
-        }
+<section id="support">
+<h2>Support &amp; FAQ</h2>
+<div class="card">
+<details><summary>Delivery kitne time mein hoti hai?</summary><p class="m">Aam taur par 40–60 minute. Hathgarh / Ganga Nagar ke aas-paas delivery available.</p></details>
+<details><summary>Payment kaise karein?</summary><p class="m">Cash on Delivery ya UPI (delivery ke time).</p></details>
+<details><summary>Order cancel / badalna hai?</summary><p class="m">Jaldi se call ya WhatsApp karein: 99340 02286.</p></details>
+<details><summary>Bulk / party orders?</summary><p class="m">Haan! Call karke advance order dein.</p></details>
+</div>
+<div class="card"><b>Humein message bhejein</b>
+<div class="g2"><div><label>Naam</label><input id="sn"></div><div><label>Mobile</label><input id="sp" type="tel" inputmode="numeric" maxlength="10"></div></div>
+<label>Aapki problem / feedback</label><textarea id="sm" rows="3"></textarea>
+<button class="btn" onclick="supportMsg()">Send</button>
+<a class="btn w" href="https://wa.me/919934002286" target="_blank" rel="noopener">WhatsApp Support</a>
+<a class="btn g" href="tel:+919934002286">Call Support</a></div>
+</section>
 
-        .offer-badge {
-            background: var(--secondary);
-            color: var(--dark);
-            padding: 3px 10px;
-            border-radius: 4px;
-            margin-right: 8px;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
+<section id="contact">
+<h2>Contact</h2>
+<div class="card">
+<p>📍 Kunda Bypass Road, Near Ritu Ceramics, Ganga Nagar, Hathgarh, Deoghar – 814143</p>
+<p>📞 <a href="tel:+919934002286">99340 02286</a> &nbsp; (Prop.: Suraj Kumar)</p>
+<p>🕐 <b>Timing:</b> Roz (sabhi 7 din) 11:00 AM – 11:00 PM</p>
+<a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Biryani+Mahal+Hathgarh+Deoghar">Google Maps par dekhein</a>
+</div>
+</section>
+<div class="band"><h2>Bhook lagi hai? 🍛</h2><p>Abhi order karein ya call karein — garam biryani aapke darwaze par.</p><a class="btn g" href="#menu">Order Online</a><a class="btn w" href="https://wa.me/919934002286" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" style="color:#fff;border-color:#fff" href="tel:+919934002286">📞 Call</a></div>
+<footer>© Biryani Mahal, Deoghar • Pure Vegetarian | Non-Vegetarian<br>धन्यवाद — फिर पधारें!<br><small style="opacity:.6">Website v4</small></footer>
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
-                        url('https://unsplash.com');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            text-align: center;
-            padding: 70px 20px;
-        }
+<div class="fab"><a href="https://wa.me/919934002286?text=Namaste%20Biryani%20Mahal" target="_blank" rel="noopener" style="background:#1faa55" aria-label="WhatsApp">💬</a><a href="tel:+919934002286" style="background:#c8962e" aria-label="Call">📞</a></div>
+<div class="bar" id="cartBar" style="display:none"><button class="btn" onclick="openCart()" id="cartBtn"></button></div>
 
-        .hero h2 {
-            font-size: 2.2rem;
-            color: var(--secondary);
-            margin-bottom: 10px;
-        }
+<div class="ov" id="cartOv"><div class="in">
+<div style="display:flex;justify-content:space-between"><h2>Aapka Cart</h2><button class="chip" onclick="closeOv()">✕</button></div>
+<div id="cartList"></div>
+<div style="display:flex;gap:8px"><input id="cp" placeholder="Coupon code (MAHAL10)" style="margin:0"><button class="btn g s" onclick="applyCp()">Apply</button></div>
+<div id="cartDisc" class="m" style="color:var(--ok)"></div>
+<div class="tot"><span>Total</span><span id="cartTot"></span></div>
+<div class="g2"><div><label>Naam</label><input id="on"></div><div><label>Mobile</label><input id="op" type="tel" inputmode="numeric" maxlength="10"></div></div>
+<div class="g2"><div><label>Order type</label><select id="ot" onchange="addrToggle()"><option>Home Delivery</option><option>Pickup / Dine-in</option></select></div><div><label>Payment</label><select id="opay"><option>Cash on Delivery</option><option>UPI</option></select></div></div>
+<div id="addrBox"><label>Address</label><textarea id="oa" rows="2"></textarea></div>
+<label>Note</label><input id="onote" placeholder="Kam teekha, extra raita…">
+<button class="btn" style="width:100%" onclick="placeOrder()">Order Place Karein</button>
+</div></div>
 
-        .hero p {
-            font-size: 1.05rem;
-            margin-bottom: 25px;
-            color: #eee;
-        }
+<div class="ov" id="doneOv"><div class="in" id="doneBox"></div></div>
 
-        .hero-btns a {
-            display: inline-block;
-            padding: 12px 24px;
-            margin: 6px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-        }
+<div class="ov" id="admOv"><div class="in" style="max-width:900px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>Admin Panel</h2><button class="chip" onclick="closeOv()">✕ Close</button></div>
+<div id="admLogin"><label>Password</label><input id="apw" type="password" inputmode="numeric" placeholder="Password" onkeydown="if(event.key==='Enter')login()"><button class="btn" onclick="login()">Login</button><p id="aerr" class="m"></p></div>
+<div id="admMain" style="display:none">
+<div class="g2" id="astats"></div>
+<input id="asearch" placeholder="🔍 Naam, mobile ya ID search…" oninput="drawAdmin()">
+<div class="chips" id="atabs"></div><div class="chips" id="afil"></div><div id="alist"></div>
+<div class="card" style="margin-top:12px"><label>PIN badlein (is device ke liye)</label>
+<div style="display:flex;gap:8px"><input id="npw" type="password" inputmode="numeric" maxlength="8" placeholder="Naya PIN" style="margin:0"><button class="btn s" onclick="chPin()">Badlein</button></div></div>
+<button class="btn g s" onclick="exportCsv()">⬇ CSV Export</button> <button class="btn o s" onclick="logout()">Logout</button>
+</div></div></div>
 
-        .btn-gold {
-            background: var(--secondary);
-            color: var(--dark);
-        }
+<script>
+const PH='919934002286',PWH='5aedf48e6bd08b5c4d1633cb955a137f3303bcc3fd746736aa9970bc157c0dce';
+const h=(n,v,a,b)=>[n,v,[["Half",a],["Full",b]]],s=(n,v,p)=>[n,v,[["",p]]],o=(n,v,l)=>[n,v,l];
+const M={
+"Biryani":[h("Dum Mutton Biryani",0,180,320),h("Chicken Dum Biryani",0,130,230),h("Chicken Tikka Biryani",0,150,260),h("Paneer Tikka Biryani",1,120,210),h("Veg Dum Biryani",1,90,160),h("Egg Biryani",0,100,180)],
+"Veg Main":[h("Paneer Butter Masala",1,120,200),h("Kadhai Paneer",1,120,200),h("Matar Paneer",1,100,170),h("Shahi Paneer",1,130,210),h("Mushroom Masala",1,110,190),h("Mix Veg",1,90,150),h("Dal Tadka",1,70,120),h("Dal Makhani",1,90,160)],
+"Non-Veg Main":[h("Mutton Handi / Dehati Mutton",0,220,400),h("Mutton Curry",0,200,370),h("Chicken Masala / Dehati",0,140,250),h("Butter Chicken",0,160,280),h("Chicken Kadhai / Curry",0,140,250),h("Chicken Tikka Masala",0,170,300),o("Egg Curry",0,[["2 Pcs",70],["4 Pcs",130]])],
+"Rice":[h("Plain Steam Rice",1,50,80),h("Jeera Rice",1,65,110),h("Veg / Peas Pulao",1,80,140)],
+"Breads":[o("Tawa Roti",1,[["Plain",10],["Butter",15]]),o("Tandoori Roti",1,[["Plain",12],["Butter",18]]),o("Naan",1,[["Plain",25],["Butter",35]]),s("Garlic Naan",1,45),s("Lachha Paratha",1,35),o("Kulcha",1,[["Aloo",45],["Paneer",60]])],
+"Chinese":[h("Chilli Paneer (Dry/Gravy)",1,110,190),h("Chilli Chicken (Dry/Gravy)",0,130,220),o("Chicken Lollipop",0,[["4 Pcs",120],["8 Pcs",220]]),h("Honey Chilli Potato",1,90,150),h("Veg Hakka Noodles",1,70,120),h("Egg Noodles",0,90,150),h("Chicken Noodles",0,100,170),h("Schezwan Noodles Veg",1,80,140),h("Schezwan Noodles Chicken",0,110,180),h("Veg Fried Rice",1,75,130),h("Egg Fried Rice",0,90,160),h("Chicken Fried Rice",0,110,190)],
+"Rolls":[o("Egg Roll",0,[["Single",45],["Double",60]]),s("Chicken Roll",0,70),s("Double Egg Chicken Roll",0,90),o("Paneer Roll",1,[["Plain",65],["Tikka",80]]),s("Veg Roll",1,40)],
+"Drinks & Sweets":[o("Cold Drink (Pepsi/Sprite/Coke/Thums Up)",1,[["250ml",25],["750ml",45]]),s("Mineral Water 1L",1,20),s("Masala Cold Drink",1,40),s("Fresh Lime Soda",1,40),s("Sweet Lassi",1,45),s("Masala Chaas",1,30),s("Mix Raita",1,40),s("Boondi Raita",1,40),s("Green Salad",1,30),s("Onion Salad",1,20),s("Gulab Jamun (2 Pcs)",1,40),o("Ice Cream",1,[["Vanilla",45],["Chocolate",45],["Butterscotch",45]])]
+};
+const FLOW=["New","Confirmed","Preparing","Out for Delivery","Delivered"],OST=[...FLOW,"Cancelled"],BST=["Pending","Confirmed","Completed","Cancelled"],MST=["Open","Resolved"];
+const $=id=>document.getElementById(id),esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D={orders:[],bookings:[],messages:[]};let db=null,cart={},cat="Biryani",vf="all",admin=false,atab="orders",afil="all";
+for(const c in D){try{D[c]=JSON.parse(localStorage.getItem("bm_"+c))||[]}catch(e){}}
+try{claude.use("db").then(x=>{if(!x)return;db=x;for(const c in D)db.collection(c).onSnapshot(sn=>{D[c]=sn.docs.map(d=>d.data());refresh()},()=>{})}).catch(()=>{})}catch(e){}
+async function put(c,r){const i=D[c].findIndex(x=>x.id===r.id);i<0?D[c].unshift(r):D[c][i]=r;
+ if(db){try{await db.collection(c).doc(r.id).set(r)}catch(e){}}else{try{localStorage.setItem("bm_"+c,JSON.stringify(D[c]))}catch(e){}}refresh()}
+const rid=p=>p+Math.floor(1000+Math.random()*9000),now=()=>new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2600)}
+function refresh(){if(admin)drawAdmin();if($("tq").value)track(true)}
 
-        .btn-outline {
-            border: 2px solid white;
-            color: white;
-        }
+/* MENU */
+function drawCats(){$("cats").innerHTML=Object.keys(M).map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function drawMenu(){const q=$("q").value.trim().toLowerCase();let rows=[];
+ for(const c in M)if(q||c===cat)M[c].forEach(it=>{if(q&&!it[0].toLowerCase().includes(q))return;if(vf==="v"&&!it[1])return;if(vf==="n"&&it[1])return;rows.push(it)});
+ $("menuList").innerHTML=`<div class="card">`+(rows.map(it=>`<div class="item"><div><span class="dot ${it[1]?"":"nv"}"></span>${esc(it[0])}</div><div class="pr">${it[2].map(p=>`<button class="pb" data-n="${esc(it[0])}" data-l="${esc(p[0])}" data-p="${p[1]}">${p[0]?esc(p[0])+" ":""}₹${p[1]} +</button>`).join("")}</div></div>`).join("")||"<p class='m'>Kuch nahi mila.</p>")+`</div>`}
+$("cats").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;$("q").value="";drawCats();drawMenu()}};
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{vf=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));drawMenu()});
+$("menuList").onclick=e=>{const b=e.target.closest(".pb");if(!b)return;const k=b.dataset.n+(b.dataset.l?" ("+b.dataset.l+")":"");cart[k]=cart[k]||{n:k,p:+b.dataset.p,q:0};cart[k].q++;drawCartBar();toast("Cart mein add ✓")};
 
-        /* Sections */
-        .section {
-            padding: 45px 5%;
-        }
+/* CART */
+const cnt=()=>Object.values(cart).reduce((a,x)=>a+x.q,0),tot=()=>Object.values(cart).reduce((a,x)=>a+x.q*x.p,0);
+let cpn="";const disc=()=>cpn==="MAHAL10"&&tot()>=999?Math.round(tot()*.1):0;
+function applyCp(){if($("cp").value.trim().toUpperCase()==="MAHAL10"){cpn="MAHAL10";drawCart();toast(tot()>=999?"Coupon lag gaya ✓":"Ye code ₹999+ ke order par chalta hai")}else toast("Galat coupon")}
+function quick(n,l,p){const k=n+" ("+l+")";cart[k]=cart[k]||{n:k,p:p,q:0};cart[k].q++;drawCartBar();toast("Cart mein add ✓")}
+function saveCart(){try{localStorage.setItem("bm_cart",JSON.stringify(cart))}catch(e){}}
+function updOpen(){const h=new Date().getHours();$("openNow").textContent=h>=11&&h<23?"🟢 Abhi khula hai (11 AM – 11 PM)":"🔴 Abhi band hai — 11 AM ko khulega"}
+function drawCartBar(){saveCart();const n=cnt();$("cartBar").style.display=n?"flex":"none";$("cartBtn").textContent=`🛒 ${n} item • ₹${tot()} — Cart dekhein`}
+function openCart(){drawCart();addrToggle();$("cartOv").classList.add("on")}
+function closeOv(){document.querySelectorAll(".ov").forEach(x=>x.classList.remove("on"))}
+function drawCart(){$("cartList").innerHTML=Object.keys(cart).map(k=>`<div class="item"><div>${esc(cart[k].n)}<div class="m">₹${cart[k].p}</div></div><div class="pr"><button class="pb" data-k="${esc(k)}" data-d="-1">−</button><b>${cart[k].q}</b><button class="pb" data-k="${esc(k)}" data-d="1">+</button></div></div>`).join("")||"<p class='m'>Cart khali hai.</p>";$("cartTot").textContent="₹"+(tot()-disc());$("cartDisc").textContent=disc()?"MAHAL10 lag gaya: −₹"+disc():""}
+$("cartList").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const c=cart[b.dataset.k];c.q+=+b.dataset.d;if(c.q<=0)delete cart[b.dataset.k];drawCart();drawCartBar()};
+function addrToggle(){$("addrBox").style.display=$("ot").value==="Home Delivery"?"block":"none"}
+const okPh=v=>/^[6-9]\d{9}$/.test(v);
+function placeOrder(){const nm=$("on").value.trim(),ph=$("op").value.trim(),ad=$("oa").value.trim(),del=$("ot").value==="Home Delivery";
+ if(!cnt())return toast("Cart khali hai");if(!nm)return toast("Naam likhein");if(!okPh(ph))return toast("Sahi 10-digit mobile likhein");if(del&&!ad)return toast("Address likhein");
+ const r={id:rid("BM"),name:nm,phone:ph,addr:del?ad:"",type:$("ot").value,pay:$("opay").value,note:$("onote").value.trim(),items:Object.values(cart).map(x=>`${x.q} x ${x.n} = ₹${x.q*x.p}`),total:tot()-disc(),coupon:disc()?cpn:"",ts:Date.now(),status:"New",time:now()};
+ put("orders",r);cart={};cpn="";drawCartBar();closeOv();
+ const msg=`*Naya Order ${r.id}*\n${r.items.join("\n")}\n*Total: ₹${r.total}*${r.coupon?" (coupon "+r.coupon+")":""}\n${r.type} | ${r.pay}\nNaam: ${r.name}\nMobile: ${r.phone}\n${r.addr?"Address: "+r.addr+"\n":""}${r.note?"Note: "+r.note:""}`;
+ $("doneBox").innerHTML=`<h2>✅ Order Place Ho Gaya!</h2><p>Aapka Order ID: <b style="font-size:22px">${r.id}</b></p><p class="m">Status "Order Status" section mein is ID ya mobile se dekhein. Jaldi confirmation ke liye WhatsApp par bhi bhejein.</p><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/${PH}?text=${encodeURIComponent(msg)}">WhatsApp par bhejein</a> <button class="btn o" onclick="closeOv();$('tq').value='${r.id}';track();location.hash='track'">Status dekhein</button>`;
+ $("doneOv").classList.add("on")}
 
-        .section-title {
-            text-align: center;
-            font-size: 1.9rem;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
+/* BOOKING */
+$("bg").innerHTML=Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join("");$("bd").min=new Date().toISOString().slice(0,10);
+function book(){const nm=$("bn").value.trim(),ph=$("bp").value.trim(),d=$("bd").value,t=$("bt").value;
+ if(!nm||!d||!t)return toast("Sab details bharein");if(!okPh(ph))return toast("Sahi mobile likhein");
+ const r={id:rid("TB"),name:nm,phone:ph,date:d,time:t,guests:$("bg").value,note:$("bnote").value.trim(),status:"Pending",created:now()};
+ put("bookings",r);$("bn").value=$("bp").value=$("bnote").value="";
+ $("doneBox").innerHTML=`<h2>✅ Table Request Mil Gayi</h2><p>Booking ID: <b style="font-size:22px">${r.id}</b></p><p class="m">${esc(d)} • ${esc(t)} • ${esc(r.guests)} guests. Confirmation ke liye hum call/WhatsApp karenge.</p><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/${PH}?text=${encodeURIComponent("Table Booking "+r.id+"\nNaam: "+nm+"\nMobile: "+ph+"\n"+d+" "+t+"\nGuests: "+r.guests)}">WhatsApp par bhejein</a> <button class="btn o" onclick="closeOv()">OK</button>`;$("doneOv").classList.add("on")}
 
-        .section-subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 0.95rem;
-        }
+/* TRACK */
+function track(quiet){const q=$("tq").value.trim().toUpperCase().replace(/\s/g,"");if(!q){if(!quiet)toast("ID ya mobile likhein");return}
+ const m=r=>r.id===q||r.phone===q;const os=D.orders.filter(m),bs=D.bookings.filter(m);
+ $("tres").innerHTML=os.map(r=>{const i=FLOW.indexOf(r.status);return `<div class="card"><b>${r.id}</b> <span class="st ${r.status}">${r.status}</span><div class="m">${esc(r.time)} • ₹${r.total} • ${esc(r.type)}</div><div class="steps">${r.status==="Cancelled"?"":FLOW.map((f,j)=>`<span class="${j<=i?"d":""}">${f}</span>`).join("")}</div><div class="m">${r.items.map(esc).join("<br>")}</div></div>`}).join("")
+ +bs.map(r=>`<div class="card"><b>${r.id}</b> <span class="st ${r.status}">${r.status}</span><div class="m">${esc(r.date)} ${esc(r.time)} • ${esc(r.guests)} guests</div></div>`).join("")||"";
+ if(!os.length&&!bs.length)$("tres").innerHTML="<p class='m'>Koi order/booking nahi mili.</p>"}
 
-        /* Photo Gallery */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
+/* SUPPORT */
+function supportMsg(){const nm=$("sn").value.trim(),ph=$("sp").value.trim(),m=$("sm").value.trim();if(!nm||!m)return toast("Naam aur message likhein");if(!okPh(ph))return toast("Sahi mobile likhein");
+ put("messages",{id:rid("SP"),name:nm,phone:ph,msg:m,status:"Open",time:now()});$("sn").value=$("sp").value=$("sm").value="";toast("Message bhej diya ✓")}
 
-        .gallery-card {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            background: white;
-        }
-
-        .gallery-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .gallery-card p {
-            padding: 12px;
-            text-align: center;
-            font-weight: 600;
-            color: var(--dark);
-            font-size: 0.95rem;
-        }
-
-        /* Menu Controls */
-        .menu-controls {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-
-        .filter-btn {
-            padding: 8px 15px;
-            border: 1px solid var(--primary);
-            background: white;
-            color: var(--primary);
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.85rem;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        .search-box {
-            display: block;
-            width: 100%;
-            max-width: 420px;
-            margin: 0 auto 30px auto;
-            padding: 10px 16px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
-            font-size: 0.95rem;
-        }
-
-        .menu-category {
-            margin-bottom: 35px;
-        }
-
-        .cat-header {
-            background: var(--primary);
-            color: var(--secondary);
-            padding: 10px 15px;
-            border-radius: 5px;
-            margin-bottom: 15px;
-            font-size: 1.15rem;
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 15px;
-        }
-
-        .menu-item {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border-left: 4px solid var(--secondary);
-        }
-
-        .item-top {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .type-icon {
-            width: 16px;
-            height: 16px;
-            border: 2px solid;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 4px;
-            flex-shrink: 0;
-        }
-
-        .veg-icon { border-color: var(--veg); }
-        .veg-icon::after { content: ''; width: 8px; height: 8px; background: var(--veg); border-radius: 50%; }
-        .nonveg-icon { border-color: var(--nonveg); }
-        .nonveg-icon::after { content: ''; width: 8px; height: 8px; background: var(--nonveg); border-radius: 50%; }
-
-        .item-name {
-            font-weight: 600;
-            font-size: 0.98rem;
-            color: #222;
-        }
-
-        .item-variants {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .add-btn {
-            background: #f4f4f4;
-            border: 1px solid #ccc;
-            padding: 6px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .add-btn:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        /* Booking & Contact */
-        .booking-contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 30px;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        }
-
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 5px;
-            font-size: 0.9rem;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 0.95rem;
-        }
-
-        .btn-whatsapp {
-            width: 100%;
-            padding: 12px;
+/* ADMIN */
+function openAdmin(){$("admOv").classList.add("on");$("admLogin").style.display=admin?"none":"block";$("admMain").style.display=admin?"block":"none";if(admin)drawAdmin()}
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("bm-salt-v2:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+let fails=0,lock=0;
+async function login(){try{if(Date.now()<lock){$("aerr").textContent="Bahut galat koshish. Thodi der baad try karein.";return}
+const ok=await sha($("apw").value.trim())===(localStorage.getItem("bm_pin_hash_v2")||PWH);
+if(ok){fails=0;admin=true;$("apw").value="";$("aerr").textContent="";openAdmin()}else{fails++;if(fails>=5)lock=Date.now()+60000;$("aerr").textContent="Galat password"}}catch(e){$("aerr").textContent="Error: "+e.message+" (HTTPS par kholein)"}}
+async function chPin(){const v=$("npw").value.trim();if(v.length<4)return toast("Kam se kam 4 digit");try{localStorage.setItem("bm_pin_hash_v2",await sha(v))}catch(e){}$("npw").value="";toast("PIN badal gaya (sirf is device par)")}
+async function del(c,id){D[c]=D[c].filter(x=>x.id!==id);if(db){try{await db.collection(c).doc(id).delete()}catch(e){}}else{try{localStorage.setItem("bm_"+c,JSON.stringify(D[c]))}catch(e){}}drawAdmin()}
+function exportCsv(){const rs=D[atab];if(!rs.length)return toast("Kuch nahi hai");const ks=[...new Set(rs.flatMap(r=>Object.keys(r)))],q=v=>'"'+String(Array.isArray(v)?v.join(" | "):v??"").replace(/"/g,'""')+'"';
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[ks.join(","),...rs.map(r=>ks.map(k=>q(r[k])).join(","))].join("\n")],{type:"text/csv"}));a.download="biryani-mahal-"+atab+".csv";a.click()}
+function logout(){admin=false;closeOv()}
+function drawAdmin(){const td=new Date().toDateString(),od=D.orders.filter(r=>new Date(r.ts||0).toDateString()===td);
+$("astats").innerHTML=[[od.length,"Aaj ke orders"],["₹"+od.filter(r=>r.status!=="Cancelled").reduce((a,r)=>a+r.total,0),"Aaj ki sale"],[D.orders.filter(r=>r.status==="New").length,"Naye orders"],[D.bookings.filter(r=>r.status==="Pending").length,"Pending bookings"]].map(x=>`<div class="card" style="margin:0"><b style="font-size:20px">${x[0]}</b><div class="m">${x[1]}</div></div>`).join("");
+const sq=$("asearch").value.trim().toLowerCase();const S={orders:OST,bookings:BST,messages:MST}[atab];
+ $("atabs").innerHTML=[["orders","📦 Orders"],["bookings","🪑 Bookings"],["messages","💬 Support"]].map(t=>`<button class="chip ${t[0]===atab?"on":""}" data-t="${t[0]}">${t[1]} (${D[t[0]].length})</button>`).join("");
+ $("afil").innerHTML=["all",...S].map(x=>`<button class="chip ${x===afil?"on":""}" data-s="${x}">${x==="all"?"Sab":x} (${x==="all"?D[atab].length:D[atab].filter(r=>r.status===x).length})</button>`).join("");
+ const rows=D[atab].filter(r=>(afil==="all"||r.status===afil)&&(!sq||JSON.stringify(r).toLowerCase().includes(sq)));
+ $("alist").innerHTML=rows.map(r=>{let b="";
+  if(atab==="orders")b=`<div class="m">${esc(r.time)} • ${esc(r.type)} • ${esc(r.pay)}</div><div>${r.items.map(esc).join("<br>")}</div><b>Total ₹${r.total}</b>${r.addr?`<div class="m">📍 ${esc(r.addr)}</div>`:""}${r.note?`<div class="m">📝 ${esc(r.note)}</div>`:""}`;
+  else if(atab==="bookings")b=`<div>📅 ${esc(r.date)} ${esc(r.time)} • ${esc(r.guests)} guests</div>${r.note?`<div class="m">📝 ${esc(r.note)}</div>`:""}`;
+  else b=`<div class="m">${esc(r.time)}</div><div>${esc(r.msg)}</div>`;
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.id)} • ${esc(r.name)}</b><span class="st ${r.status}">${r.status}</span></div>${b}<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn s g" href="tel:+91${esc(r.phone)}">📞 ${esc(r.phone)}</a><a class="btn s w" target="_blank" rel="noopener" href="https://wa.me/91${esc(r.phone)}?text=${encodeURIComponent("Biryani Mahal: aapka "+r.id+" ab "+r.status+" hai.")}">WhatsApp</a><button class="btn s o" data-del="${esc(r.id)}">🗑 Delete</button><select data-id="${esc(r.id)}" style="width:auto;margin:0">${S.map(x=>`<option ${x===r.status?"selected":""}>${x}</option>`).join("")}</select></div></div>`}).join("")||"<p class='m'>Kuch nahi hai.</p>"}
+$("admOv").onclick=e=>{const dl=e.target.closest("[data-del]");if(dl){if(dl.dataset.sure){del(atab,dl.dataset.del)}else{dl.dataset.sure=1;dl.textContent="Pakka?";setTimeout(()=>{dl.dataset.sure="";dl.textContent="🗑 Delete"},3000)}return}const t=e.target.closest("[data-t]"),f=e.target.closest("[data-s]");if(t){atab=t.dataset.t;afil="all";drawAdmin()}if(f){afil=f.dataset.s;drawAdmin()}};
+$("admOv").onchange=e=>{const id=e.target.dataset.id;if(!id)return;const r=D[atab].find(x=>x.id===id);if(r)put(atab,{...r,status:e.target.value})};
+drawCats();drawMenu();try{cart=JSON.parse(localStorage.getItem("bm_cart"))||{}}catch(e){}drawCartBar();updOpen();
+/* ===== IMAGES: yahan apni photo ke links/paths badal sakte hain (jaise "images/biryani.jpg") ===== */
+const U=(id,w)=>"https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w="+(w||800)+"&q=80";
+const IMG={hero:U("1563379091339-03b21ab4a4f8",1600),story:U("1517248135467-4c7edcad34c4",900),mutton:U("1633945274405-b6c8069047b0"),chicken:U("1589302168068-964664d93dc0"),paneer:U("1631452180519-c014fe946bc7"),handi:U("1545247181-516773cae754"),g1:U("1563379091339-03b21ab4a4f8",600),g2:U("1599487488170-d11ec9c172f0",600),g3:U("1603894584373-5ac82b2ae398",600),g4:U("1585032226651-759b368d7246",600),g5:U("1567188040759-fb8a883dc6d8",600),g6:U("1517248135467-4c7edcad34c4",600)};
+(function(){const h=new Image();h.onload=()=>$("hero").style.setProperty("--himg","url("+IMG.hero+")");h.src=IMG.hero;
+document.querySelectorAll("[data-img]").forEach(e=>{const u=IMG[e.dataset.img];if(!u)return;const i=new Image();i.alt=e.dataset.alt||"";i.onload=()=>e.insertBefore(i,e.firstChild);i.src=u});
+const els=document.querySelectorAll("section>h2,.dish,.feat .card,.how .card,.gal figure,.story");
+if("IntersectionObserver" in window){els.forEach(e=>e.classList.add("rv"));const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});els.forEach(e=>io.observe(e))}})();
+</script>
+</body>
+</html>
