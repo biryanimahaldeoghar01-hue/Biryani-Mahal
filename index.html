@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -1140,7 +1140,7 @@
           </button>
         </div>
         <p class="text-[11px] text-stone-400">
-          Admin: <strong id="admin-user-hint" class="text-royal-800">suraj</strong> • Password: <strong id="admin-pass-hint" class="text-royal-800">8065</strong>
+          Authorized Admin Access Only • देवघर
         </p>
       </div>
 
@@ -1307,12 +1307,37 @@
       orders: 'bm_deoghar_orders_v2',
       bookings: 'bm_deoghar_bookings_v2',
       inquiries: 'bm_deoghar_inquiries_v2',
-      adminUser: 'bm_deoghar_admin_user_v2',
-      adminPass: 'bm_deoghar_admin_pass_v2'
+      adminAuthHash: 'bm_deoghar_admin_hash_v3'
     };
 
-    const DEFAULT_ADMIN_USER = 'suraj';
-    const DEFAULT_ADMIN_PASS = '8065';
+    const ADMIN_SALT = 'bm_देवघर_2026_salt';
+    // Precomputed SHA-256 hex digest of `${ADMIN_SALT}:suraj:8065`
+    const DEFAULT_ADMIN_AUTH_HASH = 'ba78d243b8c04d342d1a0b6c2017ae14a0c1b6a2c7c2c38f8cd1194c1cb869c9';
+
+    async function computeAdminAuthHash(username, password) {
+      const normalizedUser = String(username || '').trim().toLowerCase();
+      const rawPass = String(password || '').trim();
+      const payload = `${ADMIN_SALT}:${normalizedUser}:${rawPass}`;
+
+      if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+        const encoded = new TextEncoder().encode(payload);
+        const digestBuffer = await crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(digestBuffer))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+
+      // Fallback hash when crypto.subtle is unavailable in non-secure contexts
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < payload.length; i++) {
+        const ch = payload.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = Math.imul(h2 ^ ch, 0x27d4eb2d);
+      }
+      return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+    }
 
     function loadLocal(key) {
       try {
@@ -1330,37 +1355,22 @@
       }
     }
 
-    function getAdminUsername() {
+    function getStoredAdminHash() {
       try {
-        return localStorage.getItem(STORAGE_KEYS.adminUser) || DEFAULT_ADMIN_USER;
+        return localStorage.getItem(STORAGE_KEYS.adminAuthHash) || DEFAULT_ADMIN_AUTH_HASH;
       } catch {
-        return DEFAULT_ADMIN_USER;
+        return DEFAULT_ADMIN_AUTH_HASH;
       }
     }
 
-    function getAdminPassword() {
+    function setStoredAdminHash(hashHex) {
       try {
-        return localStorage.getItem(STORAGE_KEYS.adminPass) || DEFAULT_ADMIN_PASS;
-      } catch {
-        return DEFAULT_ADMIN_PASS;
-      }
-    }
-
-    function setAdminCredentials(newUser, newPass) {
-      try {
-        if (newUser) localStorage.setItem(STORAGE_KEYS.adminUser, newUser);
-        if (newPass) localStorage.setItem(STORAGE_KEYS.adminPass, newPass);
+        if (hashHex) {
+          localStorage.setItem(STORAGE_KEYS.adminAuthHash, hashHex);
+        }
       } catch (e) {
         console.warn('Could not save admin credentials:', e);
       }
-      syncAdminHints();
-    }
-
-    function syncAdminHints() {
-      const uEl = document.getElementById('admin-user-hint');
-      const pEl = document.getElementById('admin-pass-hint');
-      if (uEl) uEl.textContent = getAdminUsername();
-      if (pEl) pEl.textContent = getAdminPassword();
     }
 
     let liveOrders = loadLocal(STORAGE_KEYS.orders);
@@ -1370,8 +1380,6 @@
     let searchedPhone = '';
     let isAdminUnlocked = false;
     let editingContext = null;
-
-    syncAdminHints();
 
     if (firebaseConfig) {
       try {
@@ -1727,22 +1735,22 @@
       await window.submitOnlineBooking({ name, phone, guests, date, time, note: 'Added via Admin' });
       window.showToast('New table booking added!', 'fa-solid fa-calendar-check');
     };
-
-    window.adminChangeCredentials = function () {
+    window.adminChangeCredentials = async function () {
       if (!isAdminUnlocked) return;
       const newUserEl = document.getElementById('admin-new-user-input');
       const newPassEl = document.getElementById('admin-new-pass-input');
       const uVal = (newUserEl ? newUserEl.value : '').trim();
       const pVal = (newPassEl ? newPassEl.value : '').trim();
-      if (!uVal && !pVal) {
-        window.showToast('कृपया नया Admin Username या Password डालें।', 'fa-solid fa-circle-exclamation');
+      if (!uVal || !pVal) {
+        window.showToast('कृपया नया Admin Username और Password दोनों डालें।', 'fa-solid fa-circle-exclamation');
         return;
       }
-      if (pVal && pVal.length < 4) {
+      if (pVal.length < 4) {
         window.showToast('नया Password कम से कम 4 अक्षरों/अंकों का होना चाहिए।', 'fa-solid fa-circle-exclamation');
         return;
       }
-      setAdminCredentials(uVal || getAdminUsername(), pVal || getAdminPassword());
+      const nextHash = await computeAdminAuthHash(uVal, pVal);
+      setStoredAdminHash(nextHash);
       if (newUserEl) newUserEl.value = '';
       if (newPassEl) newPassEl.value = '';
       window.showToast('Admin credentials updated!', 'fa-solid fa-key');
@@ -1790,23 +1798,23 @@
     };
 
     window.lookupHistoryByPhone = function () {
-      const val = document.getElementById('lookup-phone-input').value.trim();
-      searchedPhone = val.replace(/\D/g, '').slice(-10);
-      renderPortalContent();
-    };
+    window.verifyAdminCredentials = async function () {
+      const userEl = document.getElementById('admin-user-input');
+      const passEl = document.getElementById('admin-pass-input');
+      const userVal = userEl.value.trim().toLowerCase();
+      const passVal = passEl.value.trim();
+      const enteredHash = await computeAdminAuthHash(userVal, passVal);
+      const expectedHash = getStoredAdminHash();
 
-    window.verifyAdminCredentials = function () {
-      const userVal = document.getElementById('admin-user-input').value.trim().toLowerCase();
-      const passVal = document.getElementById('admin-pass-input').value.trim();
-      if (userVal === getAdminUsername().toLowerCase() && passVal === getAdminPassword()) {
+      if (enteredHash === expectedHash) {
         isAdminUnlocked = true;
-        document.getElementById('admin-user-input').value = '';
-        document.getElementById('admin-pass-input').value = '';
+        userEl.value = '';
+        passEl.value = '';
         updatePortalTabButtons();
         renderPortalContent();
         window.showToast('Welcome suraj! Admin Dashboard Unlocked.', 'fa-solid fa-unlock');
       } else {
-        window.showToast('गलत Username या Password! (admin: suraj, password: 8065)', 'fa-solid fa-circle-exclamation');
+        window.showToast('गलत Username या Password!', 'fa-solid fa-circle-exclamation');
       }
     };
 
@@ -1893,7 +1901,7 @@
         html += `
           <div class="p-4 rounded-2xl bg-royal-950 text-ivory-50 border border-gold-500/40 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-gold-300 text-sm"><i class="fa-solid fa-crown mr-1.5"></i>Admin Panel (${escapeAttr(getAdminUsername())} • देवघर)</span>
+              <span class="font-bold text-gold-300 text-sm"><i class="fa-solid fa-crown mr-1.5"></i>Admin Panel (देवघर)</span>
               <button type="button" onclick="logoutAdmin()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">Logout</button>
             </div>
             <div class="grid grid-cols-3 gap-2.5 text-center">
@@ -2508,3 +2516,4 @@
   </script>
 </body>
 </html>
+```
