@@ -1,0 +1,18 @@
+{
+  "name": "Biryani Mahal Deoghar",
+  "short_name": "Biryani Mahal",
+  "start_url": "/Biryani-Mahal/",
+  "scope": "/Biryani-Mahal/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b91c1c",
+  "description": "Royal Biryani, Indian & Chinese Restaurant in Deoghar",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
