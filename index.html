@@ -1,8 +1,7 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <link rel="manifest" href="manifest.json">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Biryani Mahal (बिरयानी महल) | Royal Biryani, Indian & Chinese Restaurant in देवघर</title>
@@ -11,6 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Biryani Mahal" />
+  <link rel="manifest" href="./manifest.json" />
 
   <!-- Google Search Structured Data (JSON-LD for Restaurant in देवघर) -->
   <script type="application/ld+json">
@@ -1001,7 +1001,10 @@
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-200/70">
         <div>© <span id="year"></span> Biryani Mahal (बिरयानी महल), देवघर. All rights reserved.</div>
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="./BiryaniMahal.apk" download="BiryaniMahal.apk" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5">
+            <i class="fa-brands fa-android text-sm"></i> Download Android App (APK)
+          </a>
           <button type="button" onclick="downloadWebsiteHTML()" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-extrabold text-xs shadow transition flex items-center gap-1.5">
             <i class="fa-solid fa-download"></i> Download Website File (index.html)
           </button>
@@ -1051,6 +1054,10 @@
       <button type="button" id="pwa-native-install-btn" onclick="triggerNativeInstall()" class="hidden w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
         <i class="fa-solid fa-download"></i> Install Biryani Mahal App Now
       </button>
+
+      <a href="./BiryaniMahal.apk" download="BiryaniMahal.apk" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+        <i class="fa-brands fa-android text-lg"></i> Direct Download Android App (.APK)
+      </a>
 
       <div class="space-y-3 text-xs sm:text-sm text-stone-700">
         <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
@@ -1254,50 +1261,17 @@
   </div>
 
   <!-- =========================================================
-       DYNAMIC PWA MANIFEST & SERVICE WORKER SETUP
+       PWA INSTALL PROMPT & SERVICE WORKER REGISTRATION
   ========================================================== -->
   <script>
     (function setupPWA() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#340711"/><rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="#D4AF37" stroke-width="10"/><text x="256" y="295" text-anchor="middle" font-size="210" fill="#F7DF8B">👑</text><text x="256" y="415" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="54" fill="#F7DF8B">MAHAL</text></svg>`;
-      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
-
       const appleLink = document.createElement('link');
       appleLink.rel = 'apple-touch-icon';
-      appleLink.href = iconUrl;
+      appleLink.href = 'https://placehold.co/192x192/340711/F7DF8B.png?text=Biryani+Mahal';
       document.head.appendChild(appleLink);
 
-      const manifest = {
-        name: 'Biryani Mahal (बिरयानी महल) देवघर',
-        short_name: 'Biryani Mahal',
-        description: 'Royal Biryani, Indian & Chinese Restaurant in देवघर',
-        start_url: './',
-        display: 'standalone',
-        background_color: '#1A0409',
-        theme_color: '#340711',
-        icons: [
-          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
-
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const swCode = `
-          self.addEventListener('install', (e) => self.skipWaiting());
-          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-          self.addEventListener('fetch', (event) => {
-            if (event.request.mode === 'navigate') {
-              event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
-            }
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(swBlob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
       let deferredPrompt = null;
@@ -1368,7 +1342,6 @@
           .join('');
       }
 
-      // Fallback hash when crypto.subtle is unavailable in non-secure contexts
       let h1 = 0x811c9dc5;
       let h2 = 0x01000193;
       for (let i = 0; i < payload.length; i++) {
@@ -1978,7 +1951,6 @@
               </div>
             </div>
 
-            <!-- Quick Walk-in Table Booking by Admin -->
             <div class="pt-3 border-t border-white/15 space-y-2">
               <div class="text-xs font-bold text-gold-300">Quick Add Walk-in Table Booking</div>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -1991,7 +1963,6 @@
               </div>
             </div>
 
-            <!-- Update Admin Username / Password -->
             <div class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs text-ivory-200/80">Update Admin Credentials:</span>
               <div class="flex flex-wrap items-center gap-2">
@@ -2575,6 +2546,4 @@
   </script>
 </body>
 </html>
-<a href="https://github.io" download="BiryaniMahal.apk" style="display: inline-block; background-color: #b91c1c; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; margin: 10px 0;">
-  📲 Download Android App (APK)
-</a>
+```
