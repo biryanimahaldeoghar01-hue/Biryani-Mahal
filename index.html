@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -1002,9 +1002,9 @@
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-200/70">
         <div>© <span id="year"></span> Biryani Mahal (बिरयानी महल), देवघर. All rights reserved.</div>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="./BiryaniMahal.apk" download="BiryaniMahal.apk" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5">
+          <button type="button" onclick="downloadAndroidAPK()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5">
             <i class="fa-brands fa-android text-sm"></i> Download Android App (APK)
-          </a>
+          </button>
           <button type="button" onclick="downloadWebsiteHTML()" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-extrabold text-xs shadow transition flex items-center gap-1.5">
             <i class="fa-solid fa-download"></i> Download Website File (index.html)
           </button>
@@ -1032,10 +1032,10 @@
   </a>
 
   <!-- =========================================================
-       MOBILE APP INSTALL (PWA) MODAL
+       MOBILE APP INSTALL (PWA) & SHAREABLE LINK MODAL
   ========================================================== -->
   <div id="app-install-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-ivory-50 text-royal-950 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-gold-500/40 space-y-5">
+    <div class="bg-ivory-50 text-royal-950 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-gold-500/40 space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-ivory-200 pb-4">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-royal-950 flex items-center justify-center text-xl shadow">
@@ -1043,7 +1043,7 @@
           </div>
           <div>
             <h3 class="font-display text-xl font-extrabold text-royal-950">Biryani Mahal App</h3>
-            <p class="font-hindi text-xs text-royal-700 font-semibold">अपने फ़ोन में ऐप की तरह सेव करें</p>
+            <p class="font-hindi text-xs text-royal-700 font-semibold">ऐप डाउनलोड और WhatsApp / Instagram लिंक</p>
           </div>
         </div>
         <button type="button" onclick="closeAppInstallModal()" aria-label="Close App Guide" class="w-9 h-9 rounded-full bg-stone-200 hover:bg-stone-300 flex items-center justify-center text-stone-700">
@@ -1055,9 +1055,47 @@
         <i class="fa-solid fa-download"></i> Install Biryani Mahal App Now
       </button>
 
-      <a href="./BiryaniMahal.apk" download="BiryaniMahal.apk" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+      <button type="button" onclick="downloadAndroidAPK()" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
         <i class="fa-brands fa-android text-lg"></i> Direct Download Android App (.APK)
-      </a>
+      </button>
+
+      <!-- Separate Shareable App Link Box for WhatsApp & Instagram -->
+      <div class="p-3.5 rounded-2xl bg-white border border-gold-500/40 space-y-2">
+        <div class="text-xs font-extrabold text-royal-950 flex items-center justify-between">
+          <span><i class="fa-solid fa-link text-royal-800 mr-1"></i>WhatsApp / Instagram App Link:</span>
+          <span class="text-[11px] text-emerald-700 font-bold">Direct Share</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            id="shareable-app-link-input"
+            readonly
+            value="https://biryanimahaldeoghar01-hue.github.io/Biryani-Mahal/BiryaniMahal.apk"
+            class="flex-1 px-3 py-2 rounded-xl bg-ivory-50 border border-stone-200 text-xs font-mono text-royal-950 outline-none"
+          />
+          <button type="button" onclick="copyShareableAppLink()" class="px-3.5 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 font-bold text-xs shrink-0 transition">
+            <i class="fa-solid fa-copy mr-1"></i>Copy
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a
+            href="https://wa.me/?text=Biryani%20Mahal%20(%E0%A4%AC%E0%A4%BF%E0%A4%B0%E0%A4%AF%E0%A4%BE%E0%A4%A8%E0%A5%80%20%E0%A4%AE%E0%A4%B9%E0%A4%B2%20%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%98%E0%A4%B0)%20Android%20App%20Download%20Link%3A%20https%3A%2F%2Fbiryanimahaldeoghar01-hue.github.io%2FBiryani-Mahal%2FBiryaniMahal.apk"
+            target="_blank"
+            rel="noopener"
+            class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center transition"
+          >
+            <i class="fa-brands fa-whatsapp mr-1"></i>Share on WhatsApp
+          </a>
+          <a
+            href="https://www.instagram.com/biryani_mahal_deoghar?fqnt=b2tvZnE1amZiY3Zr"
+            target="_blank"
+            rel="noopener"
+            class="py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold text-xs text-center transition"
+          >
+            <i class="fa-brands fa-instagram mr-1"></i>Open Instagram
+          </a>
+        </div>
+      </div>
 
       <div class="space-y-3 text-xs sm:text-sm text-stone-700">
         <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
@@ -2101,6 +2139,39 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    const APK_PUBLIC_URL = 'https://biryanimahaldeoghar01-hue.github.io/Biryani-Mahal/BiryaniMahal.apk';
+
+    window.downloadAndroidAPK = function () {
+      const link = document.createElement('a');
+      link.href = APK_PUBLIC_URL;
+      link.download = 'BiryaniMahal.apk';
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      if (window.showToast) {
+        window.showToast('Downloading BiryaniMahal.apk...', 'fa-brands fa-android');
+      }
+    };
+
+    window.copyShareableAppLink = function () {
+      const inputEl = document.getElementById('shareable-app-link-input');
+      const textToCopy = inputEl ? inputEl.value : APK_PUBLIC_URL;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).catch(() => {});
+      }
+      if (inputEl) {
+        inputEl.select();
+        inputEl.setSelectionRange(0, textToCopy.length);
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+      }
+      if (window.showToast) {
+        window.showToast('App Link copied! WhatsApp ya Instagram par paste karein.', 'fa-solid fa-copy');
+      }
+    };
+
     window.downloadWebsiteHTML = function () {
       const fullHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
@@ -2546,4 +2617,3 @@
   </script>
 </body>
 </html>
-```
