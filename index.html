@@ -1,553 +1,2473 @@
+```html
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#26060c" />
-  <title>Biryani Mahal (बिरयानी महल) • Deoghar</title>
+  <title>Biryani Mahal (बिरयानी महल) — Deoghar | Royal Biryani, Momos, Italian & More</title>
+  <meta name="description" content="Biryani Mahal (बिरयानी महल), Kunda More, Deoghar — Royal Biryani (Half, Full, 1 Kg, 2 Kg), Momos, Italian, Starters, Main Course, Chinese, Coupons, Table Booking & Online Ordering." />
+  <meta name="theme-color" content="#26040c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Biryani Mahal" />
+
+  <!-- Google Fonts: Playfair Display + Inter + Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              950: '#140106',
+              900: '#26040c',
+              850: '#360712',
+              800: '#4a0b1a',
+              700: '#691227'
+            },
+            gold: {
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#eab308',
+              600: '#ca8a04'
+            },
+            ivory: {
+              50: '#fffdf9',
+              100: '#fbf6ec',
+              200: '#f2e6cf'
+            }
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Noto Sans Devanagari', 'serif'],
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg-main: #22050b;
-      --bg-card: #2f0911;
-      --bg-soft: #3b0d17;
-      --gold: #e0b84c;
-      --gold-soft: #f5df9e;
-      --text: #fff8ec;
-      --muted: #d6c3a5;
-      --border: rgba(224, 184, 76, 0.28);
-      --green: #16a34a;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg-main);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 80px;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #fffdf9;
+      color: #1c1917;
+      overflow-x: hidden;
     }
-
-    /* Top Header */
-    header {
-      background: #190308;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 90;
+    .gold-gradient {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 52%, #d97706 100%);
     }
-    .header-inner {
-      max-width: 1080px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    .royal-hero-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(251, 191, 36, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(225, 29, 72, 0.18), transparent 45%),
+        linear-gradient(145deg, #140106 0%, #2b050e 52%, #180308 100%);
     }
-    .brand-box { display: flex; align-items: center; gap: 10px; }
-    .crown-logo {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: linear-gradient(135deg, #f3d06b, #b8871c);
-      color: #190308; display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 1.2rem;
+    .glass-dark {
+      background: rgba(20, 1, 6, 0.88);
+      backdrop-filter: blur(14px);
     }
-    .brand-title { font-size: 1.05rem; font-weight: 800; color: var(--gold-soft); letter-spacing: 0.5px; line-height: 1.15; }
-    .brand-sub { font-size: 0.76rem; color: var(--muted); }
-
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      background: var(--bg-soft);
-      color: var(--gold-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      position: relative;
-    }
-    .cart-count {
-      background: var(--gold);
-      color: #190308;
-      border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 0.72rem;
-      margin-left: 3px;
-    }
-
-    /* Main Container */
-    .container { max-width: 1080px; margin: 20px auto; padding: 0 16px; }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-    h2, h3 { color: var(--gold-soft); margin-bottom: 12px; }
-
-    .btn {
-      display: inline-block;
-      padding: 9px 16px;
-      border-radius: 8px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .btn-gold { background: var(--gold); color: #190308; }
-    .btn-outline { background: transparent; color: var(--gold-soft); border: 1px solid var(--gold); }
-    .btn-green { background: var(--green); color: #fff; }
-
-    /* Menu Grid */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-    .menu-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-    .price { color: var(--gold); font-weight: 800; margin: 6px 0 10px; }
-
-    /* Forms & Lists */
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; }
-    input, textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #1b0409;
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    .stars { display: flex; gap: 6px; font-size: 1.6rem; cursor: pointer; }
-    .stars span { color: #6e5846; }
-    .stars span.active { color: #fbbf24; }
-
-    .item-box {
-      background: var(--bg-soft);
-      border-left: 3px solid var(--gold);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    /* Quick Links & Footer */
-    .quick-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .quick-links a, .quick-links button {
-      background: none; border: none; color: var(--text);
-      text-align: left; font-size: 0.96rem; cursor: pointer; text-decoration: none;
-    }
-    .quick-links a:hover, .quick-links button:hover { color: var(--gold); }
-
-    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.95rem; }
-    .contact-list a { color: var(--gold-soft); text-decoration: none; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 20px 16px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Floating WhatsApp Button */
-    .wa-float {
-      position: fixed;
-      left: 16px;
-      bottom: 16px;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #25d366;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      text-decoration: none;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-      z-index: 95;
-    }
-
-    /* Modal */
-    .modal-backdrop {
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
     }
-    .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
-      max-width: 520px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 20px;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.86rem; }
-    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { background: var(--bg-soft); color: var(--gold-soft); }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col selection:bg-amber-300 selection:text-royal-950">
 
-  <header>
-    <div class="header-inner">
-      <div class="brand-box">
-        <div class="crown-logo">♛</div>
-        <div>
-          <div class="brand-title">BIRYANI MAHAL</div>
-          <div class="brand-sub">बिरयानी महल • देवघर</div>
+  <!-- Royal Emblem Favicon Injected Safely via JS -->
+  <script>
+    (function setRoyalIcon() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b0612"/>
+            <stop offset="100%" stop-color="#140106"/>
+          </linearGradient>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde68a"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+        <rect x="6" y="6" width="116" height="116" rx="25" fill="none" stroke="url(#g)" stroke-width="2.5" opacity="0.7"/>
+        <path d="M32 42l14 14 18-22 18 22 14-14-6 26H38z" fill="url(#g)"/>
+        <path d="M36 74h56c0 16-11 28-28 28s-28-12-28-28z" fill="url(#g)"/>
+        <rect x="44" y="68" width="40" height="5" rx="2.5" fill="#fde68a"/>
+      </svg>`;
+      const link = document.createElement('link');
+      link.rel = 'icon';
+      link.type = 'image/svg+xml';
+      link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+      document.head.appendChild(link);
+    })();
+  </script>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[90] hidden max-w-sm rounded-2xl bg-royal-950 text-gold-200 border border-gold-400/50 px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2.5">
+    <i class="fa-solid fa-crown text-gold-400 shrink-0"></i>
+    <span id="toast-text">Ready</span>
+  </div>
+
+  <!-- TOP HEADER (Single Admin Button, Customer Login, Bag & Contained 3-Dot Menu) -->
+  <header class="sticky top-0 z-40 glass-dark border-b border-gold-400/25 text-white">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Name -->
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl gold-gradient text-royal-950 flex items-center justify-center shadow-lg shrink-0">
+          <i class="fa-solid fa-crown text-base"></i>
         </div>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" onclick="openModal('ordersModal')">My Orders</button>
-        <button class="icon-btn" onclick="openModal('cartModal')">🛒 Bag <span class="cart-count" id="cartCount">0</span></button>
+        <div class="truncate">
+          <div class="font-display text-sm sm:text-lg font-extrabold tracking-wide text-gold-300 leading-tight truncate">
+            BIRYANI MAHAL
+          </div>
+          <div class="text-[10px] sm:text-[11px] text-ivory-200/80 font-medium truncate">
+            बिरयानी महल • देवघर
+          </div>
+        </div>
+      </a>
+
+      <!-- Right Action Bar (Strictly Contained Inside Header) -->
+      <div class="flex items-center gap-1.5 shrink-0 relative">
+        <!-- Customer Login / View Orders -->
+        <button type="button" onclick="openCustomerLoginModal()" class="px-2.5 sm:px-3 h-9 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-400/35 text-gold-200 text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-user"></i>
+          <span id="header-customer-label" class="hidden md:inline max-w-[130px] truncate">Customer Login</span>
+        </button>
+
+        <!-- Single Admin Button -->
+        <button type="button" onclick="openAdminModal()" class="px-2.5 sm:px-3 h-9 rounded-xl bg-royal-800 hover:bg-royal-700 border border-amber-400/55 text-amber-300 text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-user-shield"></i>
+          <span id="header-admin-label" class="hidden sm:inline">Admin</span>
+        </button>
+
+        <!-- Order Bag Button -->
+        <button type="button" onclick="openCartModal()" class="relative px-2.5 sm:px-3.5 h-9 rounded-xl gold-gradient text-royal-950 font-extrabold text-xs shadow-lg hover:brightness-105 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cart-count-badge" class="px-1.5 py-0.5 rounded-full bg-royal-950 text-gold-300 text-[10px]">0</span>
+        </button>
+
+        <!-- Contained 3-Dot Menu -->
+        <button type="button" onclick="toggleThreeDotMenu(event)" aria-label="More Menu Options" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-gold-400/35 text-gold-300 flex items-center justify-center transition">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div id="three-dot-dropdown" class="hidden absolute right-0 top-11 w-64 rounded-2xl bg-royal-950 border border-gold-400/45 shadow-2xl p-2 text-xs text-ivory-100 z-50 space-y-1">
+          <button type="button" onclick="closeThreeDotMenu(); openCustomerLoginModal();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 flex items-center gap-2 font-bold text-gold-300">
+            <i class="fa-solid fa-user-check w-4"></i> Customer Login (View My Order)
+          </button>
+          <a href="#menu" onclick="closeThreeDotMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">
+            <i class="fa-solid fa-utensils mr-2 text-gold-300 w-4"></i> Full 100-Dish Menu
+          </a>
+          <a href="#specials-combos" onclick="closeThreeDotMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">
+            <i class="fa-solid fa-fire-flame-curved mr-2 text-amber-300 w-4"></i> Handi &amp; Royal Combos
+          </a>
+          <a href="#offers-social" onclick="closeThreeDotMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">
+            <i class="fa-solid fa-ticket mr-2 text-emerald-300 w-4"></i> Coupons &amp; Instagram QR
+          </a>
+          <a href="#booking" onclick="closeThreeDotMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">
+            <i class="fa-solid fa-chair mr-2 text-gold-300 w-4"></i> Book a Family Table
+          </a>
+          <a href="#reviews" onclick="closeThreeDotMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">
+            <i class="fa-solid fa-camera mr-2 text-pink-300 w-4"></i> Reviews &amp; Photo Upload
+          </a>
+          <div class="border-t border-white/10 my-1"></div>
+          <button type="button" onclick="closeThreeDotMenu(); openSupportModal();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-amber-300 font-bold">
+            <i class="fa-solid fa-headset mr-2 w-4"></i> Contact Us &amp; Customer Support
+          </button>
+          <a href="https://wa.me/919934002286?text=Hello%20Biryani%20Mahal%20Deoghar%2C%20I%20want%20to%20place%20a%20WhatsApp%20order!" target="_blank" rel="noopener" onclick="closeThreeDotMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10 text-emerald-300 font-bold">
+            <i class="fa-brands fa-whatsapp mr-2 w-4"></i> WhatsApp Order Direct
+          </a>
+          <button type="button" onclick="closeThreeDotMenu(); copyShareLink();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-gold-200 font-semibold">
+            <i class="fa-solid fa-share-nodes mr-2 w-4"></i> Copy Share Link
+          </button>
+          <a href="#footer-links" onclick="closeThreeDotMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10 text-ivory-200">
+            <i class="fa-solid fa-link mr-2 w-4"></i> All Footer Links
+          </a>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="container">
+  <!-- HERO SECTION -->
+  <section id="top" class="royal-hero-bg text-white py-12 sm:py-16 lg:py-20 border-b border-gold-400/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left Hero Content -->
+      <div class="lg:col-span-7 space-y-5 animate-fade-up">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/35 text-gold-300 text-xs font-bold">
+          <i class="fa-solid fa-award"></i>
+          <span>Dum Biryani • Momos • Wood-Fired Italian • Family Handis</span>
+        </div>
 
-    <!-- Menu Section -->
-    <section id="menuSection" class="card">
-      <h2>🍲 Menu</h2>
-      <div class="menu-grid">
-        <div class="menu-card">
-          <h4>Chicken Dum Biryani (Full)</h4>
-          <div class="price">₹200</div>
-          <button class="btn btn-gold" onclick="addToCart('Chicken Dum Biryani (Full)', 200)">+ Add</button>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+          Royal Taste of <span class="text-gold-300">Biryani Mahal</span>
+          <span class="block text-xl sm:text-3xl font-bold text-ivory-100/95 mt-2">
+            बिरयानी महल • कुंडा मोड़, देवघर
+          </span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-ivory-200/85 max-w-2xl leading-relaxed">
+          Experience slow-cooked aromatic Dum Biryanis with <strong>Half, Full, 1 Kg Handi &amp; 2 Kg Party Handi</strong> options, juicy <strong>Momos</strong>, artisanal <strong>Italian</strong> pizzas &amp; pastas, tandoori kebabs, rich curries, and Chinese specialties across a curated <strong>100-Dish Menu</strong>.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
+          <a href="#menu" class="px-5 py-3 rounded-2xl gold-gradient text-royal-950 font-extrabold text-xs sm:text-sm shadow-xl hover:brightness-105 transition flex items-center gap-2">
+            <i class="fa-solid fa-utensils"></i> Explore 100-Dish Menu
+          </a>
+          <button type="button" onclick="openCustomerLoginModal()" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-gold-400/40 text-gold-200 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass"></i> View Your Order
+          </button>
+          <a href="https://wa.me/919934002286?text=Hello%20Biryani%20Mahal%20Deoghar%2C%20I%20want%20to%20place%20an%20order!" target="_blank" rel="noopener" class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp Order
+          </a>
+          <button type="button" onclick="openSupportModal()" class="px-4 py-3 rounded-2xl bg-royal-800/90 hover:bg-royal-700 border border-amber-400/40 text-amber-200 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-headset"></i> Contact &amp; Support
+          </button>
         </div>
-        <div class="menu-card">
-          <h4>Mutton Handi Biryani (Full)</h4>
-          <div class="price">₹320</div>
-          <button class="btn btn-gold" onclick="addToCart('Mutton Handi Biryani (Full)', 320)">+ Add</button>
-        </div>
-        <div class="menu-card">
-          <h4>Paneer Tikka Biryani</h4>
-          <div class="price">₹180</div>
-          <button class="btn btn-gold" onclick="addToCart('Paneer Tikka Biryani', 180)">+ Add</button>
-        </div>
-        <div class="menu-card">
-          <h4>Egg Dum Biryani</h4>
-          <div class="price">₹150</div>
-          <button class="btn btn-gold" onclick="addToCart('Egg Dum Biryani', 150)">+ Add</button>
+
+        <!-- Quick Stats Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="p-3 rounded-2xl bg-white/5 border border-gold-400/20">
+            <div class="text-lg sm:text-xl font-black text-gold-300">100</div>
+            <div class="text-[11px] text-ivory-200/75">Signature Dishes</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/5 border border-gold-400/20">
+            <div class="text-lg sm:text-xl font-black text-gold-300">1 Kg / 2 Kg</div>
+            <div class="text-[11px] text-ivory-200/75">Royal Dum Handis</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/5 border border-gold-400/20">
+            <div class="text-lg sm:text-xl font-black text-gold-300">4.9 ★</div>
+            <div class="text-[11px] text-ivory-200/75">Deoghar Diners</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/5 border border-gold-400/20">
+            <div class="text-lg sm:text-xl font-black text-emerald-300">11 AM – 11 PM</div>
+            <div class="text-[11px] text-ivory-200/75">Open All 7 Days</div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- Google Map Review + Website Review Section -->
-    <section id="reviewsSection" class="card">
-      <h2>⭐ Customer Reviews & Google Maps Review</h2>
-      <p style="color:var(--muted); margin-bottom:14px;">
-        Humein Google Maps par review dein ya neeche website par apna feedback likhein:
-      </p>
-      <div style="margin-bottom:18px;">
-        <a class="btn btn-gold" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF3-VpqM98TkRB0LHudzQd7E">
-          📍 Google Maps Par Biryani Mahal Review Dein ↗
+      <!-- Right Hero Feature Card -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl overflow-hidden bg-royal-900/90 border border-gold-400/35 shadow-2xl">
+          <img
+            src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1000&q=80"
+            alt="Royal Chicken Dum Biryani Handi at Biryani Mahal Deoghar"
+            onerror="this.src='https://placehold.co/800x520/26040c/fcd34d?text=Biryani+Mahal+Deoghar'"
+            class="w-full h-56 sm:h-64 object-cover"
+          />
+          <div class="p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[11px] font-extrabold">
+                CHEF'S HOUSE SPECIAL
+              </span>
+              <span class="text-xs font-bold text-emerald-300">Freshly Prepared</span>
+            </div>
+            <h2 class="font-display text-xl font-extrabold text-gold-300">
+              Shahi Lucknowi &amp; Hyderabadi Handi Feast
+            </h2>
+            <p class="text-xs text-ivory-200/80 leading-relaxed">
+              Order single portions (Half / Full) or celebrate gatherings with sealed <strong>1 Kg</strong> &amp; <strong>2 Kg</strong> clay/brass handis, accompanied by mirchi ka salan, burhani raita, and saffron aroma.
+            </p>
+            <div class="pt-1 flex items-center justify-between border-t border-white/10 text-xs">
+              <span class="text-ivory-200/75"><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i>Kunda More, Deoghar</span>
+              <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJw9um_Es98TkRoCpou6L41es" target="_blank" rel="noopener" class="font-bold text-gold-300 hover:underline">
+                Open Map →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHEF SPECIALS & FAMILY HANDI COMBOS -->
+  <section id="specials-combos" class="py-12 bg-ivory-100 border-b border-ivory-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-700">Signature Highlights</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-royal-950">
+            Handi Combos, Momos &amp; Italian Specials
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-600">Tap any combo below to add straight to your order bag.</p>
+      </div>
+
+      <!-- Dynamically Rendered Special Combos & Offers -->
+      <div id="specials-combos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- FULL 100-DISH MENU SECTION -->
+  <section id="menu" class="py-14 bg-ivory-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-700">Complete Kitchen Catalogue</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-royal-950">
+            Biryani Mahal 100-Dish Menu
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            Biryanis include <strong>Half, Full, 1 Kg &amp; 2 Kg</strong> options • Momos, Italian, Tandoori, Curries, Chinese, Breads, Desserts &amp; Drinks.
+          </p>
+        </div>
+
+        <!-- Search & Veg/Non-Veg Filter -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+            <input
+              type="text"
+              id="menu-search-input"
+              oninput="renderMenu()"
+              placeholder="Search biryani, momos, pizza, paneer..."
+              class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-ivory-200 text-xs sm:text-sm focus:outline-none focus:border-royal-700"
+            />
+          </div>
+          <select id="diet-filter-select" onchange="renderMenu()" class="px-3.5 py-2.5 rounded-xl bg-white border border-ivory-200 text-xs sm:text-sm font-bold text-stone-700 focus:outline-none focus:border-royal-700">
+            <option value="ALL">All Dishes</option>
+            <option value="VEG">Pure Veg Only</option>
+            <option value="NONVEG">Non-Veg Only</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="category-tabs-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Menu Count Indicator -->
+      <div class="flex items-center justify-between text-xs text-stone-500">
+        <span id="menu-count-label">Showing dishes</span>
+        <span>All prices in INR (₹)</span>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- OFFERS, COUPONS & INSTAGRAM QR SECTION -->
+  <section id="offers-social" class="py-14 bg-white border-y border-ivory-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Coupons Card -->
+      <div class="lg:col-span-7 rounded-3xl royal-hero-bg text-white p-6 sm:p-8 flex flex-col justify-between gap-6 border border-gold-400/30">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-extrabold">
+            EXCLUSIVE SAVINGS &amp; COUPONS
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-gold-300">
+            Apply Promo Codes in Your Order Bag
+          </h2>
+          <p class="text-xs sm:text-sm text-ivory-200/80">
+            Click any coupon code to copy and apply it during checkout.
+          </p>
+        </div>
+
+        <!-- Dynamically Rendered Coupons -->
+        <div id="coupons-cards-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Instagram QR & Follow Card -->
+      <div class="lg:col-span-5 rounded-3xl bg-ivory-50 border border-ivory-200 p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-5">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://www.instagram.com/biryani_mahal_deoghar/"
+          alt="Biryani Mahal Deoghar Instagram QR Code"
+          onerror="this.src='https://placehold.co/180x180/26040c/fcd34d?text=Insta+QR'"
+          class="w-36 h-36 rounded-2xl border border-ivory-200 bg-white p-2 shrink-0 shadow-sm"
+        />
+        <div class="space-y-2.5 text-center sm:text-left">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[11px] font-extrabold">
+            INSTAGRAM COMMUNITY
+          </span>
+          <h3 class="font-display text-xl font-extrabold text-royal-950">
+            @biryani_mahal_deoghar
+          </h3>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Scan the QR code or tap below for fresh handi reels, weekend specials, and Deoghar food updates.
+          </p>
+          <a href="https://www.instagram.com/biryani_mahal_deoghar/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 font-extrabold text-xs shadow">
+            <i class="fa-brands fa-instagram"></i> Follow Instagram Profile
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE BOOKING SECTION -->
+  <section id="booking" class="py-14 bg-ivory-100 border-b border-ivory-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-ivory-200 shadow-sm">
+        <div class="text-center max-w-xl mx-auto mb-6 space-y-1.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-700">Dine-In Reservation</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-royal-950">Book a Family Table</h2>
+          <p class="text-xs sm:text-sm text-stone-600">Reserve seats ahead for family dinners, birthdays, and weekend gatherings at Kunda More, Deoghar.</p>
+        </div>
+
+        <form id="table-booking-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Guest Name *</label>
+            <input type="text" id="bk-name" required placeholder="Your full name" class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 focus:outline-none focus:border-royal-700" />
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Mobile Number *</label>
+            <input type="tel" id="bk-phone" required placeholder="10-digit mobile number" class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 focus:outline-none focus:border-royal-700" />
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Date *</label>
+            <input type="date" id="bk-date" required class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 focus:outline-none focus:border-royal-700" />
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Time &amp; Guests *</label>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="time" id="bk-time" value="19:30" required class="px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 focus:outline-none focus:border-royal-700" />
+              <select id="bk-guests" class="px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 font-bold focus:outline-none focus:border-royal-700">
+                <option value="2 Guests">2 Guests</option>
+                <option value="4 Guests" selected>4 Guests</option>
+                <option value="6 Guests">6 Guests</option>
+                <option value="8+ Family">8+ Family</option>
+              </select>
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-stone-700 mb-1">Special Request (Optional)</label>
+            <input type="text" id="bk-note" placeholder="High chair, window/corner table, pre-order handi..." class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 focus:outline-none focus:border-royal-700" />
+          </div>
+          <div class="sm:col-span-2 pt-1">
+            <button type="submit" class="w-full py-3.5 rounded-2xl gold-gradient text-royal-950 font-extrabold text-sm shadow hover:brightness-105 transition">
+              <i class="fa-solid fa-calendar-check mr-1.5"></i> Confirm Table Reservation
+            </button>
+          </div>
+        </form>
+        <div id="booking-confirmation-box" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS, FEEDBACK & CAMERA/GALLERY/FILE PHOTO UPLOAD SECTION -->
+  <section id="reviews" class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-700">Guest Voices &amp; Food Snaps</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-royal-950">
+            Customer Reviews &amp; Feedback
+          </h2>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Biryani+Mahal+Kunda+More+Deoghar" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 font-extrabold text-xs shadow self-start sm:self-auto">
+          <i class="fa-brands fa-google"></i> Review on Google Maps
         </a>
       </div>
 
-      <form id="reviewForm" style="margin-bottom:18px;">
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Aapka Naam *</label>
-            <input type="text" id="revName" placeholder="Apna naam likhein" required />
-          </div>
-          <div class="form-group">
-            <label>Rating *</label>
-            <div class="stars" id="starPicker">
-              <span data-v="1" class="active">★</span>
-              <span data-v="2" class="active">★</span>
-              <span data-v="3" class="active">★</span>
-              <span data-v="4" class="active">★</span>
-              <span data-v="5" class="active">★</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Feedback Form with Camera, Gallery & File Upload -->
+        <div class="lg:col-span-5 bg-ivory-50 rounded-3xl p-6 border border-ivory-200">
+          <h3 class="font-display text-lg font-extrabold text-royal-950 mb-3">Share Your Feedback &amp; Photo</h3>
+          <form id="review-form" class="space-y-3.5 text-xs sm:text-sm">
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Your Name *</label>
+              <input type="text" id="rev-name" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-200 focus:outline-none focus:border-royal-700" />
             </div>
-            <input type="hidden" id="revRating" value="5" />
-          </div>
+
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Rating</label>
+              <select id="rev-rating" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-200 font-bold focus:outline-none focus:border-royal-700">
+                <option value="5" selected>★★★★★ (5.0 — Royal &amp; Delicious)</option>
+                <option value="4">★★★★☆ (4.0 — Very Good)</option>
+                <option value="3">★★★☆☆ (3.0 — Good)</option>
+                <option value="2">★★☆☆☆ (2.0 — Needs Improvement)</option>
+                <option value="1">★☆☆☆☆ (1.0 — Poor)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Review / Website Feedback *</label>
+              <textarea id="rev-comment" rows="3" required placeholder="Tell us about the food taste, handi portion, or website experience..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-200 focus:outline-none focus:border-royal-700"></textarea>
+            </div>
+
+            <!-- Camera / Gallery / File Upload -->
+            <div>
+              <label class="block font-bold text-stone-700 mb-1.5">Attach Photo / File (Camera, Gallery or File)</label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="cursor-pointer py-2 px-2.5 rounded-xl bg-white hover:bg-ivory-100 border border-ivory-200 text-royal-900 font-bold text-[11px] flex items-center justify-center gap-1 transition">
+                  <i class="fa-solid fa-camera text-royal-700"></i> Camera
+                  <input type="file" id="rev-camera-file" accept="image/*" capture="environment" class="hidden" onchange="handleReviewMediaUpload(this)" />
+                </label>
+                <label class="cursor-pointer py-2 px-2.5 rounded-xl bg-white hover:bg-ivory-100 border border-ivory-200 text-royal-900 font-bold text-[11px] flex items-center justify-center gap-1 transition">
+                  <i class="fa-solid fa-images text-emerald-700"></i> Gallery
+                  <input type="file" id="rev-gallery-file" accept="image/*" class="hidden" onchange="handleReviewMediaUpload(this)" />
+                </label>
+                <label class="cursor-pointer py-2 px-2.5 rounded-xl bg-white hover:bg-ivory-100 border border-ivory-200 text-royal-900 font-bold text-[11px] flex items-center justify-center gap-1 transition">
+                  <i class="fa-solid fa-file text-amber-700"></i> File
+                  <input type="file" id="rev-any-file" accept="image/*,.pdf,.txt" class="hidden" onchange="handleReviewMediaUpload(this)" />
+                </label>
+              </div>
+              <div id="rev-preview-wrap" class="hidden mt-2.5 p-2 rounded-2xl bg-white border border-ivory-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img id="rev-preview-img" src="" alt="Attached preview" class="w-12 h-12 rounded-xl object-cover shrink-0 hidden" />
+                  <span id="rev-preview-label" class="text-[11px] font-bold text-stone-700 truncate">Attached file</span>
+                </div>
+                <button type="button" onclick="clearReviewMedia()" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold shrink-0">Remove</button>
+              </div>
+              <input type="hidden" id="rev-media-data" value="" />
+              <input type="hidden" id="rev-media-name" value="" />
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-2xl gold-gradient text-royal-950 font-extrabold text-xs sm:text-sm shadow hover:brightness-105 transition">
+              <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Review &amp; Feedback
+            </button>
+          </form>
         </div>
-        <div class="form-group">
-          <label>Aapka Review *</label>
-          <textarea id="revText" rows="2" placeholder="Biryani ka swad aur service kaisi lagi?" required></textarea>
+
+        <!-- Reviews Display Grid -->
+        <div id="reviews-list" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (All Links Organized at Bottom, No Website File Download, Admin Login Only in Header) -->
+  <footer id="footer-links" class="bg-royal-950 text-ivory-100 pt-12 pb-8 mt-auto border-t border-gold-400/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-8 text-xs sm:text-sm">
+      <!-- Brand & Address -->
+      <div class="md:col-span-2 space-y-2.5">
+        <div id="footer-brand-name" class="font-display text-2xl font-extrabold text-gold-300">BIRYANI MAHAL • बिरयानी महल</div>
+        <p id="footer-address-text" class="text-ivory-200/85 leading-relaxed">
+          Near Ritu Ceramic, Ganga Nagar, Hathgarh, Kunda More, Deoghar, Jharkhand 814143
+        </p>
+        <p class="text-ivory-200/80">
+          Customer Support &amp; WhatsApp: <a id="footer-phone-link" href="tel:+919934002286" class="text-gold-300 font-bold underline">+91 99340 02286</a>
+        </p>
+        <p id="footer-timing-text" class="text-ivory-200/75">Open All 7 Days: 11:00 AM – 11:00 PM</p>
+        <div class="pt-2 flex flex-wrap gap-2">
+          <a href="https://wa.me/919934002286?text=Hello%20Biryani%20Mahal%20Deoghar%2C%20I%20want%20to%20place%20a%20WhatsApp%20order!" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-royal-950 font-extrabold text-xs inline-flex items-center gap-1.5">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp Order
+          </a>
+          <button type="button" onclick="openSupportModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-400/35 text-gold-300 font-bold text-xs inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-headset"></i> Contact &amp; Support
+          </button>
+          <a href="https://www.google.com/maps/search/?api=1&query=Biryani+Mahal+Kunda+More+Deoghar" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-royal-950 font-extrabold text-xs inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-star"></i> Rate on Google Maps
+          </a>
         </div>
-        <button type="submit" class="btn btn-outline">Website Par Review Post Karein</button>
-      </form>
+      </div>
 
-      <div id="reviewsList"></div>
-    </section>
+      <!-- Navigation Links -->
+      <div class="space-y-2">
+        <div class="font-bold text-gold-300 uppercase tracking-wider text-xs">Explore</div>
+        <div class="flex flex-col gap-1.5 text-ivory-200/85">
+          <a href="#top" class="hover:text-gold-300">Home</a>
+          <a href="#menu" class="hover:text-gold-300">100-Dish Menu</a>
+          <a href="#specials-combos" class="hover:text-gold-300">1 Kg &amp; 2 Kg Handis</a>
+          <a href="#offers-social" class="hover:text-gold-300">Coupons &amp; Offers</a>
+          <a href="#booking" class="hover:text-gold-300">Book a Family Table</a>
+          <a href="#reviews" class="hover:text-gold-300">Reviews &amp; Feedback</a>
+        </div>
+      </div>
 
-    <!-- Quick Links & Contact -->
-    <section class="card">
-      <h3>Quick Links</h3>
-      <ul class="quick-links">
-        <li><a href="#menuSection">Full Menu</a></li>
-        <li><a href="#reviewsSection">Google & Website Reviews</a></li>
-        <li><a href="https://wa.me/919934002286" target="_blank" rel="noopener">WhatsApp Direct Chat</a></li>
-        <li><button onclick="openModal('ordersModal')">Track My Orders (Sirf Aapke Orders)</button></li>
-      </ul>
-    </section>
+      <!-- Direct Links & Support -->
+      <div class="space-y-2">
+        <div class="font-bold text-gold-300 uppercase tracking-wider text-xs">Connect &amp; Support</div>
+        <div class="flex flex-col gap-1.5 text-ivory-200/85">
+          <button type="button" onclick="openCustomerLoginModal()" class="text-left underline text-gold-300 hover:text-gold-200">Customer Login / View Order</button>
+          <button type="button" onclick="openSupportModal()" class="text-left underline text-amber-300 hover:text-amber-200">Contact Us &amp; Support</button>
+          <a href="https://wa.me/919934002286?text=Hello%20Biryani%20Mahal%20Deoghar!" target="_blank" rel="noopener" class="underline text-emerald-300 hover:text-emerald-200">WhatsApp Order Chat</a>
+          <a href="https://www.instagram.com/biryani_mahal_deoghar/" target="_blank" rel="noopener" class="underline text-pink-300 hover:text-pink-200">Instagram (@biryani_mahal_deoghar)</a>
+          <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJw9um_Es98TkRoCpou6L41es" target="_blank" rel="noopener" class="underline text-gold-200 hover:text-gold-300">Google Maps Location</a>
+        </div>
+      </div>
+    </div>
 
-    <section class="card">
-      <h3>Contact & Timings</h3>
-      <ul class="contact-list">
-        <li>📍 <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF3-VpqM98TkRB0LHudzQd7E" target="_blank" rel="noopener">Kunda Bypass Road, Near Kunda More, देवघर, Jharkhand 814143 (Google Maps)</a></li>
-        <li>📞 <a href="tel:+919934002286">+91 99340 02286</a></li>
-        <li>💬 <a href="https://wa.me/919934002286" target="_blank" rel="noopener">wa.me/919934002286</a></li>
-        <li>✉️ biryanimahaldeoghar01@gmail.com</li>
-        <li>🕒 11:00 AM – 11:00 PM (All 7 Days)</li>
-      </ul>
-    </section>
-
-  </div>
-
-  <!-- Clean Footer (No index.html download or public Admin Login button) -->
-  <footer>
-    <p>© 2026 Biryani Mahal (बिरयानी महल), देवघर. All rights reserved.</p>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 pt-5 border-t border-white/10 text-center text-[11px] sm:text-xs text-ivory-200/65">
+      © <span id="footer-year">2026</span> Biryani Mahal (बिरयानी महल), देवघर. All rights reserved.
+    </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/919934002286" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <!-- ORDER BAG & CHECKOUT MODAL -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/70 items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-5">
+      <div class="flex items-center justify-between border-b pb-3">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-royal-950">Your Order Bag</h3>
+          <p class="text-xs text-stone-500">Review items, apply coupon codes &amp; enter delivery details</p>
+        </div>
+        <button type="button" onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-ivory-100 text-stone-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-  <!-- Bag / Checkout Modal -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal-box">
-      <h3>🛒 Aapka Bag</h3>
-      <div id="cartItems" style="margin:12px 0;"></div>
-      <div id="checkoutArea" style="display:none; border-top:1px solid var(--border); padding-top:12px;">
-        <form id="orderForm">
-          <div class="form-group">
-            <label>Aapka Naam *</label>
-            <input type="text" id="ordName" required />
+      <div id="cart-items-list" class="space-y-2.5"></div>
+
+      <!-- Coupon Input -->
+      <div class="flex flex-wrap sm:flex-nowrap gap-2 pt-1">
+        <input type="text" id="coupon-code-input" placeholder="Coupon code (MAHAL20, DEOGHAR100, ROYAL15)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 text-xs sm:text-sm uppercase font-bold" />
+        <button type="button" onclick="applyCouponCode()" class="px-4 py-2.5 rounded-xl bg-royal-900 text-gold-300 font-extrabold text-xs sm:text-sm">Apply</button>
+      </div>
+      <div id="coupon-status-msg" class="text-xs font-bold text-emerald-700"></div>
+
+      <!-- Bill Summary -->
+      <div id="cart-bill-box" class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-1.5 text-xs sm:text-sm"></div>
+
+      <!-- Checkout Form -->
+      <form id="checkout-form" class="space-y-3 border-t pt-4">
+        <div class="font-extrabold text-sm text-royal-950">Customer &amp; Delivery Details</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <input type="text" id="cust-name" required placeholder="Customer Name *" class="px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 focus:outline-none focus:border-royal-700" />
+          <input type="tel" id="cust-phone" required placeholder="Mobile Number *" class="px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 focus:outline-none focus:border-royal-700" />
+        </div>
+        <textarea id="cust-address" rows="2" required placeholder="Complete Delivery Address (House/Flat, Street, Landmark, Deoghar) *" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 text-xs sm:text-sm focus:outline-none focus:border-royal-700"></textarea>
+
+        <!-- Optional Camera / Gallery / File Attachment for Order -->
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Landmark Photo / File (Optional)</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer py-2 px-2 rounded-xl bg-ivory-50 hover:bg-ivory-100 border border-ivory-200 text-stone-700 font-bold text-[11px] flex items-center justify-center gap-1">
+              <i class="fa-solid fa-camera text-royal-700"></i> Camera
+              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleOrderFileUpload(this)" />
+            </label>
+            <label class="cursor-pointer py-2 px-2 rounded-xl bg-ivory-50 hover:bg-ivory-100 border border-ivory-200 text-stone-700 font-bold text-[11px] flex items-center justify-center gap-1">
+              <i class="fa-solid fa-images text-emerald-700"></i> Gallery
+              <input type="file" accept="image/*" class="hidden" onchange="handleOrderFileUpload(this)" />
+            </label>
+            <label class="cursor-pointer py-2 px-2 rounded-xl bg-ivory-50 hover:bg-ivory-100 border border-ivory-200 text-stone-700 font-bold text-[11px] flex items-center justify-center gap-1">
+              <i class="fa-solid fa-paperclip text-amber-700"></i> File
+              <input type="file" accept="image/*,.pdf,.txt" class="hidden" onchange="handleOrderFileUpload(this)" />
+            </label>
           </div>
-          <div class="form-group">
-            <label>Mobile Number *</label>
-            <input type="tel" id="ordPhone" pattern="[0-9]{10}" maxlength="10" required />
+          <div id="order-file-chip" class="hidden mt-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold flex items-center justify-between">
+            <span id="order-file-name" class="truncate">File attached</span>
+            <button type="button" onclick="clearOrderFile()" class="text-rose-600 font-extrabold ml-2">Remove</button>
           </div>
-          <div class="form-group">
-            <label>Delivery Address (Deoghar) *</label>
-            <textarea id="ordAddress" rows="2" required></textarea>
+          <input type="hidden" id="cust-file-data" value="" />
+          <input type="hidden" id="cust-file-name" value="" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl gold-gradient text-royal-950 font-extrabold text-sm shadow-lg hover:brightness-105 transition">
+          <i class="fa-solid fa-check-circle mr-1.5"></i> Place Order Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CUSTOMER LOGIN MODAL (Enter Mobile Number to View Your Orders) -->
+  <div id="customer-login-modal" class="fixed inset-0 z-50 hidden bg-black/70 items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2.5">
+        <h3 class="font-display text-lg font-extrabold text-royal-950">Customer Login</h3>
+        <button type="button" onclick="closeCustomerLoginModal()" class="text-stone-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="customer-login-form" class="space-y-3.5 text-xs sm:text-sm">
+        <p class="text-stone-600">Enter your mobile number to securely view your placed orders.</p>
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Mobile Number *</label>
+          <input type="tel" id="customer-login-phone" required placeholder="Enter 10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 font-semibold focus:outline-none focus:border-royal-700" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-royal-950 font-extrabold shadow">
+          View My Orders
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL (No Hint) -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-black/70 items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2.5">
+        <h3 class="font-display text-lg font-extrabold text-royal-950">Admin Login</h3>
+        <button type="button" onclick="closeAdminLoginModal()" class="text-stone-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="admin-login-form" class="space-y-3.5 text-xs sm:text-sm">
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Admin Username</label>
+          <input type="text" id="admin-username-input" required autocomplete="username" placeholder="Username" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 focus:outline-none focus:border-royal-700" />
+        </div>
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Password</label>
+          <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-200 focus:outline-none focus:border-royal-700" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 font-extrabold shadow">
+          Unlock Admin Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDERS & ADMIN CONTROL PANEL MODAL -->
+  <div id="orders-panel-modal" class="fixed inset-0 z-50 hidden bg-black/75 items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5">
+        <div>
+          <h3 id="panel-modal-title" class="font-display text-xl font-extrabold text-royal-950">Your Orders</h3>
+          <p id="panel-modal-subtitle" class="text-xs text-stone-500">Private order history</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="admin-logout-btn" onclick="logoutAdminSession()" class="hidden px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 font-bold text-xs">
+            Logout Admin
+          </button>
+          <button type="button" onclick="closeOrdersPanelModal()" class="w-8 h-8 rounded-full bg-ivory-100 text-stone-700 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Customer Mobile Lookup Bar (Non-Admin View) -->
+      <div id="customer-lookup-bar" class="hidden p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <input type="tel" id="lookup-phone-field" oninput="renderCustomerOrdersView()" placeholder="Filter by your mobile number..." class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl bg-white border border-ivory-200 font-semibold" />
+        <button type="button" onclick="clearCustomerFilter()" class="px-3.5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-xs">
+          Reset
+        </button>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div id="admin-tabs-bar" class="hidden flex flex-wrap gap-2">
+        <button type="button" id="tab-btn-orders" onclick="switchAdminTab('orders')" class="px-4 py-2 rounded-xl bg-royal-900 text-gold-300 font-extrabold text-xs">
+          Order History
+        </button>
+        <button type="button" id="tab-btn-customers" onclick="switchAdminTab('customers')" class="px-4 py-2 rounded-xl bg-ivory-100 text-stone-700 font-extrabold text-xs">
+          Customer Details Archive
+        </button>
+        <button type="button" id="tab-btn-menu" onclick="switchAdminTab('menu')" class="px-4 py-2 rounded-xl bg-ivory-100 text-stone-700 font-extrabold text-xs">
+          Edit All Menu &amp; Dishes
+        </button>
+        <button type="button" id="tab-btn-offers" onclick="switchAdminTab('offers')" class="px-4 py-2 rounded-xl bg-ivory-100 text-stone-700 font-extrabold text-xs">
+          Offers, Discounts &amp; Coupons
+        </button>
+        <button type="button" id="tab-btn-settings" onclick="switchAdminTab('settings')" class="px-4 py-2 rounded-xl bg-ivory-100 text-stone-700 font-extrabold text-xs">
+          Password &amp; Store Details
+        </button>
+      </div>
+
+      <!-- Tab 1: Orders List -->
+      <div id="panel-orders-tab" class="space-y-3"></div>
+
+      <!-- Tab 2: Persistent Customer Details Archive (Name, Mobile Number, Address, Order Date) -->
+      <div id="panel-customers-tab" class="hidden space-y-4 text-xs sm:text-sm"></div>
+
+      <!-- Tab 3: Edit All Menu & Dishes (Add / Edit Name, Category, Image, Description, Variants & Prices, Delete) -->
+      <div id="panel-menu-tab" class="hidden space-y-5 text-xs sm:text-sm">
+        <form id="admin-dish-form" class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <div id="dish-form-heading" class="font-extrabold text-sm text-royal-950">Add New Dish to Menu</div>
+            <button type="button" onclick="resetDishEditorForm()" class="text-xs font-bold text-stone-500 hover:text-stone-800">Clear Form</button>
           </div>
-          <button type="submit" class="btn btn-gold">Order Place Karein</button>
+          <input type="hidden" id="edit-dish-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Dish Name *</label>
+              <input type="text" id="dish-name-inp" required placeholder="e.g., Special Handi Dum Biryani" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Category *</label>
+              <select id="dish-cat-inp" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-bold">
+                <option value="Biryani & Handi">Biryani &amp; Handi</option>
+                <option value="Momos & Dimsums">Momos &amp; Dimsums</option>
+                <option value="Italian">Italian</option>
+                <option value="Starters & Tandoori">Starters &amp; Tandoori</option>
+                <option value="Indian Main Course">Indian Main Course</option>
+                <option value="Chinese & Wok">Chinese &amp; Wok</option>
+                <option value="Breads & Rice">Breads &amp; Rice</option>
+                <option value="Desserts & Beverages">Desserts &amp; Beverages</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Diet Type *</label>
+              <select id="dish-diet-inp" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-bold">
+                <option value="NONVEG">Non-Veg</option>
+                <option value="VEG">Pure Veg</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Description *</label>
+              <input type="text" id="dish-desc-inp" required placeholder="Short appetizing description..." class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Image URL or Upload Photo</label>
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="dish-img-inp" placeholder="https://... or upload photo" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+                <label title="Upload dish image" class="cursor-pointer px-3 py-2 rounded-xl bg-royal-900 text-gold-300 font-bold text-xs shrink-0">
+                  <i class="fa-solid fa-camera"></i>
+                  <input type="file" accept="image/*" class="hidden" onchange="handleAdminDishPhoto(this)" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant Prices (Half / Full / 1 Kg / 2 Kg or Single Price) -->
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">
+              Variants &amp; Prices (Format: <span class="font-mono text-royal-800">Half:160, Full:280, 1 Kg Handi:549, 2 Kg Handi:1049</span> or <span class="font-mono text-royal-800">Standard:180</span>) *
+            </label>
+            <input type="text" id="dish-variants-inp" required placeholder="Half:160, Full:280, 1 Kg Handi:549, 2 Kg Handi:1049" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-semibold" />
+          </div>
+
+          <button type="submit" id="dish-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow">
+            <i class="fa-solid fa-plus mr-1"></i> Save Dish to Menu
+          </button>
+        </form>
+
+        <!-- Searchable Admin Menu Editor List -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <input type="text" id="admin-menu-filter-inp" oninput="renderAdminMenuEditorList()" placeholder="Filter dishes in editor..." class="px-3.5 py-2 rounded-xl bg-ivory-50 border border-ivory-200 text-xs w-full sm:w-64" />
+            <button type="button" onclick="restoreDefault100Menu()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">
+              Restore Default 100 Dishes
+            </button>
+          </div>
+          <div id="admin-menu-editor-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Offers, Discounts & Coupons Manager -->
+      <div id="panel-offers-tab" class="hidden space-y-6 text-xs sm:text-sm">
+        <form id="admin-offer-form" class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <div id="offer-form-heading" class="font-extrabold text-sm text-royal-950">Add / Edit Special Offer or Combo</div>
+            <button type="button" onclick="resetOfferForm()" class="text-xs font-bold text-stone-500 hover:text-stone-800">Clear</button>
+          </div>
+          <input type="hidden" id="edit-offer-id" value="" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Badge Label *</label>
+              <input type="text" id="offer-badge-inp" required placeholder="e.g., 1 KG FAMILY HANDI" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Combo / Offer Title *</label>
+              <input type="text" id="offer-title-inp" required placeholder="e.g., Royal Handi Feast" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Price (₹) *</label>
+              <input type="number" id="offer-price-inp" min="1" required placeholder="499" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">Offer Description *</label>
+            <input type="text" id="offer-desc-inp" required placeholder="What is included in this special combo or offer..." class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow">
+            <i class="fa-solid fa-plus mr-1"></i> Save Special Offer
+          </button>
+        </form>
+
+        <div id="admin-offers-list" class="space-y-2"></div>
+
+        <form id="admin-coupon-form" class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-3 border-t-4 border-t-royal-900">
+          <div class="flex items-center justify-between">
+            <div id="coupon-form-heading" class="font-extrabold text-sm text-royal-950">Add / Edit Discount Coupon</div>
+            <button type="button" onclick="resetCouponForm()" class="text-xs font-bold text-stone-500 hover:text-stone-800">Clear</button>
+          </div>
+          <input type="hidden" id="edit-coupon-code-old" value="" />
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Coupon Code *</label>
+              <input type="text" id="coupon-code-inp" required placeholder="e.g., EID25" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 uppercase font-extrabold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Discount Type *</label>
+              <select id="coupon-type-inp" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-bold">
+                <option value="pct">Percentage (% OFF)</option>
+                <option value="flat">Flat Amount (₹ OFF)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Discount Value *</label>
+              <input type="number" id="coupon-val-inp" min="1" required placeholder="20" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Min Order (₹)</label>
+              <input type="number" id="coupon-min-inp" min="0" value="0" placeholder="299" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">Coupon Tagline / Note</label>
+            <input type="text" id="coupon-note-inp" placeholder="e.g., Valid on orders ₹299+" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 font-extrabold text-xs shadow">
+            <i class="fa-solid fa-ticket mr-1"></i> Save Discount Coupon
+          </button>
+        </form>
+
+        <div id="admin-coupons-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Tab 5: Change Admin Password & Store / Contact Details -->
+      <div id="panel-settings-tab" class="hidden space-y-6 text-xs sm:text-sm">
+        <form id="admin-password-change-form" class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-3">
+          <div class="font-extrabold text-sm text-royal-950">Change Admin Username &amp; Password</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Current Password *</label>
+              <input type="password" id="curr-admin-pass" required placeholder="Current password" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">New Admin Username *</label>
+              <input type="text" id="new-admin-user" required placeholder="admin" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">New Password *</label>
+              <input type="password" id="new-admin-pass" required minlength="4" placeholder="New password" class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-semibold" />
+            </div>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 font-extrabold text-xs shadow">
+            <i class="fa-solid fa-key mr-1"></i> Update Admin Credentials
+          </button>
+        </form>
+
+        <form id="admin-store-details-form" class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-3">
+          <div class="font-extrabold text-sm text-royal-950">Edit Restaurant, Address, Phone &amp; Timing Details</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Restaurant Display Name *</label>
+              <input type="text" id="store-name-inp" required class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Support / WhatsApp Phone *</label>
+              <input type="text" id="store-phone-inp" required class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Address *</label>
+              <input type="text" id="store-address-inp" required class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Open Hours *</label>
+              <input type="text" id="store-timing-inp" required class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200" />
+            </div>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow">
+            <i class="fa-solid fa-floppy-disk mr-1"></i> Save Store &amp; Contact Details
+          </button>
         </form>
       </div>
-      <div style="margin-top:12px; text-align:right;">
-        <button class="btn btn-outline" onclick="closeModal('cartModal')">Close</button>
-      </div>
     </div>
   </div>
 
-  <!-- Customer Own Orders Only Modal -->
-  <div class="modal-backdrop" id="ordersModal">
-    <div class="modal-box">
-      <h3>📦 Mere Orders (Sirf Aapke Orders)</h3>
-      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
-        Yahan aapko sirf aapke dwara place kiye gaye orders dikhenge. Kisi aur customer ka order yahan nahi dikhega.
-      </p>
-      <div id="myOrdersList"></div>
-      <div style="margin-top:14px; text-align:right;">
-        <button class="btn btn-outline" onclick="closeModal('ordersModal')">Close</button>
+  <!-- CONTACT US & CUSTOMER SUPPORT MODAL -->
+  <div id="support-modal" class="fixed inset-0 z-50 hidden bg-black/70 items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 text-xs sm:text-sm">
+      <div class="flex items-center justify-between border-b pb-2.5">
+        <h3 class="font-display text-lg font-extrabold text-royal-950">Contact Us &amp; Customer Support</h3>
+        <button type="button" onclick="closeSupportModal()" class="text-stone-500"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
+
+      <div class="p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-1.5 text-stone-700">
+        <div><strong class="text-royal-950">Biryani Mahal (बिरयानी महल)</strong></div>
+        <div>Near Ritu Ceramic, Ganga Nagar, Hathgarh, Kunda More, Deoghar, Jharkhand 814143</div>
+        <div>Support Line: <a href="tel:+919934002286" class="text-royal-900 font-bold underline">+91 99340 02286</a></div>
+        <div>Timing: 11:00 AM – 11:00 PM (All 7 Days)</div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="tel:+919934002286" class="py-2.5 px-3 rounded-xl bg-royal-900 text-gold-300 font-extrabold text-xs text-center flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-phone"></i> Call Support
+        </a>
+        <a href="https://wa.me/919934002286?text=Hello%20Biryani%20Mahal%20Deoghar%2C%20I%20need%20customer%20support%20/%20order%20help." target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp Support
+        </a>
+      </div>
+
+      <form id="support-form" class="space-y-2.5 border-t pt-3">
+        <input type="text" id="sup-name" required placeholder="Your Name *" class="w-full px-3.5 py-2 rounded-xl bg-ivory-50 border border-ivory-200" />
+        <input type="tel" id="sup-phone" required placeholder="Your Mobile Number *" class="w-full px-3.5 py-2 rounded-xl bg-ivory-50 border border-ivory-200" />
+        <textarea id="sup-msg" rows="2" required placeholder="Describe your query or order assistance needed..." class="w-full px-3.5 py-2 rounded-xl bg-ivory-50 border border-ivory-200"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl gold-gradient text-royal-950 font-extrabold">Send Support Message</button>
+      </form>
     </div>
   </div>
 
-  <!-- Secret Admin Orders Modal (Open via URL #bm-admin-2026) -->
-  <div class="modal-backdrop" id="secretAdminModal">
-    <div class="modal-box" style="max-width:760px;">
-      <h3>🔐 Admin Orders View</h3>
-      <div id="adminAllOrdersList"></div>
-      <div style="margin-top:14px; text-align:right;">
-        <button class="btn btn-outline" onclick="closeModal('secretAdminModal')">Close</button>
-      </div>
-    </div>
-  </div>
-
+  <!-- APPLICATION SCRIPT -->
   <script>
-    const ADMIN_PIN = "1234"; // Apna secret PIN set karein
-    const MY_ORDER_IDS_KEY = "bm_my_order_ids_v1";
-    const ALL_ORDERS_KEY = "bm_all_orders_v1";
-    const REVIEWS_KEY = "bm_reviews_v1";
+    const PHOTOS = {
+      biryani1: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+      biryani2: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80',
+      biryani3: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80',
+      biryani4: 'https://images.unsplash.com/photo-1642821373181-696a54913e93?auto=format&fit=crop&w=800&q=80',
+      momos1: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+      momos2: 'https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=800&q=80',
+      pizza1: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
+      pizza2: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
+      pizza3: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
+      pasta1: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80',
+      pasta2: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=800&q=80',
+      pasta3: 'https://images.unsplash.com/photo-1608756687911-aa1599ab3bd9?auto=format&fit=crop&w=800&q=80',
+      starter1: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+      starter2: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
+      starter3: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80',
+      starter4: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80',
+      curry1: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80',
+      curry2: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
+      curry3: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80',
+      curry4: 'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=800&q=80',
+      chinese1: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80',
+      chinese2: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+      chinese3: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80',
+      bread1: 'https://images.unsplash.com/photo-1600628422019-4afd5d006377?auto=format&fit=crop&w=800&q=80',
+      bread2: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
+      drink1: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+      drink2: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80',
+      dessert1: 'https://images.unsplash.com/photo-1589119908995-c6837920612d?auto=format&fit=crop&w=800&q=80',
+      dessert2: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80'
+    };
 
-    let cart = [];
+    const biryaniVariants = (h, f, k1, k2) => [
+      { label: 'Half', price: h },
+      { label: 'Full', price: f },
+      { label: '1 Kg Handi', price: k1 },
+      { label: '2 Kg Handi', price: k2 }
+    ];
 
-    function openModal(id) {
-      if (id === 'cartModal') renderCart();
-      if (id === 'ordersModal') renderMyOrdersOnly();
-      document.getElementById(id).style.display = 'flex';
+    const DEFAULT_100_MENU = [
+      // Biryani & Handi (Half, Full, 1 Kg Handi, 2 Kg Handi)
+      { id: 'bm-001', name: 'Royal Chicken Dum Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Aromatic long-grain basmati layered with spiced chicken, saffron & mint.', img: PHOTOS.biryani1, variants: biryaniVariants(150, 270, 549, 1049) },
+      { id: 'bm-002', name: 'Hyderabadi Chicken Tikka Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Chargrilled chicken tikka folded into fragrant dum biryani rice.', img: PHOTOS.biryani2, variants: biryaniVariants(170, 310, 620, 1190) },
+      { id: 'bm-003', name: 'Lucknowi Awadhi Chicken Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Delicate rose, kewra & yakhni spiced slow-cooked chicken biryani.', img: PHOTOS.biryani3, variants: biryaniVariants(165, 295, 595, 1140) },
+      { id: 'bm-004', name: 'Shahi Mutton Dum Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Succulent bone-in mutton slow-cooked over glowing charcoal dum.', img: PHOTOS.biryani4, variants: biryaniVariants(220, 390, 780, 1490) },
+      { id: 'bm-005', name: 'Awadhi Mutton Handi Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Rich mutton & basmati handi sealed with dough for royal aroma.', img: PHOTOS.biryani1, variants: biryaniVariants(230, 410, 810, 1550) },
+      { id: 'bm-006', name: 'Egg Masala Dum Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Spiced masala eggs nestled in fluffy saffron-kissed basmati rice.', img: PHOTOS.biryani2, variants: biryaniVariants(120, 210, 420, 790) },
+      { id: 'bm-007', name: 'Double Egg Keema Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Two boiled eggs with savory spiced mince & caramelized onions.', img: PHOTOS.biryani3, variants: biryaniVariants(140, 250, 495, 940) },
+      { id: 'bm-008', name: 'Fish Tikka Dum Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Flaky marinated boneless fish layered with fragrant coastal spices.', img: PHOTOS.biryani4, variants: biryaniVariants(185, 330, 650, 1250) },
+      { id: 'bm-009', name: 'Prawns Malai Dum Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Juicy prawns simmered in mild spices & layered with long basmati.', img: PHOTOS.biryani1, variants: biryaniVariants(240, 430, 840, 1620) },
+      { id: 'bm-010', name: 'Subz Handi Dum Biryani', cat: 'Biryani & Handi', diet: 'VEG', desc: 'Garden vegetables, green peas & herbs dum-cooked with basmati.', img: PHOTOS.biryani2, variants: biryaniVariants(120, 210, 410, 780) },
+      { id: 'bm-011', name: 'Paneer Tikka Dum Biryani', cat: 'Biryani & Handi', diet: 'VEG', desc: 'Smoky paneer tikka cubes & fragrant biryani masala with raita.', img: PHOTOS.biryani3, variants: biryaniVariants(150, 270, 530, 999) },
+      { id: 'bm-012', name: 'Mushroom & Matar Dum Biryani', cat: 'Biryani & Handi', diet: 'VEG', desc: 'Button mushrooms & sweet peas tossed with whole garam masala.', img: PHOTOS.biryani4, variants: biryaniVariants(145, 260, 510, 960) },
+      { id: 'bm-013', name: 'Soya Chaap Dum Biryani', cat: 'Biryani & Handi', diet: 'VEG', desc: 'Protein-rich malai & masala soya chaap layered in dum rice.', img: PHOTOS.biryani1, variants: biryaniVariants(140, 250, 490, 930) },
+      { id: 'bm-014', name: 'Kashmiri Dry Fruit Veg Biryani', cat: 'Biryani & Handi', diet: 'VEG', desc: 'Cashews, almonds, raisins, paneer & saffron in fragrant rice.', img: PHOTOS.biryani2, variants: biryaniVariants(165, 295, 580, 1110) },
+      { id: 'bm-015', name: 'Chicken Boneless Zafrani Biryani', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Tender boneless chicken chunks infused with saffron & ghee.', img: PHOTOS.biryani3, variants: biryaniVariants(175, 315, 625, 1195) },
+      { id: 'bm-016', name: 'Biryani Mahal Special Family Handi', cat: 'Biryani & Handi', diet: 'NONVEG', desc: 'Signature house handi with extra tender meat, boiled egg & salan.', img: PHOTOS.biryani4, variants: biryaniVariants(185, 335, 660, 1260) },
+
+      // Momos & Dimsums
+      { id: 'bm-017', name: 'Classic Veg Steamed Momos', cat: 'Momos & Dimsums', diet: 'VEG', desc: 'Soft steamed dumplings stuffed with seasoned cabbage, carrot & herbs.', img: PHOTOS.momos1, variants: [{ label: 'Half (5 Pcs)', price: 70 }, { label: 'Full (10 Pcs)', price: 120 }] },
+      { id: 'bm-018', name: 'Classic Chicken Steamed Momos', cat: 'Momos & Dimsums', diet: 'NONVEG', desc: 'Juicy minced chicken dumplings served with fiery red chutney.', img: PHOTOS.momos2, variants: [{ label: 'Half (5 Pcs)', price: 90 }, { label: 'Full (10 Pcs)', price: 160 }] },
+      { id: 'bm-019', name: 'Paneer & Corn Steamed Momos', cat: 'Momos & Dimsums', diet: 'VEG', desc: 'Cottage cheese & sweet corn filling wrapped in delicate dough.', img: PHOTOS.momos1, variants: [{ label: 'Half (5 Pcs)', price: 85 }, { label: 'Full (10 Pcs)', price: 150 }] },
+      { id: 'bm-020', name: 'Crispy Golden Fried Veg Momos', cat: 'Momos & Dimsums', diet: 'VEG', desc: 'Crunchy deep-fried veg momos with spicy schezwan & mayo dip.', img: PHOTOS.momos2, variants: [{ label: 'Half (5 Pcs)', price: 80 }, { label: 'Full (10 Pcs)', price: 140 }] },
+      { id: 'bm-021', name: 'Crispy Golden Fried Chicken Momos', cat: 'Momos & Dimsums', diet: 'NONVEG', desc: 'Golden crisp chicken momos tossed with chat masala & dips.', img: PHOTOS.momos1, variants: [{ label: 'Half (5 Pcs)', price: 100 }, { label: 'Full (10 Pcs)', price: 180 }] },
+      { id: 'bm-022', name: 'Tandoori Malai Veg Momos', cat: 'Momos & Dimsums', diet: 'VEG', desc: 'Creamy malai-marinated veg momos roasted in the clay tandoor.', img: PHOTOS.momos2, variants: [{ label: 'Half (5 Pcs)', price: 105 }, { label: 'Full (10 Pcs)', price: 190 }] },
+      { id: 'bm-023', name: 'Tandoori Tikka Chicken Momos', cat: 'Momos & Dimsums', diet: 'NONVEG', desc: 'Smoky tandoori spiced chicken momos with mint chutney.', img: PHOTOS.momos1, variants: [{ label: 'Half (5 Pcs)', price: 120 }, { label: 'Full (10 Pcs)', price: 215 }] },
+      { id: 'bm-024', name: 'Kurkure Crunchy Veg Momos', cat: 'Momos & Dimsums', diet: 'VEG', desc: 'Extra-crunchy crumb-coated veg momos with tangy dip.', img: PHOTOS.momos2, variants: [{ label: 'Half (5 Pcs)', price: 95 }, { label: 'Full (10 Pcs)', price: 170 }] },
+      { id: 'bm-025', name: 'Kurkure Crunchy Chicken Momos', cat: 'Momos & Dimsums', diet: 'NONVEG', desc: 'Crisp crumb-fried chicken momos bursting with spiced filling.', img: PHOTOS.momos1, variants: [{ label: 'Half (5 Pcs)', price: 115 }, { label: 'Full (10 Pcs)', price: 205 }] },
+      { id: 'bm-026', name: 'Chilli Garlic Pan-Tossed Veg Momos', cat: 'Momos & Dimsums', diet: 'VEG', desc: 'Wok-tossed veg momos in glossy chilli garlic sauce.', img: PHOTOS.momos2, variants: [{ label: 'Half (5 Pcs)', price: 95 }, { label: 'Full (10 Pcs)', price: 175 }] },
+      { id: 'bm-027', name: 'Chilli Garlic Pan-Tossed Chicken Momos', cat: 'Momos & Dimsums', diet: 'NONVEG', desc: 'Wok-seared chicken momos coated in fiery garlic chilli glaze.', img: PHOTOS.momos1, variants: [{ label: 'Half (5 Pcs)', price: 115 }, { label: 'Full (10 Pcs)', price: 210 }] },
+      { id: 'bm-028', name: 'Cheesy Baked Peri-Peri Momos', cat: 'Momos & Dimsums', diet: 'VEG', desc: 'Peri-peri spiced momos topped with melted mozzarella cheese.', img: PHOTOS.momos2, variants: [{ label: 'Half (5 Pcs)', price: 110 }, { label: 'Full (10 Pcs)', price: 195 }] },
+
+      // Italian
+      { id: 'bm-029', name: 'Classic Margherita Pizza', cat: 'Italian', diet: 'VEG', desc: 'San Marzano style tomato sauce, fresh mozzarella & basil.', img: PHOTOS.pizza1, variants: [{ label: 'Regular (8")', price: 169 }, { label: 'Medium (10")', price: 249 }, { label: 'Large (12")', price: 349 }] },
+      { id: 'bm-030', name: 'Farmhouse Garden Pizza', cat: 'Italian', diet: 'VEG', desc: 'Capsicum, sweet corn, red onion, olives & bubbly cheese.', img: PHOTOS.pizza2, variants: [{ label: 'Regular (8")', price: 199 }, { label: 'Medium (10")', price: 289 }, { label: 'Large (12")', price: 399 }] },
+      { id: 'bm-031', name: 'Tandoori Paneer Makhani Pizza', cat: 'Italian', diet: 'VEG', desc: 'Spiced paneer cubes, bell peppers & makhani cheese drizzle.', img: PHOTOS.pizza3, variants: [{ label: 'Regular (8")', price: 219 }, { label: 'Medium (10")', price: 319 }, { label: 'Large (12")', price: 429 }] },
+      { id: 'bm-032', name: 'Peppery Mushroom & Jalapeno Pizza', cat: 'Italian', diet: 'VEG', desc: 'Sauteed mushrooms, spicy jalapenos & mozzarella crust.', img: PHOTOS.pizza1, variants: [{ label: 'Regular (8")', price: 209 }, { label: 'Medium (10")', price: 299 }, { label: 'Large (12")', price: 409 }] },
+      { id: 'bm-033', name: 'Four Cheese Quattro Formaggi Pizza', cat: 'Italian', diet: 'VEG', desc: 'Rich blend of mozzarella, cheddar, processed & herb cheese.', img: PHOTOS.pizza2, variants: [{ label: 'Regular (8")', price: 239 }, { label: 'Medium (10")', price: 339 }, { label: 'Large (12")', price: 449 }] },
+      { id: 'bm-034', name: 'BBQ Chicken Feast Pizza', cat: 'Italian', diet: 'NONVEG', desc: 'Smoky BBQ chicken chunks, onions & extra cheese pull.', img: PHOTOS.pizza3, variants: [{ label: 'Regular (8")', price: 239 }, { label: 'Medium (10")', price: 339 }, { label: 'Large (12")', price: 459 }] },
+      { id: 'bm-035', name: 'Chicken Tikka & Onion Pizza', cat: 'Italian', diet: 'NONVEG', desc: 'Desi chicken tikka toppings over crisp golden pizza base.', img: PHOTOS.pizza1, variants: [{ label: 'Regular (8")', price: 249 }, { label: 'Medium (10")', price: 349 }, { label: 'Large (12")', price: 469 }] },
+      { id: 'bm-036', name: 'White Sauce Alfredo Penne Pasta', cat: 'Italian', diet: 'VEG', desc: 'Velvety garlic cream bechamel, broccoli, sweet corn & herbs.', img: PHOTOS.pasta1, variants: [{ label: 'Half', price: 159 }, { label: 'Full', price: 249 }] },
+      { id: 'bm-037', name: 'Red Sauce Arrabbiata Penne Pasta', cat: 'Italian', diet: 'VEG', desc: 'Zesty roasted tomato, garlic & red chilli flake penne.', img: PHOTOS.pasta2, variants: [{ label: 'Half', price: 149 }, { label: 'Full', price: 229 }] },
+      { id: 'bm-038', name: 'Pink Sauce Mix Penne Pasta', cat: 'Italian', diet: 'VEG', desc: 'Balanced fusion of creamy white sauce & tangy red marinara.', img: PHOTOS.pasta3, variants: [{ label: 'Half', price: 169 }, { label: 'Full', price: 259 }] },
+      { id: 'bm-039', name: 'Creamy Chicken Alfredo Pasta', cat: 'Italian', diet: 'NONVEG', desc: 'Tender herb-seared chicken strips in rich parmesan cream sauce.', img: PHOTOS.pasta1, variants: [{ label: 'Half', price: 189 }, { label: 'Full', price: 289 }] },
+      { id: 'bm-040', name: 'Spicy Chicken Arrabbiata Pasta', cat: 'Italian', diet: 'NONVEG', desc: 'Bold chilli-garlic tomato pasta with juicy chicken bites.', img: PHOTOS.pasta2, variants: [{ label: 'Half', price: 189 }, { label: 'Full', price: 289 }] },
+      { id: 'bm-041', name: 'Baked Veg & Cheese Lasagna', cat: 'Italian', diet: 'VEG', desc: 'Oven-baked pasta layers with marinara, veggies & melted cheese.', img: PHOTOS.pasta3, variants: [{ label: 'Standard', price: 249 }] },
+      { id: 'bm-042', name: 'Herb & Cheese Garlic Breadsticks', cat: 'Italian', diet: 'VEG', desc: 'Toasted garlic butter bread with oregano & mozzarella dip.', img: PHOTOS.pizza2, variants: [{ label: '4 Pcs', price: 129 }, { label: '8 Pcs', price: 229 }] },
+
+      // Starters & Tandoori
+      { id: 'bm-043', name: 'Paneer Tikka Shashlik', cat: 'Starters & Tandoori', diet: 'VEG', desc: 'Charcoal-roasted paneer cubes with bell peppers & onions.', img: PHOTOS.starter1, variants: [{ label: 'Half (4 Pcs)', price: 160 }, { label: 'Full (8 Pcs)', price: 290 }] },
+      { id: 'bm-044', name: 'Malai Paneer Tikka', cat: 'Starters & Tandoori', diet: 'VEG', desc: 'Creamy cardamom & cheese marinated paneer kebabs.', img: PHOTOS.starter2, variants: [{ label: 'Half (4 Pcs)', price: 175 }, { label: 'Full (8 Pcs)', price: 310 }] },
+      { id: 'bm-045', name: 'Hara Bhara Kebab', cat: 'Starters & Tandoori', diet: 'VEG', desc: 'Crispy spinach, green pea & potato patties with mint chutney.', img: PHOTOS.starter3, variants: [{ label: '6 Pcs', price: 150 }] },
+      { id: 'bm-046', name: 'Crispy Chilli Baby Corn', cat: 'Starters & Tandoori', diet: 'VEG', desc: 'Crunchy golden baby corn tossed with spring onions & peppers.', img: PHOTOS.starter4, variants: [{ label: 'Half', price: 155 }, { label: 'Full', price: 270 }] },
+      { id: 'bm-047', name: 'Tandoori Masala Soya Chaap', cat: 'Starters & Tandoori', diet: 'VEG', desc: 'Smoky tandoori chaap skewers brushed with spiced butter.', img: PHOTOS.starter1, variants: [{ label: 'Half', price: 145 }, { label: 'Full', price: 260 }] },
+      { id: 'bm-048', name: 'Afghani Malai Soya Chaap', cat: 'Starters & Tandoori', diet: 'VEG', desc: 'Rich cashew-cream marinated chaap grilled to perfection.', img: PHOTOS.starter2, variants: [{ label: 'Half', price: 160 }, { label: 'Full', price: 285 }] },
+      { id: 'bm-049', name: 'Crispy Honey Chilli Potato', cat: 'Starters & Tandoori', diet: 'VEG', desc: 'Sweet & spicy glazed potato fingers topped with sesame.', img: PHOTOS.starter3, variants: [{ label: 'Half', price: 130 }, { label: 'Full', price: 230 }] },
+      { id: 'bm-050', name: 'Dahi Ke Kebab', cat: 'Starters & Tandoori', diet: 'VEG', desc: 'Melt-in-mouth hung curd medallions with subtle spices.', img: PHOTOS.starter4, variants: [{ label: '6 Pcs', price: 165 }] },
+      { id: 'bm-051', name: 'Classic Tandoori Chicken', cat: 'Starters & Tandoori', diet: 'NONVEG', desc: 'Whole bone-in chicken marinated in curd & kashmiri chilli.', img: PHOTOS.starter1, variants: [{ label: 'Half', price: 220 }, { label: 'Full', price: 410 }] },
+      { id: 'bm-052', name: 'Chicken Tikka Angara', cat: 'Starters & Tandoori', diet: 'NONVEG', desc: 'Fiery smoky boneless chicken tikka with chaat masala.', img: PHOTOS.starter2, variants: [{ label: 'Half (4 Pcs)', price: 195 }, { label: 'Full (8 Pcs)', price: 360 }] },
+      { id: 'bm-053', name: 'Chicken Malai Seekh Kebab', cat: 'Starters & Tandoori', diet: 'NONVEG', desc: 'Juicy minced chicken seekhs infused with cream & herbs.', img: PHOTOS.starter3, variants: [{ label: 'Half', price: 190 }, { label: 'Full', price: 350 }] },
+      { id: 'bm-054', name: 'Chicken Pahadi Kebab', cat: 'Starters & Tandoori', diet: 'NONVEG', desc: 'Fresh coriander, mint & green chilli marinated chicken bites.', img: PHOTOS.starter4, variants: [{ label: 'Half', price: 195 }, { label: 'Full', price: 360 }] },
+      { id: 'bm-055', name: 'Crispy Chicken Lollipop', cat: 'Starters & Tandoori', diet: 'NONVEG', desc: 'Frenched chicken drumettes fried crisp with hot garlic dip.', img: PHOTOS.starter1, variants: [{ label: '4 Pcs', price: 185 }, { label: '8 Pcs', price: 350 }] },
+      { id: 'bm-056', name: 'Chicken 65 South Style', cat: 'Starters & Tandoori', diet: 'NONVEG', desc: 'Curry leaf, ginger & chilli tossed crispy chicken bites.', img: PHOTOS.starter2, variants: [{ label: 'Half', price: 190 }, { label: 'Full', price: 355 }] },
+      { id: 'bm-057', name: 'Ajwaini Fish Tikka', cat: 'Starters & Tandoori', diet: 'NONVEG', desc: 'Carom-scented boneless fish cubes grilled in tandoor.', img: PHOTOS.starter3, variants: [{ label: 'Half', price: 225 }, { label: 'Full', price: 420 }] },
+      { id: 'bm-058', name: 'Mutton Galouti Kebab', cat: 'Starters & Tandoori', diet: 'NONVEG', desc: 'Velvety spiced minced mutton kebabs served with warqi paratha.', img: PHOTOS.starter4, variants: [{ label: '4 Pcs', price: 240 }, { label: '8 Pcs', price: 460 }] },
+
+      // Indian Main Course
+      { id: 'bm-059', name: 'Butter Chicken (Murgh Makhani)', cat: 'Indian Main Course', diet: 'NONVEG', desc: 'Tandoori chicken simmered in silky tomato-butter gravy.', img: PHOTOS.curry1, variants: [{ label: 'Half', price: 210 }, { label: 'Full', price: 380 }] },
+      { id: 'bm-060', name: 'Kadai Chicken Masala', cat: 'Indian Main Course', diet: 'NONVEG', desc: 'Coarse coriander & capsicum tossed chicken in rich masala.', img: PHOTOS.curry2, variants: [{ label: 'Half', price: 200 }, { label: 'Full', price: 365 }] },
+      { id: 'bm-061', name: 'Chicken Handi Curry', cat: 'Indian Main Course', diet: 'NONVEG', desc: 'Slow-simmered homestyle chicken gravy in clay pot style.', img: PHOTOS.curry3, variants: [{ label: 'Half', price: 195 }, { label: 'Full', price: 355 }] },
+      { id: 'bm-062', name: 'Chicken Rara', cat: 'Indian Main Course', diet: 'NONVEG', desc: 'Chicken pieces cooked together with spiced chicken keema.', img: PHOTOS.curry4, variants: [{ label: 'Half', price: 225 }, { label: 'Full', price: 410 }] },
+      { id: 'bm-063', name: 'Chicken Korma Shahi', cat: 'Indian Main Course', diet: 'NONVEG', desc: 'Mild nut & onion-yogurt royal gravy with tender chicken.', img: PHOTOS.curry1, variants: [{ label: 'Half', price: 215 }, { label: 'Full', price: 390 }] },
+      { id: 'bm-064', name: 'Mutton Rogan Josh', cat: 'Indian Main Course', diet: 'NONVEG', desc: 'Kashmiri red chilli & fennel aromatic mutton curry.', img: PHOTOS.curry2, variants: [{ label: 'Half', price: 260 }, { label: 'Full', price: 480 }] },
+      { id: 'bm-065', name: 'Champaran Style Mutton Handi', cat: 'Indian Main Course', diet: 'NONVEG', desc: 'Whole garlic & mustard-spiced slow-cooked mutton handi.', img: PHOTOS.curry3, variants: [{ label: 'Half', price: 270 }, { label: 'Full', price: 495 }] },
+      { id: 'bm-066', name: 'Mutton Keema Matar', cat: 'Indian Main Course', diet: 'NONVEG', desc: 'Spiced minced mutton with sweet green peas & coriander.', img: PHOTOS.curry4, variants: [{ label: 'Half', price: 235 }, { label: 'Full', price: 430 }] },
+      { id: 'bm-067', name: 'Paneer Butter Masala', cat: 'Indian Main Course', diet: 'VEG', desc: 'Soft paneer cubes in rich tomato-cashew butter gravy.', img: PHOTOS.curry1, variants: [{ label: 'Half', price: 170 }, { label: 'Full', price: 300 }] },
+      { id: 'bm-068', name: 'Kadai Paneer', cat: 'Indian Main Course', diet: 'VEG', desc: 'Paneer, capsicum & onions tossed in freshly ground spices.', img: PHOTOS.curry2, variants: [{ label: 'Half', price: 175 }, { label: 'Full', price: 310 }] },
+      { id: 'bm-069', name: 'Palak Paneer', cat: 'Indian Main Course', diet: 'VEG', desc: 'Farm-fresh spinach puree cooked with garlic & soft paneer.', img: PHOTOS.curry3, variants: [{ label: 'Half', price: 165 }, { label: 'Full', price: 290 }] },
+      { id: 'bm-070', name: 'Paneer Lababdar', cat: 'Indian Main Course', diet: 'VEG', desc: 'Grated & cubed paneer in velvety spiced onion-tomato gravy.', img: PHOTOS.curry4, variants: [{ label: 'Half', price: 180 }, { label: 'Full', price: 320 }] },
+      { id: 'bm-071', name: 'Mushroom Do Pyaza', cat: 'Indian Main Course', diet: 'VEG', desc: 'Double-onion & mushroom curry with warm Indian spices.', img: PHOTOS.curry1, variants: [{ label: 'Half', price: 165 }, { label: 'Full', price: 295 }] },
+      { id: 'bm-072', name: 'Dal Makhani Royal', cat: 'Indian Main Course', diet: 'VEG', desc: 'Overnight black lentils slow-simmered with butter & cream.', img: PHOTOS.curry2, variants: [{ label: 'Half', price: 155 }, { label: 'Full', price: 275 }] },
+      { id: 'bm-073', name: 'Dal Tadka Yellow', cat: 'Indian Main Course', diet: 'VEG', desc: 'Arhar dal tempered with desi ghee, cumin, garlic & chillies.', img: PHOTOS.curry3, variants: [{ label: 'Half', price: 120 }, { label: 'Full', price: 210 }] },
+      { id: 'bm-074', name: 'Mix Veg Sabzi Handi', cat: 'Indian Main Course', diet: 'VEG', desc: 'Seasonal vegetables simmered in homestyle masala gravy.', img: PHOTOS.curry4, variants: [{ label: 'Half', price: 145 }, { label: 'Full', price: 255 }] },
+
+      // Chinese & Wok
+      { id: 'bm-075', name: 'Veg Hakka Noodles', cat: 'Chinese & Wok', diet: 'VEG', desc: 'Wok-tossed noodles with crisp julienned veggies & soy.', img: PHOTOS.chinese1, variants: [{ label: 'Half', price: 120 }, { label: 'Full', price: 210 }] },
+      { id: 'bm-076', name: 'Chicken Hakka Noodles', cat: 'Chinese & Wok', diet: 'NONVEG', desc: 'Smoky wok noodles tossed with shredded chicken & veggies.', img: PHOTOS.chinese2, variants: [{ label: 'Half', price: 150 }, { label: 'Full', price: 265 }] },
+      { id: 'bm-077', name: 'Veg Schezwan Noodles', cat: 'Chinese & Wok', diet: 'VEG', desc: 'Spicy schezwan pepper noodles with spring onions.', img: PHOTOS.chinese3, variants: [{ label: 'Half', price: 130 }, { label: 'Full', price: 225 }] },
+      { id: 'bm-078', name: 'Chicken Schezwan Fried Rice', cat: 'Chinese & Wok', diet: 'NONVEG', desc: 'Fiery schezwan rice tossed with egg, chicken & scallions.', img: PHOTOS.chinese1, variants: [{ label: 'Half', price: 160 }, { label: 'Full', price: 280 }] },
+      { id: 'bm-079', name: 'Veg Fried Rice', cat: 'Chinese & Wok', diet: 'VEG', desc: 'Classic aromatic rice wok-tossed with fine garden veggies.', img: PHOTOS.chinese2, variants: [{ label: 'Half', price: 120 }, { label: 'Full', price: 210 }] },
+      { id: 'bm-080', name: 'Egg Fried Rice', cat: 'Chinese & Wok', diet: 'NONVEG', desc: 'Fluffy scrambled egg & spring onion fried rice.', img: PHOTOS.chinese3, variants: [{ label: 'Half', price: 135 }, { label: 'Full', price: 240 }] },
+      { id: 'bm-081', name: 'Veg Manchurian Gravy', cat: 'Chinese & Wok', diet: 'VEG', desc: 'Crisp veggie balls in savory garlic-ginger soy gravy.', img: PHOTOS.chinese1, variants: [{ label: 'Half', price: 145 }, { label: 'Full', price: 255 }] },
+      { id: 'bm-082', name: 'Chilli Paneer Dry / Gravy', cat: 'Chinese & Wok', diet: 'VEG', desc: 'Golden paneer cubes tossed with green chillies & bell peppers.', img: PHOTOS.chinese2, variants: [{ label: 'Half', price: 165 }, { label: 'Full', price: 295 }] },
+      { id: 'bm-083', name: 'Chilli Chicken Boneless', cat: 'Chinese & Wok', diet: 'NONVEG', desc: 'Popular Indo-Chinese boneless chicken in spicy pepper glaze.', img: PHOTOS.chinese3, variants: [{ label: 'Half', price: 195 }, { label: 'Full', price: 355 }] },
+      { id: 'bm-084', name: 'Dragon Chicken', cat: 'Chinese & Wok', diet: 'NONVEG', desc: 'Crispy strips of chicken & cashews in fiery red sauce.', img: PHOTOS.chinese1, variants: [{ label: 'Half', price: 205 }, { label: 'Full', price: 375 }] },
+
+      // Breads & Rice
+      { id: 'bm-085', name: 'Tandoori Roti', cat: 'Breads & Rice', diet: 'VEG', desc: 'Whole wheat flatbread baked crisp in clay tandoor.', img: PHOTOS.bread1, variants: [{ label: '1 Pc', price: 20 }, { label: '5 Pcs', price: 95 }] },
+      { id: 'bm-086', name: 'Butter Tandoori Roti', cat: 'Breads & Rice', diet: 'VEG', desc: 'Clay-baked wheat roti brushed with melted butter.', img: PHOTOS.bread2, variants: [{ label: '1 Pc', price: 25 }, { label: '5 Pcs', price: 120 }] },
+      { id: 'bm-087', name: 'Plain / Butter Naan', cat: 'Breads & Rice', diet: 'VEG', desc: 'Soft leavened refined flour bread from the tandoor.', img: PHOTOS.bread1, variants: [{ label: 'Plain', price: 45 }, { label: 'Butter', price: 55 }] },
+      { id: 'bm-088', name: 'Garlic Butter Naan', cat: 'Breads & Rice', diet: 'VEG', desc: 'Chopped garlic & coriander naan finished with butter.', img: PHOTOS.bread2, variants: [{ label: '1 Pc', price: 70 }, { label: '3 Pcs', price: 200 }] },
+      { id: 'bm-089', name: 'Laccha Paratha', cat: 'Breads & Rice', diet: 'VEG', desc: 'Flaky multi-layered whole wheat tandoori paratha.', img: PHOTOS.bread1, variants: [{ label: '1 Pc', price: 50 }, { label: '4 Pcs', price: 190 }] },
+      { id: 'bm-090', name: 'Paneer Stuffed Kulcha', cat: 'Breads & Rice', diet: 'VEG', desc: 'Spiced cottage cheese stuffed kulcha served with pickle.', img: PHOTOS.bread2, variants: [{ label: '1 Pc', price: 85 }] },
+      { id: 'bm-091', name: 'Jeera Basmati Rice', cat: 'Breads & Rice', diet: 'VEG', desc: 'Fragrant basmati rice tempered with roasted cumin seeds.', img: PHOTOS.biryani2, variants: [{ label: 'Half', price: 110 }, { label: 'Full', price: 190 }] },
+      { id: 'bm-092', name: 'Steamed Basmati Rice', cat: 'Breads & Rice', diet: 'VEG', desc: 'Light, fluffy long-grain steamed white basmati rice.', img: PHOTOS.biryani3, variants: [{ label: 'Half', price: 95 }, { label: 'Full', price: 165 }] },
+
+      // Desserts & Beverages
+      { id: 'bm-093', name: 'Hot Gulab Jamun (2 Pcs)', cat: 'Desserts & Beverages', diet: 'VEG', desc: 'Soft khoya dumplings soaked in warm cardamom syrup.', img: PHOTOS.dessert1, variants: [{ label: '2 Pcs', price: 70 }, { label: '4 Pcs', price: 130 }] },
+      { id: 'bm-094', name: 'Shahi Kheer / Phirni', cat: 'Desserts & Beverages', diet: 'VEG', desc: 'Chilled saffron & pistachio rice pudding.', img: PHOTOS.dessert2, variants: [{ label: 'Bowl', price: 95 }] },
+      { id: 'bm-095', name: 'Chocolate Brownie with Fudge', cat: 'Desserts & Beverages', diet: 'VEG', desc: 'Rich warm chocolate brownie with decadent cocoa sauce.', img: PHOTOS.dessert1, variants: [{ label: 'Slice', price: 120 }] },
+      { id: 'bm-096', name: 'Sweet Punjabi Lassi', cat: 'Desserts & Beverages', diet: 'VEG', desc: 'Thick churned yogurt drink topped with malai.', img: PHOTOS.drink1, variants: [{ label: 'Glass', price: 85 }] },
+      { id: 'bm-097', name: 'Fresh Lime Soda / Mint Mojito', cat: 'Desserts & Beverages', diet: 'VEG', desc: 'Chilled sparkling lemon-mint refresher.', img: PHOTOS.drink2, variants: [{ label: 'Glass', price: 75 }] },
+      { id: 'bm-098', name: 'Cold Coffee Frappe', cat: 'Desserts & Beverages', diet: 'VEG', desc: 'Creamy blended iced coffee with chocolate dust.', img: PHOTOS.drink1, variants: [{ label: 'Glass', price: 110 }] },
+      { id: 'bm-099', name: 'Masala Chai Kulhad', cat: 'Desserts & Beverages', diet: 'VEG', desc: 'Ginger, cardamom & tea leaves simmered for rich warmth.', img: PHOTOS.drink2, variants: [{ label: 'Cup', price: 35 }, { label: '3 Cups', price: 95 }] },
+      { id: 'bm-100', name: 'Chilled Mineral Water (1L)', cat: 'Desserts & Beverages', diet: 'VEG', desc: 'Sealed packaged drinking water bottle.', img: PHOTOS.drink1, variants: [{ label: '1 Litre', price: 25 }] }
+    ];
+
+    // Persistent State
+    const deviceToken = localStorage.getItem('bm_device_token') || ('dev_' + Math.random().toString(36).slice(2, 11));
+    localStorage.setItem('bm_device_token', deviceToken);
+
+    let menuItems = JSON.parse(localStorage.getItem('bm_menu_100_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_100_MENU));
+    let selectedCategory = 'All';
+    let selectedVariantMap = {};
+    let cart = JSON.parse(localStorage.getItem('bm_cart_v1') || '[]');
+    let appliedCoupon = null;
+    let orders = JSON.parse(localStorage.getItem('bm_orders_v1') || '[]');
+    let customerArchive = JSON.parse(localStorage.getItem('bm_customer_archive_v1') || '[]');
+    let customerPhoneSession = localStorage.getItem('bm_customer_phone_v1') || '';
+    let isAdminAuthenticated = sessionStorage.getItem('bm_admin_ok') === 'true';
+
+    let adminCreds = JSON.parse(localStorage.getItem('bm_admin_creds_v1') || 'null') || {
+      username: 'admin',
+      password: String(8076)
+    };
+
+    let storeDetails = JSON.parse(localStorage.getItem('bm_store_details_v1') || 'null') || {
+      name: 'BIRYANI MAHAL • बिरयानी महल',
+      address: 'Near Ritu Ceramic, Ganga Nagar, Hathgarh, Kunda More, Deoghar, Jharkhand 814143',
+      phone: '+91 99340 02286',
+      timing: 'Open All 7 Days: 11:00 AM – 11:00 PM'
+    };
+
+    const DEFAULT_SPECIALS = [
+      {
+        id: 'sp-1',
+        badge: '1 KG FAMILY HANDI',
+        title: 'Royal Chicken Dum Handi (1 Kg)',
+        desc: 'Serves 3–4 guests with long-grain basmati, tender spiced chicken, raita & salan.',
+        price: 549,
+        img: PHOTOS.biryani1
+      },
+      {
+        id: 'sp-2',
+        badge: 'PARTY PACK • 2 KG',
+        title: 'Maharaja Mutton Dum Handi (2 Kg)',
+        desc: 'Grand family & celebration handi (serves 6–8) slow-dummed with saffron & whole spices.',
+        price: 1249,
+        img: PHOTOS.biryani4
+      },
+      {
+        id: 'sp-3',
+        badge: 'CAFE & SNACK PICK',
+        title: 'Tandoori Momos + Farmhouse Pizza',
+        desc: 'Smoky chargrilled momos paired with loaded veggie pizza—ideal for evening cravings.',
+        price: 399,
+        img: PHOTOS.pizza1
+      }
+    ];
+    let specialOffersList = JSON.parse(localStorage.getItem('bm_specials_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_SPECIALS));
+
+    const DEFAULT_COUPONS = [
+      { code: 'MAHAL20', type: 'pct', val: 20, minOrder: 299, label: '20% OFF', note: 'Valid on orders ₹299+' },
+      { code: 'DEOGHAR100', type: 'flat', val: 100, minOrder: 599, label: 'FLAT ₹100 OFF', note: 'Valid on orders ₹599+' },
+      { code: 'ROYAL15', type: 'pct', val: 15, minOrder: 0, label: '15% HANDI OFF', note: 'Valid on all orders' }
+    ];
+    let couponsList = JSON.parse(localStorage.getItem('bm_coupons_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_COUPONS));
+
+    let reviewsList = JSON.parse(localStorage.getItem('bm_reviews_v1') || 'null') || [
+      {
+        id: 'rev-1',
+        name: 'Rahul Kumar',
+        rating: 5,
+        date: 'Deoghar',
+        comment: 'Best Dum Biryani near Kunda More! The 1 Kg Chicken Handi was piping hot and super flavorful.',
+        mediaName: '',
+        mediaData: ''
+      },
+      {
+        id: 'rev-2',
+        name: 'Ananya Verma',
+        rating: 5,
+        date: 'Deoghar',
+        comment: 'Loved the Tandoori Chicken Momos and Farmhouse Pizza. Super easy menu and quick table booking!',
+        mediaName: '',
+        mediaData: ''
+      }
+    ];
+
+    function saveMenuState() {
+      localStorage.setItem('bm_menu_100_v1', JSON.stringify(menuItems));
     }
-    function closeModal(id) {
-      document.getElementById(id).style.display = 'none';
+    function saveCartState() {
+      localStorage.setItem('bm_cart_v1', JSON.stringify(cart));
+    }
+    function saveOrdersState() {
+      localStorage.setItem('bm_orders_v1', JSON.stringify(orders));
+    }
+    function saveCustomerArchive() {
+      localStorage.setItem('bm_customer_archive_v1', JSON.stringify(customerArchive));
+    }
+    function saveReviewsState() {
+      localStorage.setItem('bm_reviews_v1', JSON.stringify(reviewsList));
+    }
+    function saveAdminCreds() {
+      localStorage.setItem('bm_admin_creds_v1', JSON.stringify(adminCreds));
+    }
+    function saveStoreDetails() {
+      localStorage.setItem('bm_store_details_v1', JSON.stringify(storeDetails));
+    }
+    function saveSpecialsState() {
+      localStorage.setItem('bm_specials_v1', JSON.stringify(specialOffersList));
+    }
+    function saveCouponsState() {
+      localStorage.setItem('bm_coupons_v1', JSON.stringify(couponsList));
     }
 
-    function addToCart(name, price) {
-      const existing = cart.find(i => i.name === name);
-      if (existing) existing.qty += 1;
-      else cart.push({ name, price, qty: 1 });
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__bmToastTimer);
+      window.__bmToastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    function applyStoreDetailsToUI() {
+      const bEl = document.getElementById('footer-brand-name');
+      const aEl = document.getElementById('footer-address-text');
+      const pEl = document.getElementById('footer-phone-link');
+      const tEl = document.getElementById('footer-timing-text');
+      if (bEl) bEl.textContent = storeDetails.name;
+      if (aEl) aEl.textContent = storeDetails.address;
+      if (pEl) {
+        pEl.textContent = storeDetails.phone;
+        pEl.href = 'tel:' + storeDetails.phone.replace(/[^\d+]/g, '');
+      }
+      if (tEl) tEl.textContent = storeDetails.timing;
+    }
+
+    // 3-Dot Menu Controls
+    function toggleThreeDotMenu(e) {
+      e.stopPropagation();
+      const dd = document.getElementById('three-dot-dropdown');
+      dd.classList.toggle('hidden');
+    }
+
+    function closeThreeDotMenu() {
+      const dd = document.getElementById('three-dot-dropdown');
+      if (dd) dd.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('three-dot-dropdown');
+      if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    function copyShareLink() {
+      const link = window.location.href || 'https://biryanimahaldeoghar.netlify.app/';
+      const ta = document.createElement('textarea');
+      ta.value = link;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Website link copied to clipboard!');
+    }
+
+    // Special Combos & Offers
+    function renderSpecialOffersSection() {
+      const grid = document.getElementById('specials-combos-grid');
+      if (!grid) return;
+      if (!specialOffersList.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-stone-500 text-sm">No active combos right now.</div>`;
+        return;
+      }
+      grid.innerHTML = specialOffersList.map((sp, i) => {
+        const safeTitle = String(sp.title || '').replace(/'/g, "\\'");
+        const safeImg = String(sp.img || PHOTOS.biryani1).replace(/'/g, "\\'");
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-ivory-200 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-full ${i === 1 ? 'bg-amber-500/20 text-amber-900 font-extrabold' : (i === 2 ? 'bg-emerald-100 text-emerald-800 font-extrabold' : 'bg-royal-900 text-gold-300 font-bold')} text-[11px]">${sp.badge}</span>
+              <h3 class="font-display text-lg font-extrabold text-royal-950">${sp.title}</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">${sp.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-ivory-100">
+              <span class="text-lg font-black text-royal-900">₹${sp.price}</span>
+              <button type="button" onclick="addCustomCombo('${safeTitle}', ${Number(sp.price)}, '${safeImg}')" class="px-4 py-2 rounded-xl ${i === 2 ? 'bg-royal-900 hover:bg-royal-800 text-gold-300' : 'gold-gradient text-royal-950'} font-extrabold text-xs shadow hover:brightness-105">
+                + Add Combo
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addCustomCombo(name, price, img) {
+      addToBag(name, 'Combo Pack', price, img);
+    }
+
+    // Coupons Section
+    function renderCouponsSection() {
+      const grid = document.getElementById('coupons-cards-grid');
+      if (!grid) return;
+      if (!couponsList.length) {
+        grid.innerHTML = `<div class="col-span-full text-sm text-ivory-200/80">No active coupons right now.</div>`;
+        return;
+      }
+      const colors = ['text-gold-200', 'text-amber-200', 'text-emerald-200'];
+      const accents = ['text-gold-300', 'text-amber-300', 'text-emerald-300'];
+      grid.innerHTML = couponsList.map((c, idx) => `
+        <div onclick="applyCouponShortcut('${c.code.replace(/'/g, "\\'")}')" class="cursor-pointer p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-gold-400/35 transition">
+          <div class="text-xs ${colors[idx % colors.length]} font-semibold">${c.label}</div>
+          <div class="text-lg font-black ${accents[idx % accents.length]} mt-0.5">${c.code}</div>
+          <div class="text-[11px] text-ivory-200/75 mt-1">${c.note || (c.minOrder > 0 ? `Valid on orders ₹${c.minOrder}+` : 'Valid on all orders')}</div>
+        </div>
+      `).join('');
+    }
+
+    function applyCouponShortcut(code) {
+      const inp = document.getElementById('coupon-code-input');
+      if (inp) inp.value = code;
+      openCartModal();
+      applyCouponCode();
+    }
+
+    // Category Tabs & 100-Dish Menu Rendering
+    function renderCategoryTabs() {
+      const cats = ['All', ...Array.from(new Set(menuItems.map(i => i.cat)))];
+      const bar = document.getElementById('category-tabs-bar');
+      bar.innerHTML = cats.map(cat => {
+        const active = selectedCategory === cat;
+        return `
+          <button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition ${active ? 'gold-gradient text-royal-950 shadow' : 'bg-white text-stone-700 border border-ivory-200 hover:bg-ivory-100'}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function selectDishVariant(dishId, idx) {
+      selectedVariantMap[dishId] = idx;
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = (document.getElementById('menu-search-input')?.value || '').trim().toLowerCase();
+      const diet = document.getElementById('diet-filter-select')?.value || 'ALL';
+
+      const filtered = menuItems.filter(item => {
+        const matchCat = selectedCategory === 'All' || item.cat === selectedCategory;
+        const matchDiet = diet === 'ALL' || item.diet === diet;
+        const matchText = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return matchCat && matchDiet && matchText;
+      });
+
+      const countLbl = document.getElementById('menu-count-label');
+      if (countLbl) countLbl.textContent = `Showing ${filtered.length} of ${menuItems.length} dishes`;
+
+      const grid = document.getElementById('menu-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-stone-500 text-sm">No matching dishes found. Try clearing your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const variants = item.variants && item.variants.length ? item.variants : [{ label: 'Standard', price: 150 }];
+        const activeIdx = Math.min(selectedVariantMap[item.id] || 0, variants.length - 1);
+        const currentVar = variants[activeIdx];
+        const isVeg = item.diet === 'VEG';
+        const safeName = String(item.name || '').replace(/'/g, "\\'");
+        const safeVar = String(currentVar.label || '').replace(/'/g, "\\'");
+        const safeImg = String(item.img || PHOTOS.biryani1).replace(/'/g, "\\'");
+
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden border border-ivory-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="relative h-40 bg-ivory-100">
+                <img
+                  src="${item.img || PHOTOS.biryani1}"
+                  alt="${item.name}"
+                  onerror="this.src='https://placehold.co/600x400/26040c/fcd34d?text=Biryani+Mahal'"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isVeg ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                  ${isVeg ? '● VEG' : '▲ NON-VEG'}
+                </span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-black/70 text-gold-200 text-[10px] font-bold">
+                  ${item.cat}
+                </span>
+              </div>
+
+              <div class="p-4 space-y-2">
+                <h3 class="font-display text-base font-extrabold text-royal-950 leading-snug">${item.name}</h3>
+                <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">${item.desc}</p>
+
+                <!-- Variant Pills (Half / Full / 1 Kg / 2 Kg etc.) -->
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${variants.map((v, vIdx) => `
+                    <button type="button" onclick="selectDishVariant('${item.id}', ${vIdx})" class="px-2 py-1 rounded-lg text-[10px] font-extrabold border transition ${vIdx === activeIdx ? 'bg-royal-900 text-gold-300 border-royal-900' : 'bg-ivory-50 text-stone-700 border-ivory-200 hover:bg-ivory-100'}">
+                      ${v.label} • ₹${v.price}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 border-t border-ivory-100 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] text-stone-400 font-semibold">${currentVar.label}</div>
+                <div class="text-base font-black text-royal-950">₹${currentVar.price}</div>
+              </div>
+              <button type="button" onclick="addToBag('${safeName}', '${safeVar}', ${Number(currentVar.price)}, '${safeImg}')" class="px-3.5 py-2 rounded-xl gold-gradient text-royal-950 font-extrabold text-xs shadow hover:brightness-105">
+                + Add
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Cart & Checkout
+    function addToBag(name, variant, price, img) {
+      const existing = cart.find(c => c.name === name && c.variant === variant);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, variant, price, img, qty: 1 });
+      }
+      saveCartState();
       updateCartBadge();
+      showToast(`${name} (${variant}) added to bag!`);
     }
 
     function updateCartBadge() {
+      const badge = document.getElementById('cart-count-badge');
       const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById('cartCount').textContent = totalQty;
+      if (badge) badge.textContent = totalQty;
     }
 
-    function renderCart() {
-      const wrap = document.getElementById('cartItems');
-      const checkout = document.getElementById('checkoutArea');
-      if (cart.length === 0) {
-        wrap.innerHTML = "<p style='color:var(--muted);'>Bag khali hai.</p>";
-        checkout.style.display = 'none';
+    function openCartModal() {
+      const m = document.getElementById('cart-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      renderCartModal();
+    }
+
+    function closeCartModal() {
+      const m = document.getElementById('cart-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function changeCartQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCartState();
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function calculateBillTotals() {
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      let discount = 0;
+      if (appliedCoupon) {
+        const c = couponsList.find(item => item.code === appliedCoupon.code) || appliedCoupon;
+        if (subtotal >= (c.minOrder || 0)) {
+          discount = c.type === 'pct' ? Math.round((subtotal * c.val) / 100) : Math.min(subtotal, c.val);
+        } else {
+          appliedCoupon = null;
+        }
+      }
+      const total = Math.max(0, subtotal - discount);
+      return { subtotal, discount, total };
+    }
+
+    function applyCouponCode() {
+      const raw = (document.getElementById('coupon-code-input')?.value || '').trim().toUpperCase();
+      const msg = document.getElementById('coupon-status-msg');
+      const { subtotal } = calculateBillTotals();
+
+      if (!raw) {
+        appliedCoupon = null;
+        if (msg) msg.textContent = '';
+        renderCartModal();
         return;
       }
-      let total = 0;
-      wrap.innerHTML = cart.map(i => {
-        total += i.price * i.qty;
-        return `<div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span>${esc(i.name)} × ${i.qty}</span>
-          <strong>₹${i.price * i.qty}</strong>
-        </div>`;
-      }).join('') + `<hr style="border-color:var(--border); margin:8px 0;"><div><strong>Total: ₹${total}</strong></div>`;
-      checkout.style.display = 'block';
+
+      const found = couponsList.find(c => c.code.toUpperCase() === raw);
+      if (!found) {
+        appliedCoupon = null;
+        if (msg) msg.textContent = 'Invalid coupon code.';
+      } else if (subtotal < (found.minOrder || 0)) {
+        appliedCoupon = null;
+        if (msg) msg.textContent = `${found.code} requires minimum order of ₹${found.minOrder}.`;
+      } else {
+        appliedCoupon = found;
+        if (msg) msg.textContent = `${found.code} applied (${found.label})!`;
+      }
+      renderCartModal();
     }
 
-    // Place Order: Save in all orders + save ONLY this order ID in customer's MY_ORDER_IDS_KEY
-    document.getElementById('orderForm').addEventListener('submit', function(e) {
+    function renderCartModal() {
+      const list = document.getElementById('cart-items-list');
+      const billBox = document.getElementById('cart-bill-box');
+
+      if (!cart.length) {
+        list.innerHTML = `<div class="text-center py-6 text-stone-500 text-sm">Your order bag is empty. Add dishes from the 100-dish menu!</div>`;
+        billBox.innerHTML = `<div class="flex justify-between font-bold text-stone-700"><span>Total</span><span>₹0</span></div>`;
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="p-3 rounded-2xl bg-ivory-50 border border-ivory-200 flex items-center justify-between gap-3 text-xs sm:text-sm">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${item.img || PHOTOS.biryani1}" alt="${item.name}" onerror="this.src='https://placehold.co/80x80/26040c/fcd34d?text=Dish'" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <div class="font-extrabold text-royal-950 truncate">${item.name}</div>
+              <div class="text-[11px] text-stone-500">${item.variant} • ₹${item.price} each</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-ivory-200 font-extrabold">-</button>
+            <span class="font-bold w-5 text-center">${item.qty}</span>
+            <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-ivory-200 font-extrabold">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const { subtotal, discount, total } = calculateBillTotals();
+      billBox.innerHTML = `
+        <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>₹${subtotal}</span></div>
+        ${discount > 0 ? `<div class="flex justify-between text-emerald-700 font-bold"><span>Discount (${appliedCoupon.code})</span><span>-₹${discount}</span></div>` : ''}
+        <div class="flex justify-between text-base font-black text-royal-950 border-t pt-2"><span>Payable Total</span><span>₹${total}</span></div>
+      `;
+    }
+
+    // File / Camera / Gallery Compression Helper
+    function compressUploadedFile(file, maxW, done) {
+      if (!file) return;
+      const isImg = file.type && file.type.startsWith('image/');
+      if (!isImg) {
+        const r = new FileReader();
+        r.onload = () => done(r.result, file.name, false);
+        r.readAsDataURL(file);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ratio = Math.min(1, maxW / img.width);
+          canvas.width = Math.max(1, Math.round(img.width * ratio));
+          canvas.height = Math.max(1, Math.round(img.height * ratio));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          done(canvas.toDataURL('image/jpeg', 0.72), file.name, true);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleOrderFileUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      compressUploadedFile(file, 640, (dataUrl, fileName) => {
+        document.getElementById('cust-file-data').value = dataUrl;
+        document.getElementById('cust-file-name').value = fileName;
+        document.getElementById('order-file-name').textContent = '📎 ' + fileName;
+        document.getElementById('order-file-chip').classList.remove('hidden');
+        showToast('Attachment added to order!');
+      });
+    }
+
+    function clearOrderFile() {
+      document.getElementById('cust-file-data').value = '';
+      document.getElementById('cust-file-name').value = '';
+      document.getElementById('order-file-chip').classList.add('hidden');
+    }
+
+    // Place Order + Save Long-Term Customer Record
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (cart.length === 0) return;
+      if (!cart.length) {
+        showToast('Please add at least one item to your order bag.');
+        return;
+      }
 
-      const orderId = "BM-" + Math.floor(100000 + Math.random() * 900000);
-      const name = document.getElementById('ordName').value.trim();
-      const phone = document.getElementById('ordPhone').value.trim();
-      const address = document.getElementById('ordAddress').value.trim();
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const itemsSummary = cart.map(i => `${i.name} (x${i.qty})`).join(", ");
-      const time = new Date().toLocaleString('en-IN');
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const fileData = document.getElementById('cust-file-data').value;
+      const fileName = document.getElementById('cust-file-name').value;
+      const { total } = calculateBillTotals();
 
-      const allOrders = JSON.parse(localStorage.getItem(ALL_ORDERS_KEY) || "[]");
-      allOrders.unshift({ orderId, name, phone, address, itemsSummary, total, time, status: "Received" });
-      localStorage.setItem(ALL_ORDERS_KEY, JSON.stringify(allOrders));
+      const now = new Date();
+      const orderDate = now.toISOString().split('T')[0];
+      const orderTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-      const myOrderIds = JSON.parse(localStorage.getItem(MY_ORDER_IDS_KEY) || "[]");
-      myOrderIds.unshift(orderId);
-      localStorage.setItem(MY_ORDER_IDS_KEY, JSON.stringify(myOrderIds));
+      const newOrder = {
+        id: 'BM-' + Math.floor(100000 + Math.random() * 900000),
+        deviceToken,
+        name,
+        phone,
+        address,
+        date: orderDate,
+        time: orderTime,
+        items: [...cart],
+        total,
+        status: 'Order Received',
+        fileData,
+        fileName
+      };
+
+      orders.unshift(newOrder);
+      saveOrdersState();
+
+      // Long-term Customer Details Archive (retained permanently for Admin)
+      customerArchive.unshift({
+        id: newOrder.id,
+        name,
+        phone,
+        address,
+        orderDate,
+        orderTime,
+        total
+      });
+      saveCustomerArchive();
+
+      // Remember customer's phone session for private order viewing
+      customerPhoneSession = phone;
+      localStorage.setItem('bm_customer_phone_v1', customerPhoneSession);
+      updateCustomerHeaderLabel();
 
       cart = [];
+      appliedCoupon = null;
+      saveCartState();
       updateCartBadge();
-      this.reset();
-      closeModal('cartModal');
-      alert(`Order place ho gaya! Aapka Order ID: ${orderId}`);
-      openModal('ordersModal');
+      e.target.reset();
+      clearOrderFile();
+      closeCartModal();
+      showToast(`Order ${newOrder.id} placed successfully!`);
+      openOrdersPanelModal();
     });
 
-    // Customer sees ONLY orders matching their own MY_ORDER_IDS_KEY
-    function renderMyOrdersOnly() {
-      const myIds = JSON.parse(localStorage.getItem(MY_ORDER_IDS_KEY) || "[]");
-      const allOrders = JSON.parse(localStorage.getItem(ALL_ORDERS_KEY) || "[]");
-      const myOrders = allOrders.filter(o => myIds.includes(o.orderId));
-      const box = document.getElementById('myOrdersList');
+    // Customer Login Modal
+    function updateCustomerHeaderLabel() {
+      const lbl = document.getElementById('header-customer-label');
+      if (!lbl) return;
+      lbl.textContent = customerPhoneSession ? `My Orders (${customerPhoneSession})` : 'Customer Login';
+    }
 
-      if (myOrders.length === 0) {
-        box.innerHTML = "<p style='color:var(--muted);'>Aapne abhi is device se koi order nahi kiya hai.</p>";
+    function openCustomerLoginModal() {
+      if (customerPhoneSession) {
+        openOrdersPanelModal();
+        return;
+      }
+      const m = document.getElementById('customer-login-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCustomerLoginModal() {
+      const m = document.getElementById('customer-login-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('customer-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = document.getElementById('customer-login-phone').value.trim();
+      if (!phone) return;
+      customerPhoneSession = phone;
+      localStorage.setItem('bm_customer_phone_v1', customerPhoneSession);
+      updateCustomerHeaderLabel();
+      e.target.reset();
+      closeCustomerLoginModal();
+      openOrdersPanelModal();
+    });
+
+    // Admin Login Modal
+    function updateAdminHeaderLabel() {
+      const lbl = document.getElementById('header-admin-label');
+      if (lbl) lbl.textContent = isAdminAuthenticated ? 'Admin Panel' : 'Admin';
+    }
+
+    function openAdminModal() {
+      if (isAdminAuthenticated) {
+        openOrdersPanelModal();
+        return;
+      }
+      const m = document.getElementById('admin-login-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAdminLoginModal() {
+      const m = document.getElementById('admin-login-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('admin-username-input').value.trim();
+      const p = document.getElementById('admin-password-input').value.trim();
+      if (u === adminCreds.username && p === adminCreds.password) {
+        isAdminAuthenticated = true;
+        sessionStorage.setItem('bm_admin_ok', 'true');
+        e.target.reset();
+        closeAdminLoginModal();
+        updateAdminHeaderLabel();
+        openOrdersPanelModal();
+        showToast('Admin Panel unlocked!');
+      } else {
+        showToast('Invalid Admin credentials.');
+      }
+    });
+
+    function logoutAdminSession() {
+      isAdminAuthenticated = false;
+      sessionStorage.removeItem('bm_admin_ok');
+      updateAdminHeaderLabel();
+      openOrdersPanelModal();
+      showToast('Logged out of Admin session.');
+    }
+
+    // Orders & Admin Panel Modal
+    function openOrdersPanelModal() {
+      const m = document.getElementById('orders-panel-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+
+      const titleEl = document.getElementById('panel-modal-title');
+      const subEl = document.getElementById('panel-modal-subtitle');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+      const tabsBar = document.getElementById('admin-tabs-bar');
+      const custBar = document.getElementById('customer-lookup-bar');
+
+      if (isAdminAuthenticated) {
+        titleEl.textContent = 'Admin Control Panel';
+        subEl.textContent = 'Manage all orders, permanent customer records, 100-dish menu, offers/coupons & settings';
+        logoutBtn.classList.remove('hidden');
+        tabsBar.classList.remove('hidden');
+        custBar.classList.add('hidden');
+        switchAdminTab('orders');
+      } else {
+        titleEl.textContent = 'My Orders (Private)';
+        subEl.textContent = 'Only orders placed by you are visible here';
+        logoutBtn.classList.add('hidden');
+        tabsBar.classList.add('hidden');
+        custBar.classList.remove('hidden');
+        ['customers', 'menu', 'offers', 'settings'].forEach(t => {
+          document.getElementById('panel-' + t + '-tab').classList.add('hidden');
+        });
+        document.getElementById('panel-orders-tab').classList.remove('hidden');
+        const filterField = document.getElementById('lookup-phone-field');
+        if (filterField && customerPhoneSession && !filterField.value) {
+          filterField.value = customerPhoneSession;
+        }
+        renderCustomerOrdersView();
+      }
+    }
+
+    function closeOrdersPanelModal() {
+      const m = document.getElementById('orders-panel-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function clearCustomerFilter() {
+      const f = document.getElementById('lookup-phone-field');
+      if (f) f.value = '';
+      renderCustomerOrdersView();
+    }
+
+    function renderCustomerOrdersView() {
+      const typedPhone = (document.getElementById('lookup-phone-field')?.value || '').trim().replace(/\D/g, '');
+      const sessionPhone = String(customerPhoneSession || '').replace(/\D/g, '');
+
+      const mine = orders.filter(o => {
+        const orderPhone = String(o.phone || '').replace(/\D/g, '');
+        if (typedPhone) {
+          return orderPhone === typedPhone || orderPhone.endsWith(typedPhone);
+        }
+        if (sessionPhone) {
+          return orderPhone === sessionPhone || orderPhone.endsWith(sessionPhone);
+        }
+        return o.deviceToken === deviceToken;
+      });
+
+      renderOrdersCards(mine, false);
+    }
+
+    function renderOrdersCards(list, isAdminView) {
+      const box = document.getElementById('panel-orders-tab');
+      if (!list.length) {
+        box.innerHTML = `<div class="text-center py-8 text-stone-500 text-sm">No matching orders found.</div>`;
         return;
       }
 
-      box.innerHTML = myOrders.map(o => `
-        <div class="item-box">
-          <div><strong>Order ID:</strong> ${esc(o.orderId)} • <span style="color:var(--gold);">${esc(o.status)}</span></div>
-          <div><strong>Items:</strong> ${esc(o.itemsSummary)}</div>
-          <div><strong>Total:</strong> ₹${o.total} • <small style="color:var(--muted);">${esc(o.time)}</small></div>
+      box.innerHTML = list.map(o => `
+        <div class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-2.5 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-black text-royal-950">${o.id}</span>
+              <span class="text-stone-500 text-xs ml-2">${o.date} ${o.time || ''}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-royal-900">₹${o.total}</span>
+              ${isAdminView ? `
+                <select onchange="adminUpdateOrderStatus('${o.id}', this.value)" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-200 text-xs font-bold">
+                  <option ${o.status === 'Order Received' ? 'selected' : ''}>Order Received</option>
+                  <option ${o.status === 'Preparing Order' ? 'selected' : ''}>Preparing Order</option>
+                  <option ${o.status === 'Out for Delivery' ? 'selected' : ''}>Out for Delivery</option>
+                  <option ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                </select>
+                <button type="button" onclick="adminDeleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-xs">Delete</button>
+              ` : `
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs">${o.status}</span>
+              `}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-stone-700 bg-white p-3 rounded-xl border border-ivory-200">
+            <div><strong>Customer:</strong> ${o.name}</div>
+            <div><strong>Mobile:</strong> ${o.phone}</div>
+            <div><strong>Address:</strong> ${o.address}</div>
+          </div>
+
+          <div class="text-xs text-stone-700">
+            <strong>Items:</strong> ${(o.items || []).map(i => `${i.name} (${i.variant}) × ${i.qty}`).join(', ')}
+          </div>
+          ${o.fileData ? `<div class="text-xs"><a href="${o.fileData}" download="${o.fileName || o.id + '_file'}" class="text-emerald-700 font-bold underline">📎 Download Attachment (${o.fileName || 'File'})</a></div>` : ''}
         </div>
       `).join('');
     }
 
-    // Secret Admin access via URL hash (#bm-admin-2026)
-    function checkSecretAdminHash() {
-      if (window.location.hash === "#bm-admin-2026") {
-        const pin = prompt("Admin PIN daalein:");
-        if (pin === ADMIN_PIN) {
-          const allOrders = JSON.parse(localStorage.getItem(ALL_ORDERS_KEY) || "[]");
-          const wrap = document.getElementById('adminAllOrdersList');
-          wrap.innerHTML = allOrders.length === 0
-            ? "<p>Koi order nahi mila.</p>"
-            : `<table><thead><tr><th>Order ID</th><th>Name</th><th>Phone</th><th>Address</th><th>Items</th><th>Total</th></tr></thead><tbody>${
-                allOrders.map(o => `<tr><td>${esc(o.orderId)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.address)}</td><td>${esc(o.itemsSummary)}</td><td>₹${o.total}</td></tr>`).join('')
-              }</tbody></table>`;
-          document.getElementById('secretAdminModal').style.display = 'flex';
-        }
+    function adminUpdateOrderStatus(orderId, status) {
+      const target = orders.find(o => o.id === orderId);
+      if (target) {
+        target.status = status;
+        saveOrdersState();
+        showToast(`Order ${orderId} updated to "${status}".`);
       }
     }
-    window.addEventListener("hashchange", checkSecretAdminHash);
-    checkSecretAdminHash();
 
-    // Star Rating & Public Reviews
-    document.querySelectorAll('#starPicker span').forEach(s => {
-      s.addEventListener('click', () => {
-        const v = parseInt(s.dataset.v);
-        document.getElementById('revRating').value = v;
-        document.querySelectorAll('#starPicker span').forEach(el => {
-          el.classList.toggle('active', parseInt(el.dataset.v) <= v);
-        });
+    function adminDeleteOrder(orderId) {
+      orders = orders.filter(o => o.id !== orderId);
+      saveOrdersState();
+      renderOrdersCards(orders, true);
+      showToast('Order removed.');
+    }
+
+    function switchAdminTab(tab) {
+      ['orders', 'customers', 'menu', 'offers', 'settings'].forEach(t => {
+        document.getElementById('panel-' + t + '-tab').classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-btn-' + t);
+        if (btn) {
+          btn.className = t === tab
+            ? 'px-4 py-2 rounded-xl bg-royal-900 text-gold-300 font-extrabold text-xs'
+            : 'px-4 py-2 rounded-xl bg-ivory-100 text-stone-700 font-extrabold text-xs';
+        }
       });
+
+      if (tab === 'orders') renderOrdersCards(orders, true);
+      if (tab === 'customers') renderCustomerDetailsArchive();
+      if (tab === 'menu') renderAdminMenuEditorList();
+      if (tab === 'offers') {
+        renderAdminOffersList();
+        renderAdminCouponsList();
+      }
+      if (tab === 'settings') populateStoreSettingsForm();
+    }
+
+    // Long-Term Customer Details Archive (Name, Mobile Number, Address, Order Date)
+    function renderCustomerDetailsArchive() {
+      const box = document.getElementById('panel-customers-tab');
+      const source = customerArchive.length ? customerArchive : orders.map(o => ({
+        id: o.id,
+        name: o.name,
+        phone: o.phone,
+        address: o.address,
+        orderDate: o.date,
+        orderTime: o.time || '',
+        total: o.total
+      }));
+
+      if (!source.length) {
+        box.innerHTML = `<div class="text-center py-8 text-stone-500">No customer records saved yet.</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-extrabold text-royal-950">Permanent Customer Records (${source.length}) — Retained Long-Term</div>
+          <button type="button" onclick="exportCustomerCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">
+            <i class="fa-solid fa-file-csv mr-1"></i> Export CSV
+          </button>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-ivory-200">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-ivory-100 text-royal-950 font-extrabold">
+              <tr>
+                <th class="p-3">Customer Name</th>
+                <th class="p-3">Mobile Number</th>
+                <th class="p-3">Address</th>
+                <th class="p-3">Order Date</th>
+                <th class="p-3">Time</th>
+                <th class="p-3">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${source.map(r => `
+                <tr class="border-t border-ivory-100">
+                  <td class="p-3 font-bold text-stone-800">${r.name}</td>
+                  <td class="p-3 font-semibold text-royal-900">${r.phone}</td>
+                  <td class="p-3 text-stone-700">${r.address}</td>
+                  <td class="p-3 font-bold text-emerald-800 whitespace-nowrap">${r.orderDate}</td>
+                  <td class="p-3 text-stone-500 whitespace-nowrap">${r.orderTime || '-'}</td>
+                  <td class="p-3 font-extrabold text-stone-900">₹${r.total}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function exportCustomerCSV() {
+      const headers = ['Customer Name', 'Mobile Number', 'Address', 'Order Date', 'Order Time', 'Order Amount'];
+      const list = customerArchive.length ? customerArchive : orders.map(o => ({
+        name: o.name, phone: o.phone, address: o.address, orderDate: o.date, orderTime: o.time || '', total: o.total
+      }));
+      const csvRows = [headers];
+      list.forEach(r => csvRows.push([r.name, r.phone, r.address, r.orderDate, r.orderTime || '', '₹' + r.total]));
+      const csvString = csvRows.map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'biryani_mahal_customer_details.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Customer details CSV downloaded!');
+    }
+
+    // Admin Full Menu & Dish Editor
+    function handleAdminDishPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      compressUploadedFile(file, 640, (dataUrl) => {
+        document.getElementById('dish-img-inp').value = dataUrl;
+        showToast('Dish image loaded!');
+      });
+    }
+
+    function parseVariantsInput(str) {
+      const parts = String(str || '').split(',').map(s => s.trim()).filter(Boolean);
+      const parsed = [];
+      parts.forEach(p => {
+        const idx = p.lastIndexOf(':');
+        if (idx > -1) {
+          const label = p.slice(0, idx).trim();
+          const price = Number(p.slice(idx + 1).replace(/[^\d.]/g, ''));
+          if (label && !Number.isNaN(price) && price > 0) {
+            parsed.push({ label, price });
+          }
+        } else {
+          const price = Number(p.replace(/[^\d.]/g, ''));
+          if (!Number.isNaN(price) && price > 0) {
+            parsed.push({ label: 'Standard', price });
+          }
+        }
+      });
+      return parsed.length ? parsed : [{ label: 'Standard', price: 150 }];
+    }
+
+    function formatVariantsForInput(variants) {
+      return (variants || []).map(v => `${v.label}:${v.price}`).join(', ');
+    }
+
+    function resetDishEditorForm() {
+      document.getElementById('edit-dish-id').value = '';
+      document.getElementById('dish-form-heading').textContent = 'Add New Dish to Menu';
+      document.getElementById('dish-submit-btn').innerHTML = '<i class="fa-solid fa-plus mr-1"></i> Save Dish to Menu';
+      document.getElementById('admin-dish-form').reset();
+    }
+
+    document.getElementById('admin-dish-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-dish-id').value.trim();
+      const name = document.getElementById('dish-name-inp').value.trim();
+      const cat = document.getElementById('dish-cat-inp').value;
+      const diet = document.getElementById('dish-diet-inp').value;
+      const desc = document.getElementById('dish-desc-inp').value.trim();
+      const img = document.getElementById('dish-img-inp').value.trim() || PHOTOS.biryani1;
+      const variants = parseVariantsInput(document.getElementById('dish-variants-inp').value);
+
+      if (editId) {
+        const idx = menuItems.findIndex(d => d.id === editId);
+        if (idx > -1) {
+          menuItems[idx] = { ...menuItems[idx], name, cat, diet, desc, img, variants };
+          showToast(`Updated "${name}"!`);
+        }
+      } else {
+        menuItems.unshift({
+          id: 'bm-' + Date.now(),
+          name,
+          cat,
+          diet,
+          desc,
+          img,
+          variants
+        });
+        showToast(`Added "${name}" to menu!`);
+      }
+
+      saveMenuState();
+      renderCategoryTabs();
+      renderMenu();
+      renderAdminMenuEditorList();
+      resetDishEditorForm();
     });
 
-    function getReviews() {
-      const saved = localStorage.getItem(REVIEWS_KEY);
-      if (saved) return JSON.parse(saved);
-      return [
-        { name: "Rakesh Kumar", rating: 5, text: "Deoghar mein shandar biryani aur fast service!", date: "08 Dec 2026" }
-      ];
+    function startEditDish(dishId) {
+      const dish = menuItems.find(d => d.id === dishId);
+      if (!dish) return;
+      document.getElementById('edit-dish-id').value = dish.id;
+      document.getElementById('dish-name-inp').value = dish.name;
+      document.getElementById('dish-cat-inp').value = dish.cat;
+      document.getElementById('dish-diet-inp').value = dish.diet;
+      document.getElementById('dish-desc-inp').value = dish.desc;
+      document.getElementById('dish-img-inp').value = dish.img;
+      document.getElementById('dish-variants-inp').value = formatVariantsForInput(dish.variants);
+      document.getElementById('dish-form-heading').textContent = `Editing: ${dish.name}`;
+      document.getElementById('dish-submit-btn').innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i> Update Dish';
+      document.getElementById('admin-dish-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function deleteDishFromMenu(dishId) {
+      menuItems = menuItems.filter(d => d.id !== dishId);
+      saveMenuState();
+      renderCategoryTabs();
+      renderMenu();
+      renderAdminMenuEditorList();
+      showToast('Dish deleted from menu.');
+    }
+
+    function restoreDefault100Menu() {
+      menuItems = JSON.parse(JSON.stringify(DEFAULT_100_MENU));
+      saveMenuState();
+      renderCategoryTabs();
+      renderMenu();
+      renderAdminMenuEditorList();
+      showToast('Restored default 100-dish menu!');
+    }
+
+    function renderAdminMenuEditorList() {
+      const q = (document.getElementById('admin-menu-filter-inp')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('admin-menu-editor-list');
+      const items = menuItems.filter(d => !q || d.name.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q));
+
+      box.innerHTML = items.map(d => `
+        <div class="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="min-w-0 flex-1">
+            <div class="font-extrabold text-royal-950 truncate">${d.name} <span class="text-[10px] font-semibold text-stone-500">(${d.cat})</span></div>
+            <div class="text-[11px] text-stone-600 truncate">${formatVariantsForInput(d.variants)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="startEditDish('${d.id}')" class="px-3 py-1.5 rounded-lg bg-royal-900 text-gold-300 font-bold">Edit</button>
+            <button type="button" onclick="deleteDishFromMenu('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Admin Offers & Coupons CRUD
+    function resetOfferForm() {
+      document.getElementById('edit-offer-id').value = '';
+      document.getElementById('offer-form-heading').textContent = 'Add / Edit Special Offer or Combo';
+      document.getElementById('admin-offer-form').reset();
+    }
+
+    document.getElementById('admin-offer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-offer-id').value.trim();
+      const badge = document.getElementById('offer-badge-inp').value.trim();
+      const title = document.getElementById('offer-title-inp').value.trim();
+      const price = Number(document.getElementById('offer-price-inp').value) || 199;
+      const desc = document.getElementById('offer-desc-inp').value.trim();
+
+      if (editId) {
+        const idx = specialOffersList.findIndex(o => o.id === editId);
+        if (idx > -1) {
+          specialOffersList[idx] = { ...specialOffersList[idx], badge, title, price, desc };
+          showToast(`Updated offer "${title}"!`);
+        }
+      } else {
+        specialOffersList.push({
+          id: 'sp-' + Date.now(),
+          badge,
+          title,
+          price,
+          desc,
+          img: PHOTOS.biryani2
+        });
+        showToast(`Added offer "${title}"!`);
+      }
+      saveSpecialsState();
+      renderSpecialOffersSection();
+      renderAdminOffersList();
+      resetOfferForm();
+    });
+
+    function startEditOffer(id) {
+      const sp = specialOffersList.find(o => o.id === id);
+      if (!sp) return;
+      document.getElementById('edit-offer-id').value = sp.id;
+      document.getElementById('offer-badge-inp').value = sp.badge;
+      document.getElementById('offer-title-inp').value = sp.title;
+      document.getElementById('offer-price-inp').value = sp.price;
+      document.getElementById('offer-desc-inp').value = sp.desc;
+      document.getElementById('offer-form-heading').textContent = `Editing Offer: ${sp.title}`;
+    }
+
+    function deleteOfferItem(id) {
+      specialOffersList = specialOffersList.filter(o => o.id !== id);
+      saveSpecialsState();
+      renderSpecialOffersSection();
+      renderAdminOffersList();
+      showToast('Offer removed.');
+    }
+
+    function renderAdminOffersList() {
+      const box = document.getElementById('admin-offers-list');
+      if (!box) return;
+      box.innerHTML = specialOffersList.map(sp => `
+        <div class="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-extrabold text-royal-950">${sp.title}</span>
+            <span class="text-stone-500 ml-1.5">(${sp.badge} • ₹${sp.price})</span>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="startEditOffer('${sp.id}')" class="px-2.5 py-1 rounded-lg bg-royal-900 text-gold-300 font-bold">Edit</button>
+            <button type="button" onclick="deleteOfferItem('${sp.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetCouponForm() {
+      document.getElementById('edit-coupon-code-old').value = '';
+      document.getElementById('coupon-form-heading').textContent = 'Add / Edit Discount Coupon';
+      document.getElementById('admin-coupon-form').reset();
+      document.getElementById('coupon-min-inp').value = '0';
+    }
+
+    document.getElementById('admin-coupon-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const oldCode = document.getElementById('edit-coupon-code-old').value.trim().toUpperCase();
+      const code = document.getElementById('coupon-code-inp').value.trim().toUpperCase();
+      const type = document.getElementById('coupon-type-inp').value;
+      const val = Number(document.getElementById('coupon-val-inp').value) || 10;
+      const minOrder = Number(document.getElementById('coupon-min-inp').value) || 0;
+      const customNote = document.getElementById('coupon-note-inp').value.trim();
+
+      const label = type === 'pct' ? `${val}% OFF` : `FLAT ₹${val} OFF`;
+      const note = customNote || (minOrder > 0 ? `Valid on orders ₹${minOrder}+` : 'Valid on all orders');
+      const entry = { code, type, val, minOrder, label, note };
+
+      if (oldCode) {
+        const idx = couponsList.findIndex(c => c.code === oldCode);
+        if (idx > -1) couponsList[idx] = entry;
+        else couponsList.unshift(entry);
+      } else {
+        const existingIdx = couponsList.findIndex(c => c.code === code);
+        if (existingIdx > -1) couponsList[existingIdx] = entry;
+        else couponsList.unshift(entry);
+      }
+
+      saveCouponsState();
+      renderCouponsSection();
+      renderAdminCouponsList();
+      resetCouponForm();
+      showToast(`Coupon ${code} saved!`);
+    });
+
+    function startEditCoupon(code) {
+      const c = couponsList.find(item => item.code === code);
+      if (!c) return;
+      document.getElementById('edit-coupon-code-old').value = c.code;
+      document.getElementById('coupon-code-inp').value = c.code;
+      document.getElementById('coupon-type-inp').value = c.type;
+      document.getElementById('coupon-val-inp').value = c.val;
+      document.getElementById('coupon-min-inp').value = c.minOrder || 0;
+      document.getElementById('coupon-note-inp').value = c.note || '';
+      document.getElementById('coupon-form-heading').textContent = `Editing Coupon: ${c.code}`;
+    }
+
+    function deleteCouponItem(code) {
+      couponsList = couponsList.filter(c => c.code !== code);
+      saveCouponsState();
+      renderCouponsSection();
+      renderAdminCouponsList();
+      showToast(`Coupon ${code} deleted.`);
+    }
+
+    function renderAdminCouponsList() {
+      const box = document.getElementById('admin-coupons-list');
+      if (!box) return;
+      box.innerHTML = couponsList.map(c => `
+        <div class="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-black text-royal-950">${c.code}</span>
+            <span class="text-emerald-700 font-bold ml-1.5">(${c.label})</span>
+            <span class="text-stone-500 ml-1.5">• ${c.note}</span>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="startEditCoupon('${c.code.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-royal-900 text-gold-300 font-bold">Edit</button>
+            <button type="button" onclick="deleteCouponItem('${c.code.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Admin Password Change & Store Details Update
+    function populateStoreSettingsForm() {
+      document.getElementById('store-name-inp').value = storeDetails.name;
+      document.getElementById('store-phone-inp').value = storeDetails.phone;
+      document.getElementById('store-address-inp').value = storeDetails.address;
+      document.getElementById('store-timing-inp').value = storeDetails.timing;
+      document.getElementById('new-admin-user').value = adminCreds.username;
+    }
+
+    document.getElementById('admin-password-change-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const currPass = document.getElementById('curr-admin-pass').value.trim();
+      const newUser = document.getElementById('new-admin-user').value.trim();
+      const newPass = document.getElementById('new-admin-pass').value.trim();
+
+      if (currPass !== adminCreds.password) {
+        showToast('Current password is incorrect!');
+        return;
+      }
+      adminCreds = { username: newUser || 'admin', password: newPass };
+      saveAdminCreds();
+      e.target.reset();
+      document.getElementById('new-admin-user').value = adminCreds.username;
+      showToast('Admin username & password updated!');
+    });
+
+    document.getElementById('admin-store-details-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      storeDetails = {
+        name: document.getElementById('store-name-inp').value.trim(),
+        phone: document.getElementById('store-phone-inp').value.trim(),
+        address: document.getElementById('store-address-inp').value.trim(),
+        timing: document.getElementById('store-timing-inp').value.trim()
+      };
+      saveStoreDetails();
+      applyStoreDetailsToUI();
+      showToast('Restaurant & support details updated!');
+    });
+
+    // Table Booking Form
+    document.getElementById('table-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bk-name').value.trim();
+      const phone = document.getElementById('bk-phone').value.trim();
+      const date = document.getElementById('bk-date').value;
+      const time = document.getElementById('bk-time').value;
+      const guests = document.getElementById('bk-guests').value;
+      const note = document.getElementById('bk-note').value.trim();
+
+      const confirmBox = document.getElementById('booking-confirmation-box');
+      confirmBox.classList.remove('hidden');
+      confirmBox.innerHTML = `
+        <i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>
+        Table reserved for <strong>${name}</strong> (${guests}) on <strong>${date}</strong> at <strong>${time}</strong>. Confirmation mobile: <strong>${phone}</strong>${note ? ` • Note: ${note}` : ''}.
+      `;
+      showToast('Family table reservation confirmed!');
+      e.target.reset();
+      document.getElementById('bk-date').value = new Date().toISOString().split('T')[0];
+    });
+
+    // Reviews & Feedback with Camera / Gallery / File Upload
+    function handleReviewMediaUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      compressUploadedFile(file, 640, (dataUrl, fileName, isImg) => {
+        document.getElementById('rev-media-data').value = dataUrl;
+        document.getElementById('rev-media-name').value = fileName;
+        const wrap = document.getElementById('rev-preview-wrap');
+        const imgEl = document.getElementById('rev-preview-img');
+        const lblEl = document.getElementById('rev-preview-label');
+        wrap.classList.remove('hidden');
+        lblEl.textContent = fileName;
+        if (isImg) {
+          imgEl.src = dataUrl;
+          imgEl.classList.remove('hidden');
+        } else {
+          imgEl.classList.add('hidden');
+        }
+        showToast('Photo / file attached to review!');
+      });
+    }
+
+    function clearReviewMedia() {
+      document.getElementById('rev-media-data').value = '';
+      document.getElementById('rev-media-name').value = '';
+      document.getElementById('rev-preview-wrap').classList.add('hidden');
+      const imgEl = document.getElementById('rev-preview-img');
+      imgEl.src = '';
+      imgEl.classList.add('hidden');
+      ['rev-camera-file', 'rev-gallery-file', 'rev-any-file'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
     }
 
     function renderReviews() {
-      const list = document.getElementById('reviewsList');
-      list.innerHTML = getReviews().map(r => `
-        <div class="item-box">
-          <div style="display:flex; justify-content:space-between;">
-            <strong>${esc(r.name)}</strong>
-            <span style="color:#fbbf24;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+      const box = document.getElementById('reviews-list');
+      box.innerHTML = reviewsList.map(r => {
+        const stars = '★'.repeat(r.rating) + '☆'.repeat(Math.max(0, 5 - r.rating));
+        const hasImage = r.mediaData && r.mediaData.startsWith('data:image/');
+        return `
+          <div class="p-5 rounded-3xl bg-ivory-50 border border-ivory-200 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-amber-500 font-bold text-sm tracking-wider">${stars}</span>
+                <span class="text-[11px] text-stone-400 font-semibold">${r.date}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">"${r.comment}"</p>
+              ${hasImage ? `<img src="${r.mediaData}" alt="Guest photo" class="w-full h-36 object-cover rounded-2xl border border-ivory-200 mt-2" />` : (r.mediaData ? `<a href="${r.mediaData}" download="${r.mediaName || 'feedback_file'}" class="inline-block text-xs font-bold text-royal-800 underline mt-1">📎 ${r.mediaName || 'Attached File'}</a>` : '')}
+            </div>
+            <div class="pt-2.5 border-t border-ivory-200 flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-royal-900 text-gold-300 font-extrabold text-xs flex items-center justify-center">
+                ${(r.name || 'G').charAt(0).toUpperCase()}
+              </div>
+              <div class="text-xs font-bold text-royal-950">${r.name}</div>
+            </div>
           </div>
-          <p style="margin-top:4px;">${esc(r.text)}</p>
-          <small style="color:var(--muted);">${esc(r.date)}</small>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    document.getElementById('reviewForm').addEventListener('submit', function(e) {
+    document.getElementById('review-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('revName').value.trim();
-      const rating = parseInt(document.getElementById('revRating').value);
-      const text = document.getElementById('revText').value.trim();
-      const date = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const name = document.getElementById('rev-name').value.trim();
+      const rating = Number(document.getElementById('rev-rating').value) || 5;
+      const comment = document.getElementById('rev-comment').value.trim();
+      const mediaData = document.getElementById('rev-media-data').value;
+      const mediaName = document.getElementById('rev-media-name').value;
 
-      const list = getReviews();
-      list.unshift({ name, rating, text, date });
-      localStorage.setItem(REVIEWS_KEY, JSON.stringify(list));
-      this.reset();
-      document.getElementById('revRating').value = 5;
-      document.querySelectorAll('#starPicker span').forEach(el => el.classList.add('active'));
+      reviewsList.unshift({
+        id: 'rev-' + Date.now(),
+        name,
+        rating,
+        date: 'Just now',
+        comment,
+        mediaData,
+        mediaName
+      });
+      saveReviewsState();
       renderReviews();
+      e.target.reset();
+      clearReviewMedia();
+      showToast('Thank you for your review & feedback!');
     });
 
-    function esc(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    // Support Modal
+    function openSupportModal() {
+      const m = document.getElementById('support-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
+    function closeSupportModal() {
+      const m = document.getElementById('support-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('support-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Support request received! Call or WhatsApp +91 99340 02286 for instant help.');
+      e.target.reset();
+      closeSupportModal();
+    });
+
+    // Initial Boot
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const bkDateEl = document.getElementById('bk-date');
+    if (bkDateEl) bkDateEl.value = new Date().toISOString().split('T')[0];
+
+    updateCustomerHeaderLabel();
+    updateAdminHeaderLabel();
+    updateCartBadge();
+    applyStoreDetailsToUI();
+    renderSpecialOffersSection();
+    renderCouponsSection();
+    renderCategoryTabs();
+    renderMenu();
     renderReviews();
   </script>
 </body>
 </html>
+```
