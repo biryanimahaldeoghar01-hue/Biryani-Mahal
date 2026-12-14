@@ -1,1 +1,3235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16050b">
+  <meta name="description" content="Biryani Mahal Deoghar — Royal Dum Biryani, Indian, Tandoor, Chinese, Rolls and Combos. Order online, track order, book a table, scan QR for Instagram & Google Maps reviews.">
+  <title>Biryani Mahal Deoghar | Ultra-Luxury Royal Taste</title>
+<title>Biryani Mahal | Royal Taste, Deoghar</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0c0408;
+      --bg-wine: #240510;
+      --bg-wine-deep: #140208;
+      --gold: #ffd700;
+      --royal-gold: #e5b84b;
+      --gold-soft: #fff0a6;
+      --silver: #e2e8f0;
+      --silver-deep: #94a3b8;
+      --orange: #ff7a18;
+      --orange-bright: #fb923c;
+      --blue: #2563eb;
+      --blue-bright: #38bdf8;
+      --green: #10b981;
+      --emerald: #16a34a;
+      --rose: #ef4444;
+      --cream: #fcf8f1;
+      --cream-card: #fffdf9;
+      --ink: #1e1316;
+      --muted: #6b5c60;
+      --line-gold: rgba(229, 184, 75, 0.36);
+      --line-silver: rgba(216, 222, 233, 0.25);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 11px;
+      --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", "Noto Sans Devanagari", sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .display-font { font-family: "Cinzel", "Playfair Display", Georgia, serif; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    .hindi { font-family: "Noto Sans Devanagari", sans-serif; }
+    .wrap { width: min(1180px, calc(100% - 36px)); margin: auto; position: relative; z-index: 2; }
+
+    /* Keyframe Animations */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) rotate(18deg); }
+      100% { transform: translateX(240%) rotate(18deg); }
+    }
+    @keyframes ringRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(38px, -28px, 0) scale(1.12); }
+    }
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-34px, 32px, 0) scale(1.08); }
+    }
+    @keyframes pulseBeacon {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      50% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+    }
+    @keyframes borderShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes floatSpark {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.65; }
+      50% { transform: translateY(-16px) scale(1.22); opacity: 1; }
+    }
+
+    /* Royal Preloader */
+    #royalPreloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 35%, #2b0613 0%, #0c0408 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: var(--gold-soft);
+      transition: opacity 0.6s var(--ease-lux), visibility 0.6s var(--ease-lux);
+    }
+    #royalPreloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-ring-box {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+    }
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--gold), var(--orange), var(--blue-bright), var(--silver), var(--green), var(--gold));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      animation: ringRotate 2.4s linear infinite;
+    }
+    .loader-emblem {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 215, 0, 0.5);
+    }
+    .loader-bar {
+      width: 220px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+    .loader-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, var(--orange), var(--gold), var(--blue-bright), var(--green));
+      animation: shimmerSweep 1.3s ease-in-out infinite;
+    }
+
+    /* Custom Golden Cursor Glow (Desktop) */
+    .cursor-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 85;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.35) 0%, rgba(255, 122, 24, 0.14) 55%, transparent 72%);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.25);
+      transition: width 0.2s var(--ease-lux), height 0.2s var(--ease-lux), opacity 0.25s ease;
+      opacity: 0;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-aura.active { opacity: 1; }
+    }
+    @media (hover: none) {
+      .cursor-aura { display: none; }
+    }
+
+    /* Ambient Floating Royal Orbs */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.22;
+    }
+    .orb-gold {
+      width: 380px;
+      height: 380px;
+      top: 8%;
+      left: -80px;
+      background: radial-gradient(circle, var(--gold), var(--orange));
+      animation: orbFloatA 12s ease-in-out infinite;
+    }
+    .orb-blue {
+      width: 340px;
+      height: 340px;
+      top: 46%;
+      right: -90px;
+      background: radial-gradient(circle, var(--blue-bright), var(--blue));
+      animation: orbFloatB 14s ease-in-out infinite;
+    }
+    .orb-emerald {
+      width: 300px;
+      height: 300px;
+      bottom: 6%;
+      left: 18%;
+      background: radial-gradient(circle, var(--green), var(--royal-gold));
+      animation: orbFloatA 16s ease-in-out infinite reverse;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.75s var(--ease-lux), transform 0.75s var(--ease-lux);
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Top Royal Strip */
+    .top {
+      background: linear-gradient(90deg, #0b0307 0%, #1d0611 35%, #0f1b33 70%, #0b241b 100%);
+      color: var(--silver);
+      font-size: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line-gold);
+      position: relative;
+      z-index: 35;
+    }
+    .top .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .marquee-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 620px;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 32px;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .top strong { color: var(--gold); }
+    .top a:hover { color: var(--gold); }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulseBeacon 2s infinite;
+    }
+    .live-badge.closed {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    .live-badge.closed .live-dot { background: var(--rose); animation: none; }
+
+    /* Header & Logo Emblem */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14, 4, 9, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line-gold);
+      color: #fff;
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+    }
+    .nav {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .emblem-ring {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold), var(--orange), var(--silver), var(--blue-bright), var(--green), var(--gold));
+      background-size: 260% 260%;
+      animation: borderShimmer 5s ease infinite;
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.38);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .emblem-ring::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 224, 125, 0.55);
+      animation: ringRotate 14s linear infinite;
+      pointer-events: none;
+    }
+    .emblem-ring img, .emblem-ring svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #141414;
+    }
+    .emblem-ring.lg {
+      width: 124px;
+      height: 124px;
+      padding: 4px;
+      box-shadow: 0 0 42px rgba(255, 215, 0, 0.48), 0 0 24px rgba(37, 99, 235, 0.25);
+    }
+    .emblem-ring.lg::before { inset: -7px; }
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--silver);
+    }
+    .links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+    .links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--orange), var(--blue-bright));
+      transition: width 0.3s var(--ease-lux);
+    }
+    .links a:hover { color: var(--gold); }
+    .links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* Multi-Accent Royal Buttons */
+    .btn {
+      border: 0;
+      border-radius: var(--radius-sm);
+      min-height: 42px;
+      padding: 10px 15px;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux), filter 0.25s ease;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: rotate(22deg);
+      transition: left 0.55s var(--ease-lux);
+    }
+    .btn:hover::before { left: 150%; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--orange));
+      color: #16050b;
+      box-shadow: 0 8px 24px rgba(255, 215, 0, 0.32);
+    }
+    .btn-silver {
+      background: linear-gradient(135deg, #ffffff, var(--silver), var(--silver-deep));
+      color: #0f172a;
+      box-shadow: 0 8px 20px rgba(226, 232, 240, 0.22);
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue));
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, var(--green), var(--emerald));
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32);
+    }
+    .btn-orange {
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange));
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(255, 122, 24, 0.32);
+    }
+    .btn-outline {
+      border: 1px solid rgba(255, 215, 0, 0.55);
+      color: var(--gold-soft);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .btn-outline:hover { background: rgba(255, 215, 0, 0.14); border-color: var(--gold); }
+    .btn-wine { background: linear-gradient(135deg, #4b0b20, var(--bg-wine)); color: #fff; border: 1px solid var(--line-gold); }
+    .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .cart-count {
+      background: var(--bg-obsidian);
+      color: var(--gold);
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid var(--line-gold);
+      color: var(--gold);
+      min-width: 42px;
+      min-height: 42px;
+      border-radius: 10px;
+      font-size: 18px;
+    }
+    .mobile-nav {
+      display: none;
+      background: #12040a;
+      border-top: 1px solid var(--line-gold);
+      padding: 12px 18px 20px;
+    }
+    .mobile-nav.open { display: grid; gap: 6px; }
+    .mobile-nav a, .mobile-nav button {
+      color: var(--silver);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+    }
+    .mobile-nav a:hover, .mobile-nav button:hover { background: rgba(255, 215, 0, 0.12); color: var(--gold); }
+
+    /* Hero Section */
+    .hero {
+      background: var(--bg-obsidian);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid var(--line-gold);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 35%, rgba(255, 122, 24, 0.22), transparent 42%),
+        radial-gradient(circle at 65% 75%, rgba(37, 99, 235, 0.22), transparent 45%),
+        linear-gradient(95deg, rgba(12, 4, 8, 0.97) 0%, rgba(28, 6, 15, 0.88) 50%, rgba(12, 4, 8, 0.42) 100%),
+        url("https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 215, 0, 0.24) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    #heroSparkCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spark-pill {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      animation: floatSpark 3.8s ease-in-out infinite;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      padding: 72px 0;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+    .hero h1 {
+      font: 800 clamp(38px, 6.2vw, 70px)/1.04 "Cinzel", "Playfair Display", serif;
+      margin: 18px 0;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(120deg, var(--gold), var(--orange-bright), var(--silver), var(--blue-bright), var(--green));
+      background-size: 220% 220%;
+      animation: borderShimmer 6s ease infinite;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p { font-size: 16px; line-height: 1.8; color: var(--silver); max-width: 580px; }
+    .hero-actions { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 26px; }
+    .hero-facts {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-silver);
+    }
+    .hero-facts strong { display: block; color: var(--gold); font: 800 24px "Cinzel", serif; }
+    .hero-facts span { font-size: 11px; color: var(--silver-deep); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .hero-crest-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(14, 4, 9, 0.85));
+      border: 1px solid var(--line-gold);
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Sections */
+    .section { padding: 74px 0; position: relative; z-index: 2; }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 36px; }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--orange), var(--blue), var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section h2 { font: 800 clamp(28px, 4vw, 44px) "Cinzel", "Playfair Display", serif; color: var(--bg-wine); margin: 10px 0; }
+    .section-head p { color: var(--muted); line-height: 1.75; margin: 0; }
+
+    /* Helpline Spotlight Strip */
+    .helpline-banner {
+      background: linear-gradient(125deg, #101d3b 0%, #240614 48%, #0c2b20 100%);
+      color: #fff;
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 18px 40px rgba(12, 4, 8, 0.14);
+    }
+
+    /* 3D Tilt Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s var(--ease-lux), box-shadow 0.3s var(--ease-lux), border-color 0.3s ease;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 20px 42px rgba(20, 4, 10, 0.14);
+      border-color: var(--gold);
+    }
+
+    /* Specialities */
+    .special-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .special {
+      background: var(--cream-card);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .special:nth-child(2) { border-top-color: var(--orange); }
+    .special:nth-child(3) { border-top-color: var(--blue); }
+    .special:nth-child(4) { border-top-color: var(--green); }
+    .special .symbol { font-size: 26px; }
+    .special h3 { color: var(--bg-wine); font: 700 19px "Playfair Display", serif; margin: 14px 0 6px; }
+    .special p { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0; }
+
+    /* Menu Section */
+    .menu-section {
+      background: rgba(255, 255, 255, 0.88);
+      border-top: 1px solid rgba(229, 184, 75, 0.35);
+      border-bottom: 1px solid rgba(229, 184, 75, 0.35);
+    }
+    .menu-tools {
+      position: sticky;
+      top: 80px;
+      z-index: 20;
+      background: rgba(252, 248, 241, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 14px 34px rgba(20, 4, 10, 0.08);
+    }
+    .tool-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search {
+      flex: 1;
+      min-width: 210px;
+      min-height: 44px;
+      padding: 11px 15px;
+      border: 1px solid #dfd0ba;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      outline: none;
+    }
+    .search:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2); }
+    .filter-btn, .cat-btn {
+      border: 1px solid #e4d5be;
+      border-radius: var(--radius-sm);
+      min-height: 42px;
+      padding: 9px 14px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+      transition: 0.2s var(--ease-lux);
+    }
+    .filter-btn.active, .cat-btn.active {
+      background: linear-gradient(135deg, #2b0613, #132242);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .cat-list { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; }
+    .resultline {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 2px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .category-block { margin: 36px 0; }
+    .category-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--gold), var(--orange), var(--blue), var(--green)) 1;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .category-title h3 { font: 700 25px "Playfair Display", serif; color: var(--bg-wine); margin: 0; }
+    .category-title p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .category-title span {
+      background: #fff4d6;
+      color: var(--bg-wine);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .dish-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .dish {
+      border: 1px solid #eadbc4;
+      border-radius: var(--radius-md);
+      padding: 15px;
+      background: var(--cream-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .dish.in-bag { border-color: var(--green); background: #f3fdf8; }
+    .dish.out-stock { opacity: 0.62; background: #f5f2ef; }
+    .dish-info { flex: 1; min-width: 0; }
+    .dish-name { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-weight: 800; color: var(--ink); font-size: 14px; }
+    .diet-dot {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid;
+      border-radius: 3px;
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+    }
+    .diet-dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .veg { color: var(--emerald); }
+    .nonveg { color: var(--rose); }
+    .dish-hindi { font-size: 12px; color: var(--muted); margin: 4px 0 0 22px; }
+    .tag {
+      background: linear-gradient(135deg, #fef08a, #fed7aa);
+      color: #5c2d0c;
+      border-radius: 99px;
+      padding: 3px 8px;
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .tag-oos { background: #fee2e2; color: #991b1b; }
+    .in-cart-badge {
+      background: var(--green);
+      color: #fff;
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .dish-buttons { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; flex-shrink: 0; }
+    .price-btn {
+      border: 1px solid rgba(229, 184, 75, 0.55);
+      border-radius: 10px;
+      background: #fff7e0;
+      color: var(--bg-wine);
+      min-height: 36px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .price-btn:hover { background: var(--gold); color: #16050b; }
+    .price-btn.dark { background: var(--bg-wine); color: var(--gold); border-color: var(--bg-wine); }
+    .inline-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-wine);
+      color: var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 36px;
+      border: 1px solid var(--gold);
+    }
+    .inline-stepper button {
+      background: transparent;
+      border: 0;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 14px;
+      width: 30px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+    }
+    .inline-stepper span { font-size: 11px; font-weight: 800; padding: 0 6px; color: #fff; white-space: nowrap; }
+
+    /* Offers Section */
+    .offers {
+      background: linear-gradient(145deg, #0b0307 0%, #240614 45%, #0c1c3a 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .offers .section-head h2 { color: var(--gold-soft); }
+    .offers .section-head p { color: var(--silver); }
+    .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .offer {
+      padding: 24px;
+      border: 1px solid var(--line-gold);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .offer small { color: var(--orange-bright); font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+    .offer h3 { font: 700 24px "Playfair Display", serif; margin: 12px 0; color: var(--gold); }
+    .offer p { font-size: 13px; line-height: 1.7; color: var(--silver); margin: 0; }
+    .coupon-code {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line-silver);
+      padding-top: 15px;
+      margin-top: 18px;
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* QR & Social / Review Showcase */
+    .qr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .qr-card {
+      background: var(--cream-card);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .qr-card.insta { border-left: 5px solid var(--blue); }
+    .qr-card.maps { border-left: 5px solid var(--green); }
+    .qr-frame {
+      width: 146px;
+      height: 146px;
+      padding: 10px;
+      border-radius: 18px;
+      background: #fff;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+      display: grid;
+      place-items: center;
+    }
+    .qr-frame canvas, .qr-frame img, .qr-frame svg {
+      width: 122px !important;
+      height: 122px !important;
+      display: block;
+    }
+
+    /* Reviews */
+    .reviews-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+    .reviews-list { display: grid; gap: 14px; }
+    .review-card {
+      background: #fff;
+      border: 1px solid #eadbc4;
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .review-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .review-stars { color: var(--orange); font-size: 15px; letter-spacing: 2px; }
+    .review-dish {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      background: #fff4d6;
+      color: var(--bg-wine);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .review-form-box {
+      background: linear-gradient(145deg, #fff, #fff7e6);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .star-picker { display: flex; gap: 6px; margin: 6px 0 12px; flex-wrap: wrap; }
+    .star-btn {
+      background: #fff;
+      border: 1px solid #dfd0ba;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .star-btn.active { background: #fef3c7; border-color: var(--gold); color: var(--orange); font-weight: 800; }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; }
+    .gallery-grid img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(229, 184, 75, 0.4);
+    }
+    .gallery-grid img:first-child { height: 444px; grid-row: span 2; }
+
+    /* Booking */
+    .booking {
+      background: linear-gradient(135deg, #fff7e8 0%, #ffffff 55%, #eef5ff 100%);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 35px;
+      align-items: center;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #d9cbb7;
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      background: #fff;
+      outline: none;
+    }
+    .field:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .field.full { grid-column: 1 / -1; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .contact-card {
+      background: #fff;
+      border: 1px solid #eadbc4;
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .contact-card b { display: block; color: var(--bg-wine); font-size: 16px; margin: 8px 0; }
+    .contact-card p { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0 0 10px; }
+    .contact-card a { color: var(--blue); font-weight: 800; display: inline-block; padding: 3px 0; }
+    .contact-card a:hover { color: var(--orange); }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(180deg, #13040a 0%, #070205 100%);
+      color: var(--silver);
+      padding: 50px 0 88px;
+      border-top: 2px solid var(--line-gold);
+      position: relative;
+      z-index: 2;
+    }
+    .footgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; }
+    .footgrid h3 { font: 700 20px "Cinzel", serif; color: var(--gold); margin-top: 0; }
+    .footgrid p, .footgrid a { font-size: 13px; color: var(--silver); line-height: 1.9; }
+    .footgrid a:hover { color: var(--gold); }
+    .copyright {
+      border-top: 1px solid var(--line-silver);
+      margin-top: 30px;
+      padding-top: 20px;
+      font-size: 12px;
+      color: var(--silver-deep);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 28;
+      background: linear-gradient(135deg, var(--green), var(--emerald));
+      color: #fff;
+      border-radius: 99px;
+      min-height: 48px;
+      padding: 12px 18px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.42);
+    }
+
+    /* Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 3, 7, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .overlay.show { display: flex; }
+    .modal {
+      background: var(--cream);
+      width: min(640px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(229, 184, 75, 0.5);
+      padding: 24px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      animation: modalPop 0.3s var(--ease-lux);
+    }
+    .modal.modal-wide { width: min(1140px, 100%); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #e6d6be;
+      padding-bottom: 13px;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 { font: 700 23px "Cinzel", "Playfair Display", serif; color: var(--bg-wine); margin: 0; }
+    .close { border: 0; background: #efe3d0; border-radius: 10px; min-width: 40px; min-height: 40px; font-weight: 900; }
+
+    /* Cart & CRM */
+    .cart-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #eadbc4; }
+    .qty { display: flex; align-items: center; gap: 9px; }
+    .qty button { width: 32px; height: 32px; border: 1px solid #d9cbb7; border-radius: 8px; background: #fff4df; font-weight: 900; }
+    .cart-bottom { border-top: 1px solid #eadbc4; margin-top: 12px; padding-top: 15px; }
+    .totals { display: flex; justify-content: space-between; margin: 7px 0; font-size: 13px; }
+    .totals.grand { font-size: 19px; font-weight: 900; color: var(--bg-wine); }
+    .coupon-row { display: flex; gap: 8px; margin: 12px 0; }
+    .coupon-row input { flex: 1; min-width: 0; }
+    .customer-box { background: #fff; border: 1px solid #eadbc4; border-radius: var(--radius-md); padding: 14px; margin: 14px 0; }
+    .customer-box h4 { margin: 0 0 10px; font-size: 12px; color: var(--bg-wine); text-transform: uppercase; letter-spacing: 0.08em; }
+    .customer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .notice { background: #fff3d5; color: #73520d; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin: 10px 0; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 8px; }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .badge-new { background: #dbeafe; color: #1e40af; }
+    .badge-preparing { background: #fef3c7; color: #92400e; }
+    .badge-out { background: #e0e7ff; color: #3730a3; }
+    .badge-delivered, .badge-confirmed, .badge-completed, .badge-approved { background: #dcfce7; color: #166534; }
+    .badge-cancelled, .badge-hidden { background: #fee2e2; color: #991b1b; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+
+    .admin-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid #e6d6be; }
+    .admin-tab { border: 1px solid #dfd0ba; background: #fff; color: var(--ink); padding: 9px 14px; border-radius: 11px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .admin-tab.active { background: var(--bg-wine); color: var(--gold); border-color: var(--gold); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .kpi-card { background: #fff; border: 1px solid #eadbc4; border-radius: var(--radius-md); padding: 16px; }
+    .kpi-card span { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi-card strong { display: block; font: 800 24px "Cinzel", serif; color: var(--bg-wine); margin-top: 6px; }
+    .admin-card { background: #fff; border: 1px solid #eadbc4; border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; }
+    .admin-table-wrap { overflow-x: auto; }
+    table.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.admin-table th, table.admin-table td { padding: 10px 12px; border-bottom: 1px solid #eadbc4; text-align: left; vertical-align: top; }
+    table.admin-table th { background: #fff5e2; color: var(--bg-wine); font-weight: 800; font-size: 12px; }
+
+    /* Print CRM & Orders Report Styling */
+    #printReportSheet { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #printReportSheet, #printReportSheet * { visibility: visible; }
+      #printReportSheet {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff;
+        color: #000;
+        padding: 18px;
+        font-family: "DM Sans", "Noto Sans Devanagari", sans-serif;
+      }
+      .print-table { width: 100%; border-collapse: collapse; margin: 12px 0 22px; font-size: 12px; }
+      .print-table th, .print-table td { border: 1px solid #333; padding: 7px 9px; text-align: left; }
+      .print-table th { background: #f3f4f6; }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      background: #12040a;
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 18px;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s var(--ease-lux);
+      font-size: 13px;
+      text-align: center;
+      max-width: 90vw;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 980px) {
+      .links { display: none; }
+      .mobile-toggle { display: inline-grid; place-items: center; }
+      .nav-actions .hide-mobile { display: none; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p, .hero-actions, .hero-facts { margin-left: auto; margin-right: auto; justify-content: center; }
+      .special-grid, .qr-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-layout, .booking { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .footgrid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      html { scroll-padding-top: 76px; }
+      .wrap { width: min(100% - 26px, 1180px); }
+      .top .wrap { justify-content: center; text-align: center; }
+      .nav { height: 70px; }
+      .menu-tools { top: 70px; padding: 12px; border-radius: 16px; }
+      .brand-name { font-size: 16px; }
+      .emblem-ring { width: 44px; height: 44px; }
+      .nav-actions .btn { padding: 8px 11px; font-size: 12px; }
+      .hero { min-height: 540px; }
+      .hero-inner { padding: 48px 0; }
+      .hero h1 { font-size: 36px; }
+      .section { padding: 54px 0; }
+      .special-grid, .qr-grid { grid-template-columns: 1fr; }
+      .qr-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .dish-grid { grid-template-columns: 1fr; }
+      .dish { padding: 13px; align-items: flex-start; }
+      .offer-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid img, .gallery-grid img:first-child { height: 150px; grid-row: auto; }
+      .gallery-grid img:first-child { grid-column: 1 / -1; height: 210px; }
+      .contact-grid, .footgrid, .form-grid, .customer-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .float-wa { right: 12px; bottom: 12px; font-size: 12px; padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Golden Aura Cursor -->
+  <div class="cursor-aura" id="cursorAura"></div>
+
+  <!-- Ambient Royal Orbs -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-emerald"></div>
+  </div>
+
+  <!-- Royal Shimmer Preloader -->
+  <div id="royalPreloader">
+    <div class="loader-ring-box">
+      <div class="loader-ring"></div>
+      <img class="loader-emblem" src="1000491337.jpg" onerror="this.src='https://placehold.co/120x120/141414/ffd700?text=BM'" alt="Biryani Mahal Deoghar Emblem">
+    </div>
+    <div class="display-font" style="font-size:18px;font-weight:800;letter-spacing:0.12em;">BIRYANI MAHAL DEOGHAR</div>
+    <div class="hindi" style="font-size:13px;color:var(--silver);">शाही स्वाद · घर जैसा एहसास</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- Top Royal Bar -->
+  <div class="top">
+    <div class="wrap">
+      <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:260px;">
+        <span class="live-badge" id="shopStatusBadge"><span class="live-dot"></span><span id="shopStatusText">OPEN NOW</span></span>
+        <div class="marquee-box" aria-label="Announcements">
+          <div class="marquee-track">
+            <span><strong id="topBannerText">OPEN DAILY · 09:30 AM – 10:30 PM | हर बिरयानी के साथ रायता और सालन मुफ्त</strong></span>
+            <span>✦ <strong>ROYAL DUM BIRYANI, TANDOOR, ROLLS & COMBOS IN DEOGHAR</strong></span>
+            <span><strong id="topBannerTextDup">OPEN DAILY · 09:30 AM – 10:30 PM | हर बिरयानी के साथ रायता और सालन मुफ्त</strong></span>
+          </div>
+        </div>
+      </div>
+      <span>
+        <a id="topMapLink" href="https://maps.app.goo.gl/YQtXzapBGJNUFQb96?g_st=ac" target="_blank" rel="noopener noreferrer">📍 Google Maps & Review</a>
+        &nbsp;·&nbsp;
+        <a id="topPhoneLink" href="tel:+919934002286">☎ <span id="topPhoneText">+91 99340 02286</span></a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header id="siteHeader">
+    <div class="wrap nav">
+      <a class="brand" href="#home" onclick="closeMobileNav()">
+        <span class="emblem-ring">
+          <img src="1000491337.jpg" onerror="this.src='https://placehold.co/80x80/141414/ffd700?text=BM'" alt="Biryani Mahal Deoghar Logo">
+        </span>
+        <span>
+          <span class="brand-name">BIRYANI MAHAL</span>
+          <span class="brand-sub hindi">बिरयानी महल · देवघर</span>
+        </span>
+      </a>
+      <nav class="links">
+        <a href="#home">Home</a>
+        <a href="#menu">105+ Menu</a>
+        <a href="#offers">Offers</a>
+        <a href="#qr-showcase">QR & Links</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#book-table">Book Table</a>
+        <a href="#contact">Helpline</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-silver btn-sm hide-mobile" type="button" onclick="openTrackModal()">📦 Track</button>
+        <button class="btn btn-outline btn-sm" id="adminNavBtn" type="button" onclick="handleAdminClick()">🔐 Admin Login</button>
+        <button class="btn btn-gold" type="button" onclick="openCart()">🛍 Bag <span class="cart-count" id="cartCount">0</span></button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle Menu" onclick="toggleMobileNav()">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#home" onclick="closeMobileNav()">Home</a>
+      <a href="#menu" onclick="closeMobileNav()">Full Menu (105 Dishes)</a>
+      <a href="#offers" onclick="closeMobileNav()">Royal Offers & Coupons</a>
+      <a href="#qr-showcase" onclick="closeMobileNav()">Instagram & Google Maps QR</a>
+      <a href="#reviews" onclick="closeMobileNav()">Guest Reviews & Feedback</a>
+      <a href="#book-table" onclick="closeMobileNav()">Book a Table</a>
+      <a href="#contact" onclick="closeMobileNav()">Contact & Helpline</a>
+      <button type="button" onclick="closeMobileNav(); openTrackModal()">📦 Track Live Order</button>
+      <button type="button" id="adminMobileBtn" onclick="closeMobileNav(); handleAdminClick()">🔐 Admin Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <canvas id="heroSparkCanvas" aria-hidden="true"></canvas>
+      <span class="spark-pill" style="top:18%;left:14%;background:var(--gold);box-shadow:0 0 14px var(--gold);"></span>
+      <span class="spark-pill" style="top:28%;right:22%;background:var(--orange);box-shadow:0 0 14px var(--orange);animation-delay:0.8s;"></span>
+      <span class="spark-pill" style="bottom:22%;left:36%;background:var(--blue-bright);box-shadow:0 0 14px var(--blue-bright);animation-delay:1.5s;"></span>
+      <span class="spark-pill" style="bottom:28%;right:14%;background:var(--green);box-shadow:0 0 14px var(--green);animation-delay:2.1s;"></span>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-inner reveal">
+            <div class="eyebrow">✦ ROYAL MUGHAL & DUM BIRYANI HOUSE · DEOGHAR ✦</div>
+            <h1>Royal Taste.<br><em>Unforgettable</em><br>Moments.</h1>
+            <p>शाही स्वाद, घर जैसा एहसास। Slow-cooked Dum Biryani, rich Indian gravies, sizzling tandoor favourites, rolls, momos & combos — crafted with golden spices and royal hospitality in Deoghar.</p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#menu">Explore 105 Dishes →</a>
+              <button class="btn btn-blue" type="button" onclick="openTrackModal()">📦 Track Order</button>
+              <button class="btn btn-green" type="button" onclick="openCart()">🛍 Order Now</button>
+              <a class="btn btn-orange" href="#contact">📞 Helpline</a>
+            </div>
+            <div class="hero-facts">
+              <div><strong id="heroDishCount">105+</strong><span>Royal Dishes</span></div>
+              <div><strong>8</strong><span>Categories</span></div>
+              <div><strong id="heroTimingText">11:00 AM – 11:00 PM</strong><span>Opening Hours</span></div>
+            </div>
+          </div>
+
+          <div class="hero-crest-card tilt-card reveal">
+            <div class="emblem-ring lg">
+              <img src="1000491337.jpg" onerror="this.src='https://placehold.co/160x160/141414/ffd700?text=BM'" alt="Biryani Mahal Deoghar Authentic Dum Biryani Crest">
+            </div>
+            <div class="display-font" style="color:var(--gold);font-weight:800;font-size:15px;letter-spacing:0.08em;">AUTHENTIC DUM BIRYANI</div>
+            <p class="hindi" style="margin:0;font-size:13px;color:var(--silver);">हर बिरयानी के साथ रायता और सालन मुफ्त</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+              <a class="btn btn-sm btn-blue" id="heroInstaBtn" href="https://www.instagram.com/biryani_mahal_deoghar?jplx=b2tvZnE1amZiY3Zr" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a class="btn btn-sm btn-green" id="heroMapBtn" href="https://maps.app.goo.gl/YQtXzapBGJNUFQb96?g_st=ac" target="_blank" rel="noopener noreferrer">Maps & Review</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Helpline & Specialities -->
+    <section class="section" id="specialities">
+      <div class="wrap">
+        <div class="helpline-banner tilt-card reveal" style="margin-bottom:36px;">
+          <div>
+            <div style="font-size:11px;font-weight:900;letter-spacing:0.16em;color:var(--gold);text-transform:uppercase;">24×7 Customer Support & Order Helpline</div>
+            <h3 class="serif" style="margin:6px 0 4px;font-size:24px;color:#fff;">Need Quick Ordering Help, Bulk Party Orders or Table Assistance?</h3>
+            <p style="margin:0;font-size:13px;color:var(--silver);" id="helplineAddressLine">📍 Kunda Bypass Road, Near Kunda More, Deoghar, Jharkhand 814143 · Open 11:00 AM – 11:00 PM</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-gold" id="helplineCallBtn" href="tel:+919934002286">📞 Call <span id="helplinePhoneLabel">+91 99340 02286</span></a>
+            <a class="btn btn-green" id="helplineWaBtn" href="https://wa.me/919934002286?text=Namaste%20Biryani%20Mahal%20Helpline!" target="_blank" rel="noopener noreferrer">💬 WhatsApp Helpline</a>
+          </div>
+        </div>
+
+        <div class="section-head reveal">
+          <div class="kicker">Crafted to Perfection</div>
+          <h2>Discover Our Royal Specialities</h2>
+          <p>Layered dum biryani, rich handi gravies, clay-oven tandoor breads, and wok-tossed favourites.</p>
+        </div>
+
+        <div class="special-grid">
+          <article class="special tilt-card reveal">
+            <div class="symbol">🍲</div>
+            <h3>Royal Dum Biryani</h3>
+            <p>Aromatic basmati rice sealed with saffron, whole spices, and slow dum cooking. Served with raita & salan.</p>
+          </article>
+          <article class="special tilt-card reveal">
+            <div class="symbol">🍗</div>
+            <h3>Mughlai & Indian Gravies</h3>
+            <p>Dehati handi mutton, butter chicken, kadai paneer, and velvety gravies simmered to perfection.</p>
+          </article>
+          <article class="special tilt-card reveal">
+            <div class="symbol">🔥</div>
+            <h3>Tandoor & Breads</h3>
+            <p>Char-grilled tikkas, tandoori chicken, butter naan, garlic naan, and flaky lachha parathas.</p>
+          </article>
+          <article class="special tilt-card reveal">
+            <div class="symbol">🥢</div>
+            <h3>Wok, Rolls, Momos & Thalis</h3>
+            <p>Chilli chicken, hakka noodles, kathi rolls, steamed/fried momos, thalis, combos, and chilled drinks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete 105-Dish Interactive Menu -->
+    <section class="section menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Complete Culinary Collection</div>
+          <h2>105 Royal Dishes. One Mahal.</h2>
+          <p>Search any dish in English or Hindi, filter Pure Veg / Non-Veg, pick Half or Full portions, and build your order bag.</p>
+        </div>
+
+        <div class="menu-tools">
+          <div class="tool-row">
+            <input class="search" id="search" type="search" placeholder="🔎 Search biryani, mutton, paneer, naan, momos, हिंदी..." oninput="renderMenu()">
+            <button class="filter-btn active" data-diet="all" type="button" onclick="setDiet('all',this)">All (<span id="countAll">105</span>)</button>
+            <button class="filter-btn" data-diet="veg" type="button" onclick="setDiet('veg',this)">🟢 Pure Veg (<span id="countVeg">0</span>)</button>
+            <button class="filter-btn" data-diet="nonveg" type="button" onclick="setDiet('nonveg',this)">🔴 Non-Veg (<span id="countNonVeg">0</span>)</button>
+          </div>
+          <div class="cat-list" id="catList"></div>
+          <div class="resultline">
+            <span id="resultCount">Showing all dishes</span>
+            <span id="bagQuickSummary" style="color:var(--bg-wine);font-weight:800;"></span>
+          </div>
+        </div>
+
+        <div id="menuContainer"></div>
+      </div>
+    </section>
+
+    <!-- Offers & Coupons -->
+    <section class="section offers" id="offers">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Exclusive Privileges</div>
+          <h2>Royal Offers & Coupons</h2>
+          <p>Tap Apply on any coupon to activate it directly inside your order bag.</p>
+        </div>
+        <div class="offer-grid" id="publicOffersGrid"></div>
+      </div>
+    </section>
+
+    <!-- QR Codes & Instant Links Showcase -->
+    <section class="section" id="qr-showcase" style="background:linear-gradient(180deg,#fffaf0 0%,#f2f7ff 100%);border-top:1px solid rgba(229,184,75,0.35);">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Scan & Connect Instantly</div>
+          <h2>Instagram & Google Maps Review QR</h2>
+          <p>Scan with your phone camera to follow Biryani Mahal Deoghar on Instagram or open Google Maps to leave a review.</p>
+        </div>
+
+        <div class="qr-grid">
+          <article class="qr-card insta tilt-card reveal">
+            <div class="qr-frame" id="qrInstagramBox" aria-label="Instagram QR Code"></div>
+            <div>
+              <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:var(--blue);text-transform:uppercase;">Official Instagram · @biryani_mahal_deoghar</div>
+              <h3 class="serif" style="margin:6px 0 8px;font-size:22px;color:var(--bg-wine);">Follow Us on Instagram</h3>
+              <p style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6;">Daily royal specials, dum biryani reels, festival combos, and behind-the-scenes kitchen highlights.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-sm btn-blue" id="instaDirectLink" href="https://www.instagram.com/biryani_mahal_deoghar?jplx=b2tvZnE1amZiY3Zr" target="_blank" rel="noopener noreferrer">Open Instagram →</a>
+                <button class="btn btn-sm btn-outline" style="color:var(--bg-wine);border-color:#cbd5e1;" type="button" onclick="copyText(SITE_LINKS.instagram, 'Instagram link copied!')">Copy Link</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="qr-card maps tilt-card reveal">
+            <div class="qr-frame" id="qrMapsBox" aria-label="Google Maps and Review QR Code"></div>
+            <div>
+              <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:var(--emerald);text-transform:uppercase;">Google Maps & Guest Reviews</div>
+              <h3 class="serif" style="margin:6px 0 8px;font-size:22px;color:var(--bg-wine);">Directions & Leave a Review</h3>
+              <p style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6;">Navigate straight to Kunda Bypass Road, Deoghar or share your 5-star review on Google Maps.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-sm btn-green" id="mapsDirectLink" href="https://maps.app.goo.gl/YQtXzapBGJNUFQb96?g_st=ac" target="_blank" rel="noopener noreferrer">Maps & Review →</a>
+                <button class="btn btn-sm btn-outline" style="color:var(--bg-wine);border-color:#cbd5e1;" type="button" onclick="copyText(SITE_LINKS.googleMaps, 'Google Maps & Review link copied!')">Copy Link</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews & Feedback -->
+    <section class="section" id="reviews">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Guest Voices</div>
+          <h2>Customer Reviews & Feedback</h2>
+          <p>Read approved guest reviews or submit your feedback directly to our team.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="reviews-list reveal" id="publicReviewsList"></div>
+
+          <div class="review-form-box tilt-card reveal">
+            <div class="kicker">Share Feedback</div>
+            <h3 class="serif" style="font-size:24px;color:var(--bg-wine);margin:6px 0 12px;">Write a Review</h3>
+            <form onsubmit="submitReview(event)">
+              <input class="field" id="revName" required placeholder="Your Name*" style="margin-bottom:10px;">
+              <input class="field" id="revPhone" type="tel" placeholder="Mobile Number (Private — Admin Only)" style="margin-bottom:10px;">
+              <input class="field" id="revDish" placeholder="Dish Ordered (e.g. Dum Mutton Biryani)" style="margin-bottom:10px;">
+              <label style="font-size:12px;font-weight:800;color:var(--bg-wine);">Select Star Rating:</label>
+              <div class="star-picker" id="starPicker">
+                <button type="button" class="star-btn" data-val="1" onclick="setRating(1)">★ 1</button>
+                <button type="button" class="star-btn" data-val="2" onclick="setRating(2)">★ 2</button>
+                <button type="button" class="star-btn" data-val="3" onclick="setRating(3)">★ 3</button>
+                <button type="button" class="star-btn" data-val="4" onclick="setRating(4)">★ 4</button>
+                <button type="button" class="star-btn active" data-val="5" onclick="setRating(5)">★ 5</button>
+              </div>
+              <textarea class="field" id="revComment" rows="3" required placeholder="Share your experience with food, service, or delivery...*" style="margin-bottom:12px;resize:vertical;"></textarea>
+              <button class="btn btn-wine" type="submit" style="width:100%;">Submit Review →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery" style="background:#fff;border-top:1px solid #eadbc4;border-bottom:1px solid #eadbc4;">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Visual Feast</div>
+          <h2>From Our Kitchen to Your Table</h2>
+          <p>Freshly prepared biryanis, rich gravies, tandoori delicacies, and celebratory meals.</p>
+        </div>
+        <div class="gallery-grid reveal">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x600/14040a/ffd700?text=Royal+Dum+Biryani'" alt="Royal Dum Biryani">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x400/14040a/ffd700?text=Indian+Gravy'" alt="Indian Curry">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x400/14040a/ffd700?text=Tandoor+Specials'" alt="Tandoori Kebabs">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x400/14040a/ffd700?text=Momos+%26+Wok'" alt="Momos">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x400/14040a/ffd700?text=Royal+Thali'" alt="Royal Indian Meal">
+        </div>
+      </div>
+    </section>
+
+    <!-- Table Booking -->
+    <section class="section" id="book-table">
+      <div class="wrap">
+        <div class="booking reveal">
+          <div>
+            <div class="kicker">Dine-In Reservations</div>
+            <h2 class="serif" style="font-size:36px;color:var(--bg-wine);margin-top:8px;">Book Your Royal Table</h2>
+            <p style="color:var(--muted);line-height:1.75;">Planning a family dinner, celebration, or group outing in Deoghar? Reserve your table online and confirm via WhatsApp.</p>
+            <p style="font-size:13px;color:var(--ink);">
+              <b id="bookingPhoneDisplay">☎ +91 99340 02286</b><br>
+              <span id="bookingHoursDisplay">11:00 AM – 11:00 PM · All 7 Days</span>
+            </p>
+          </div>
+          <form class="form-grid" onsubmit="bookTable(event)">
+            <input class="field" id="bookName" required placeholder="Your name*">
+            <input class="field" id="bookPhone" required type="tel" pattern="[0-9+ ]{10,15}" placeholder="Mobile number*">
+            <input class="field" id="bookDate" required type="date">
+            <select class="field" id="bookTime">
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>7:00 PM</option>
+              <option>8:00 PM</option>
+              <option>9:00 PM</option>
+              <option>10:00 PM</option>
+            </select>
+            <select class="field" id="bookGuests">
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5 Guests</option>
+              <option>6 Guests</option>
+              <option>7+ Guests</option>
+            </select>
+            <input class="field" id="bookNote" placeholder="Occasion / seating note">
+            <button class="btn btn-gold field full" type="submit">Confirm Table & Send WhatsApp →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Helpline -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Reach Out Anytime</div>
+          <h2>Contact Us & Helpline</h2>
+          <p>Visit Biryani Mahal in Deoghar, call our helpline, or connect on Instagram and Google Maps.</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card tilt-card reveal">
+            📍<b>Address & Opening Hours</b>
+            <p id="contactAddressText">Kunda Bypass Road, Near Kunda More, Deoghar, Jharkhand 814143</p>
+            <p style="font-weight:700;color:var(--bg-wine);" id="contactHoursText">Opening Time: 11:00 AM – 11:00 PM (Daily)</p>
+            <a id="contactMapLink" href="https://maps.app.goo.gl/YQtXzapBGJNUFQb96?g_st=ac" target="_blank" rel="noopener noreferrer">Open Google Maps & Review →</a>
+          </article>
+
+          <article class="contact-card tilt-card reveal">
+            ☎<b>Helpline & WhatsApp</b>
+            <p>Direct helpline for live orders, table reservations, and bulk/party enquiries.</p>
+            <a id="contactPhoneLink" href="tel:+919934002286">📞 Call: <span id="contactPhoneText">+91 99340 02286</span></a><br>
+            <a id="contactWaLink" href="https://wa.me/919934002286?text=Namaste%20Biryani%20Mahal%20Deoghar!" target="_blank" rel="noopener noreferrer">💬 WhatsApp Helpline →</a>
+          </article>
+
+          <article class="contact-card tilt-card reveal">
+            ✉<b>Email & Social Links</b>
+            <p id="contactEmailText">biryanimahaldeoghar01@gmail.com</p>
+            <a id="contactInstaLink" href="https://www.instagram.com/biryani_mahal_deoghar?jplx=b2tvZnE1amZiY3Zr" target="_blank" rel="noopener noreferrer">📸 Instagram (@biryani_mahal_deoghar) →</a><br>
+            <a id="contactReviewLink" href="https://maps.app.goo.gl/YQtXzapBGJNUFQb96?g_st=ac" target="_blank" rel="noopener noreferrer">⭐ Google Review Link →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footgrid">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <span class="emblem-ring">
+              <img src="1000491337.jpg" onerror="this.src='https://placehold.co/80x80/141414/ffd700?text=BM'" alt="Biryani Mahal Emblem">
+            </span>
+            <div>
+              <div class="brand-name">BIRYANI MAHAL</div>
+              <span class="hindi" style="font-size:12px;color:var(--silver);">बिरयानी महल · देवघर</span>
+            </div>
+          </div>
+          <p>शाही स्वाद, घर जैसा एहसास। Authentic Dum Biryani, Mughlai & Indian favourites, tandoor, Chinese, rolls, momos & combos.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <p>
+            <a href="#menu">Full Menu (105 Dishes)</a><br>
+            <a href="#offers">Royal Offers & Coupons</a><br>
+            <a href="#qr-showcase">Instagram & Maps QR</a><br>
+            <a href="#reviews">Customer Reviews</a><br>
+            <a href="javascript:void(0)" onclick="openTrackModal()">Track Live Order</a>
+          </p>
+        </div>
+        <div>
+          <h3>Visit & Helpline</h3>
+          <p id="footerVisitDetails">
+            Kunda Bypass Road, Near Kunda More<br>
+            Deoghar, Jharkhand 814143<br>
+            11:00 AM – 11:00 PM (Daily)<br>
+            <a href="tel:+919934002286">+91 99340 02286</a>
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© <span id="year"></span> Biryani Mahal, Deoghar. All rights reserved.</span>
+        <span>
+          <a href="javascript:void(0)" onclick="handleAdminClick()" style="color:var(--gold);font-weight:800;">🔐 Admin Login</a>
+          &nbsp;·&nbsp; <span id="storageModeLabel">Live State Sync</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="float-wa" id="floatingWaBtn" href="https://wa.me/919934002286?text=Namaste%20Biryani%20Mahal%20Deoghar!" target="_blank" rel="noopener noreferrer">☘ WhatsApp Us</a>
+
+  <!-- Order Bag Modal -->
+  <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <h3>Your Royal Order Bag</h3>
+          <small style="color:var(--muted)">Saves to Order History & CRM + opens WhatsApp</small>
+        </div>
+        <button class="close" type="button" onclick="closeCart()">✕</button>
+      </div>
+      <div id="cartLines"></div>
+      <div class="cart-bottom" id="cartBottom"></div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div class="overlay" id="trackOverlay" onclick="if(event.target===this)closeTrackModal()">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <h3>Track Your Order</h3>
+          <small style="color:var(--muted)">Search by 10-digit Mobile Number or Order ID</small>
+        </div>
+        <button class="close" type="button" onclick="closeTrackModal()">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <input class="field" id="trackQueryInput" placeholder="e.g. 9934002286 or BM-1042" oninput="renderTrackResults()">
+        <button class="btn btn-wine" type="button" onclick="renderTrackResults()">Track</button>
+      </div>
+      <div id="trackResultsArea"></div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal (No password hint displayed) -->
+  <div class="overlay" id="loginOverlay" onclick="if(event.target===this)closeLoginModal()">
+    <div class="modal" style="width:min(420px,100%);" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <h3>Admin Login</h3>
+          <small style="color:var(--muted)">Biryani Mahal Deoghar Management</small>
+        </div>
+        <button class="close" type="button" onclick="closeLoginModal()">✕</button>
+      </div>
+      <form onsubmit="loginAdmin(event)" style="display:grid;gap:12px;">
+        <div>
+          <label style="font-size:12px;font-weight:800;color:var(--bg-wine);display:block;margin-bottom:5px;">Admin ID</label>
+          <input class="field" id="adminIdInput" type="text" required autocomplete="username" placeholder="Enter Admin ID">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:800;color:var(--bg-wine);display:block;margin-bottom:5px;">Password</label>
+          <input class="field" id="adminPassInput" type="password" required autocomplete="current-password" placeholder="Enter Password">
+        </div>
+        <button class="btn btn-gold" type="submit" style="margin-top:4px;">Sign In to Admin Portal →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Control Center Modal -->
+  <div class="overlay" id="adminOverlay" onclick="if(event.target===this)closeAdminPanel()">
+    <div class="modal modal-wide" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <h3>♛ Biryani Mahal · Admin Portal</h3>
+          <small style="color:var(--muted)">Full control over Menu, Live Orders, Customer CRM & Order History, Reviews, Links & Settings</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-blue" type="button" onclick="printCrmAndOrders()">🖨 Print CRM & Orders</button>
+          <button class="btn btn-sm btn-danger" type="button" onclick="logoutAdmin()">Logout</button>
+          <button class="close" type="button" onclick="closeAdminPanel()">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <button class="admin-tab active" data-tab="overview" onclick="switchAdminTab('overview')">📊 Overview</button>
+        <button class="admin-tab" data-tab="orders" onclick="switchAdminTab('orders')">🛵 Orders & History (<span id="tabOrdersCount">0</span>)</button>
+        <button class="admin-tab" data-tab="crm" onclick="switchAdminTab('crm')">👥 Customer CRM (<span id="tabCrmCount">0</span>)</button>
+        <button class="admin-tab" data-tab="menu" onclick="switchAdminTab('menu')">🍲 Menu Editor (<span id="tabMenuCount">105</span>)</button>
+        <button class="admin-tab" data-tab="reviews" onclick="switchAdminTab('reviews')">⭐ Reviews (<span id="tabReviewsCount">0</span>)</button>
+        <button class="admin-tab" data-tab="bookings" onclick="switchAdminTab('bookings')">📅 Bookings (<span id="tabBookingsCount">0</span>)</button>
+        <button class="admin-tab" data-tab="settings" onclick="switchAdminTab('settings')">⚙️ Hours, Links, Coupons & Info</button>
+      </div>
+
+      <div id="adminBody"></div>
+    </div>
+  </div>
+
+  <!-- Admin Dish Add/Edit Modal -->
+  <div class="overlay" id="dishEditOverlay" onclick="if(event.target===this)closeDishModal()">
+    <div class="modal" style="width:min(520px,100%);" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="dishModalTitle">Add New Dish</h3>
+        <button class="close" type="button" onclick="closeDishModal()">✕</button>
+      </div>
+      <form onsubmit="saveDishForm(event)" style="display:grid;gap:10px;">
+        <input type="hidden" id="editDishId">
+        <input class="field" id="editDishName" required placeholder="Dish Name (English)*">
+        <input class="field hindi" id="editDishHindi" placeholder="Dish Name (Hindi)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <select class="field" id="editDishCat" required></select>
+          <select class="field" id="editDishDiet">
+            <option value="veg">🟢 Pure Veg</option>
+            <option value="nonveg">🔴 Non-Veg</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+          <input class="field" id="editDishHalf" type="number" min="0" placeholder="Half Price (₹)">
+          <input class="field" id="editDishFull" type="number" min="0" placeholder="Full Price (₹)">
+          <input class="field" id="editDishSingle" type="number" min="0" placeholder="Single Price (₹)">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <input class="field" id="editDishTag" placeholder="Tag (e.g. Bestseller, Chef Special)">
+          <select class="field" id="editDishStock">
+            <option value="true">✅ In Stock</option>
+            <option value="false">❌ Out of Stock</option>
+          </select>
+        </div>
+        <button class="btn btn-gold" type="submit" style="margin-top:6px;">Save Dish →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer History Modal -->
+  <div class="overlay" id="custHistoryOverlay" onclick="if(event.target===this)closeCustHistory()">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <h3 id="custHistoryTitle">Customer Order History</h3>
+          <small id="custHistorySub" style="color:var(--muted)"></small>
+        </div>
+        <button class="close" type="button" onclick="closeCustHistory()">✕</button>
+      </div>
+      <div id="custHistoryBody"></div>
+    </div>
+  </div>
+
+  <!-- Dedicated Printable CRM & Orders Sheet -->
+  <div id="printReportSheet"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_MENU = [
+      {"id": 1, "name": "Dum Mutton Biryani", "hindi": "दम मटन बिरयानी", "diet": "nonveg", "half": 180, "full": 320, "price": null, "tag": "Bestseller", "category": "biryani", "inStock": true},
+      {"id": 2, "name": "Hyderabadi Chicken Dum Biryani", "hindi": "हैदराबादी चिकन दम बिरयानी", "diet": "nonveg", "half": 130, "full": 230, "price": null, "tag": "Popular", "category": "biryani", "inStock": true},
+      {"id": 3, "name": "Chicken Tikka Biryani", "hindi": "चिकन टिक्का बिरयानी", "diet": "nonveg", "half": 150, "full": 270, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 4, "name": "Chicken Keema Biryani", "hindi": "चिकन कीमा बिरयानी", "diet": "nonveg", "half": 145, "full": 260, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 5, "name": "Egg Dum Biryani (2 Eggs)", "hindi": "अंडा दम बिरयानी", "diet": "nonveg", "half": 100, "full": 170, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 6, "name": "Paneer Tikka Biryani", "hindi": "पनीर टिक्का बिरयानी", "diet": "veg", "half": 120, "full": 210, "price": null, "tag": "Veg Favourite", "category": "biryani", "inStock": true},
+      {"id": 7, "name": "Veg Dum Biryani", "hindi": "वेज दम बिरयानी", "diet": "veg", "half": 100, "full": 170, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 8, "name": "Mushroom Dum Biryani", "hindi": "मशरूम दम बिरयानी", "diet": "veg", "half": 115, "full": 200, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 9, "name": "Soya Chaap Biryani", "hindi": "सोया चाप बिरयानी", "diet": "veg", "half": 115, "full": 200, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 10, "name": "Mahal Special Mixed Biryani", "hindi": "महल स्पेशल मिक्स्ड बिरयानी", "diet": "nonveg", "half": 190, "full": 340, "price": null, "tag": "Chef Special", "category": "biryani", "inStock": true},
+      {"id": 11, "name": "Lucknowi Chicken Biryani", "hindi": "लखनवी चिकन बिरयानी", "diet": "nonveg", "half": 140, "full": 250, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 12, "name": "Mutton Keema Dum Biryani", "hindi": "मटन कीमा दम बिरयानी", "diet": "nonveg", "half": 195, "full": 350, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 13, "name": "Paneer Dum Biryani", "hindi": "पनीर दम बिरयानी", "diet": "veg", "half": 115, "full": 200, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 14, "name": "Subz Handi Biryani", "hindi": "सब्ज़ हांडी बिरयानी", "diet": "veg", "half": 105, "full": 180, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 15, "name": "Chicken Malai Tikka Biryani", "hindi": "चिकन मलाई टिक्का बिरयानी", "diet": "nonveg", "half": 165, "full": 295, "price": null, "tag": "", "category": "biryani", "inStock": true},
+      {"id": 16, "name": "Mutton Handi / Dehati Mutton", "hindi": "मटन हांडी / देहाती मटन", "diet": "nonveg", "half": 220, "full": 400, "price": null, "tag": "Signature", "category": "indian-nonveg", "inStock": true},
+      {"id": 17, "name": "Mutton Rogan Josh", "hindi": "मटन रोगन जोश", "diet": "nonveg", "half": 210, "full": 380, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 18, "name": "Mutton Masala", "hindi": "मटन मसाला", "diet": "nonveg", "half": 200, "full": 360, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 19, "name": "Butter Chicken Boneless", "hindi": "बटर चिकन बोनलेस", "diet": "nonveg", "half": 175, "full": 310, "price": null, "tag": "Bestseller", "category": "indian-nonveg", "inStock": true},
+      {"id": 20, "name": "Chicken Handi / Dehati Chicken", "hindi": "चिकन हांडी / देहाती चिकन", "diet": "nonveg", "half": 165, "full": 295, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 21, "name": "Kadai Chicken", "hindi": "कढ़ाई चिकन", "diet": "nonveg", "half": 160, "full": 285, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 22, "name": "Chicken Masala", "hindi": "चिकन मसाला", "diet": "nonveg", "half": 150, "full": 270, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 23, "name": "Chicken Tikka Masala", "hindi": "चिकन टिक्का मसाला", "diet": "nonveg", "half": 180, "full": 320, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 24, "name": "Egg Curry (2 Eggs)", "hindi": "अंडा करी", "diet": "nonveg", "half": 95, "full": 160, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 25, "name": "Egg Masala Bhurji", "hindi": "अंडा मसाला भुर्जी", "diet": "nonveg", "half": 90, "full": 150, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 26, "name": "Chicken Lababdar", "hindi": "चिकन लबाबदार", "diet": "nonveg", "half": 175, "full": 310, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 27, "name": "Chicken Korma", "hindi": "चिकन कोरमा", "diet": "nonveg", "half": 170, "full": 300, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 28, "name": "Mutton Korma", "hindi": "मटन कोरमा", "diet": "nonveg", "half": 215, "full": 390, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 29, "name": "Egg Do Pyaza", "hindi": "अंडा दो प्याज़ा", "diet": "nonveg", "half": 100, "full": 170, "price": null, "tag": "", "category": "indian-nonveg", "inStock": true},
+      {"id": 30, "name": "Paneer Butter Masala", "hindi": "पनीर बटर मसाला", "diet": "veg", "half": 130, "full": 230, "price": null, "tag": "Popular", "category": "indian-veg", "inStock": true},
+      {"id": 31, "name": "Kadai Paneer", "hindi": "कढ़ाई पनीर", "diet": "veg", "half": 130, "full": 230, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 32, "name": "Paneer Tikka Lababdar", "hindi": "पनीर टिक्का लबाबदार", "diet": "veg", "half": 145, "full": 255, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 33, "name": "Shahi Paneer", "hindi": "शाही पनीर", "diet": "veg", "half": 135, "full": 240, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 34, "name": "Matar Paneer", "hindi": "मटर पनीर", "diet": "veg", "half": 115, "full": 200, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 35, "name": "Mushroom Masala", "hindi": "मशरूम मसाला", "diet": "veg", "half": 125, "full": 220, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 36, "name": "Kadai Mushroom", "hindi": "कढ़ाई मशरूम", "diet": "veg", "half": 125, "full": 220, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 37, "name": "Soya Chaap Masala", "hindi": "सोया चाप मसाला", "diet": "veg", "half": 120, "full": 210, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 38, "name": "Dal Tadka", "hindi": "दाल तड़का", "diet": "veg", "half": 80, "full": 140, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 39, "name": "Dal Makhani", "hindi": "दाल मखनी", "diet": "veg", "half": 110, "full": 190, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 40, "name": "Mix Veg Curry", "hindi": "मिक्स वेज करी", "diet": "veg", "half": 105, "full": 185, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 41, "name": "Jeera Aloo", "hindi": "जीरा आलू", "diet": "veg", "half": 75, "full": 130, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 42, "name": "Palak Paneer", "hindi": "पालक पनीर", "diet": "veg", "half": 125, "full": 220, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 43, "name": "Paneer Do Pyaza", "hindi": "पनीर दो प्याज़ा", "diet": "veg", "half": 130, "full": 230, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 44, "name": "Mushroom Do Pyaza", "hindi": "मशरूम दो प्याज़ा", "diet": "veg", "half": 125, "full": 220, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 45, "name": "Paneer Bhurji", "hindi": "पनीर भुर्जी", "diet": "veg", "half": 140, "full": 250, "price": null, "tag": "", "category": "indian-veg", "inStock": true},
+      {"id": 46, "name": "Tandoori Chicken", "hindi": "तंदूरी चिकन", "diet": "nonveg", "half": 180, "full": 340, "price": null, "tag": "Popular", "category": "tandoor-breads", "inStock": true},
+      {"id": 47, "name": "Chicken Tikka (8 Pcs)", "hindi": "चिकन टिक्का", "diet": "nonveg", "half": null, "full": null, "price": 220, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 48, "name": "Paneer Tikka (8 Pcs)", "hindi": "पनीर टिक्का", "diet": "veg", "half": null, "full": null, "price": 190, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 49, "name": "Tandoori Soya Chaap", "hindi": "तंदूरी सोया चाप", "diet": "veg", "half": null, "full": null, "price": 160, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 50, "name": "Tandoori Roti", "hindi": "तंदूरी रोटी", "diet": "veg", "half": null, "full": null, "price": 15, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 51, "name": "Butter Tandoori Roti", "hindi": "बटर तंदूरी रोटी", "diet": "veg", "half": null, "full": null, "price": 20, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 52, "name": "Plain Naan", "hindi": "प्लेन नान", "diet": "veg", "half": null, "full": null, "price": 35, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 53, "name": "Butter Naan", "hindi": "बटर नान", "diet": "veg", "half": null, "full": null, "price": 45, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 54, "name": "Garlic Butter Naan", "hindi": "गार्लिक बटर नान", "diet": "veg", "half": null, "full": null, "price": 60, "tag": "Must Try", "category": "tandoor-breads", "inStock": true},
+      {"id": 55, "name": "Lachha Paratha", "hindi": "लच्छा पराठा", "diet": "veg", "half": null, "full": null, "price": 40, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 56, "name": "Paneer Kulcha / Paratha", "hindi": "पनीर कुलचा / पराठा", "diet": "veg", "half": null, "full": null, "price": 70, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 57, "name": "Aloo Paratha (With Curd)", "hindi": "आलू पराठा", "diet": "veg", "half": null, "full": null, "price": 60, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 58, "name": "Chicken Malai Tikka (8 Pcs)", "hindi": "चिकन मलाई टिक्का", "diet": "nonveg", "half": null, "full": null, "price": 240, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 59, "name": "Malai Soya Chaap", "hindi": "मलाई सोया चाप", "diet": "veg", "half": null, "full": null, "price": 180, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 60, "name": "Cheese Garlic Naan", "hindi": "चीज़ गार्लिक नान", "diet": "veg", "half": null, "full": null, "price": 80, "tag": "", "category": "tandoor-breads", "inStock": true},
+      {"id": 61, "name": "Chilli Chicken Dry / Gravy", "hindi": "चिल्ली चिकन", "diet": "nonveg", "half": 140, "full": 250, "price": null, "tag": "Bestseller", "category": "chinese", "inStock": true},
+      {"id": 62, "name": "Chicken Hakka Noodles", "hindi": "चिकन हक्का नूडल्स", "diet": "nonveg", "half": 110, "full": 190, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 63, "name": "Chicken Schezwan Fried Rice", "hindi": "चिकन शेजवान फ्राइड राइस", "diet": "nonveg", "half": 120, "full": 210, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 64, "name": "Chilli Paneer Dry / Gravy", "hindi": "चिल्ली पनीर", "diet": "veg", "half": 125, "full": 220, "price": null, "tag": "Veg Favourite", "category": "chinese", "inStock": true},
+      {"id": 65, "name": "Veg Manchurian Dry / Gravy", "hindi": "वेज मंचूरियन", "diet": "veg", "half": 105, "full": 185, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 66, "name": "Veg Hakka Noodles", "hindi": "वेज हक्का नूडल्स", "diet": "veg", "half": 90, "full": 155, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 67, "name": "Veg Fried Rice", "hindi": "वेज फ्राइड राइस", "diet": "veg", "half": 90, "full": 155, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 68, "name": "Crispy Chilli Baby Corn", "hindi": "क्रिस्पी चिल्ली बेबी कॉर्न", "diet": "veg", "half": 120, "full": 210, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 69, "name": "Chicken Manchurian Gravy", "hindi": "चिकन मंचूरियन ग्रेवी", "diet": "nonveg", "half": 145, "full": 255, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 70, "name": "Garlic Pepper Chicken", "hindi": "गार्लिक पेपर चिकन", "diet": "nonveg", "half": 150, "full": 265, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 71, "name": "Veg Schezwan Noodles", "hindi": "वेज शेजवान नूडल्स", "diet": "veg", "half": 100, "full": 170, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 72, "name": "Honey Chilli Potato", "hindi": "हनी चिल्ली पोटैटो", "diet": "veg", "half": 95, "full": 165, "price": null, "tag": "", "category": "chinese", "inStock": true},
+      {"id": 73, "name": "Double Egg Chicken Roll", "hindi": "डबल एग चिकन रोल", "diet": "nonveg", "half": null, "full": null, "price": 120, "tag": "Popular", "category": "rolls-momos", "inStock": true},
+      {"id": 74, "name": "Chicken Kathi Roll", "hindi": "चिकन काठी रोल", "diet": "nonveg", "half": null, "full": null, "price": 100, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 75, "name": "Egg Roll (2 Eggs)", "hindi": "एग रोल", "diet": "nonveg", "half": null, "full": null, "price": 75, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 76, "name": "Paneer Tikka Roll", "hindi": "पनीर टिक्का रोल", "diet": "veg", "half": null, "full": null, "price": 95, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 77, "name": "Veg Roll", "hindi": "वेज रोल", "diet": "veg", "half": null, "full": null, "price": 65, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 78, "name": "Double Egg Roll", "hindi": "डबल एग रोल", "diet": "nonveg", "half": null, "full": null, "price": 85, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 79, "name": "Chicken Steamed Momos (8 Pcs)", "hindi": "चिकन स्टीम्ड मोमोज", "diet": "nonveg", "half": null, "full": null, "price": 110, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 80, "name": "Chicken Fried Momos (8 Pcs)", "hindi": "चिकन फ्राइड मोमोज", "diet": "nonveg", "half": null, "full": null, "price": 125, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 81, "name": "Veg Steamed Momos (8 Pcs)", "hindi": "वेज स्टीम्ड मोमोज", "diet": "veg", "half": null, "full": null, "price": 80, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 82, "name": "Veg Fried Momos (8 Pcs)", "hindi": "वेज फ्राइड मोमोज", "diet": "veg", "half": null, "full": null, "price": 95, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 83, "name": "Paneer Momos (8 Pcs)", "hindi": "पनीर मोमोज", "diet": "veg", "half": null, "full": null, "price": 105, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 84, "name": "Chilli Momos (Veg / Chicken)", "hindi": "चिल्ली मोमोज", "diet": "nonveg", "half": null, "full": null, "price": 140, "tag": "", "category": "rolls-momos", "inStock": true},
+      {"id": 85, "name": "Steamed Basmati Rice", "hindi": "स्टीम्ड बासमती राइस", "diet": "veg", "half": 70, "full": 120, "price": null, "tag": "", "category": "rice-combos", "inStock": true},
+      {"id": 86, "name": "Jeera Rice", "hindi": "जीरा राइस", "diet": "veg", "half": 80, "full": 140, "price": null, "tag": "", "category": "rice-combos", "inStock": true},
+      {"id": 87, "name": "Peas Pulao", "hindi": "मटर पुलाव", "diet": "veg", "half": 95, "full": 165, "price": null, "tag": "", "category": "rice-combos", "inStock": true},
+      {"id": 88, "name": "Veg Pulao", "hindi": "वेज पुलाव", "diet": "veg", "half": 100, "full": 175, "price": null, "tag": "", "category": "rice-combos", "inStock": true},
+      {"id": 89, "name": "Royal Veg Thali", "hindi": "रॉयल वेज थाली", "diet": "veg", "half": null, "full": null, "price": 180, "tag": "Value Meal", "category": "rice-combos", "inStock": true},
+      {"id": 90, "name": "Royal Chicken Thali", "hindi": "रॉयल चिकन थाली", "diet": "nonveg", "half": null, "full": null, "price": 240, "tag": "Bestseller", "category": "rice-combos", "inStock": true},
+      {"id": 91, "name": "Royal Mutton Thali", "hindi": "रॉयल मटन थाली", "diet": "nonveg", "half": null, "full": null, "price": 290, "tag": "", "category": "rice-combos", "inStock": true},
+      {"id": 92, "name": "Chicken Biryani + Chilli Chicken Combo", "hindi": "बिरयानी + चिल्ली चिकन कॉम्बो", "diet": "nonveg", "half": null, "full": null, "price": 320, "tag": "", "category": "rice-combos", "inStock": true},
+      {"id": 93, "name": "Veg Biryani + Chilli Paneer Combo", "hindi": "वेज बिरयानी + चिल्ली पनीर कॉम्बो", "diet": "veg", "half": null, "full": null, "price": 250, "tag": "", "category": "rice-combos", "inStock": true},
+      {"id": 94, "name": "Butter Chicken + 3 Butter Naan Combo", "hindi": "बटर चिकन + 3 बटर नान कॉम्बो", "diet": "nonveg", "half": null, "full": null, "price": 270, "tag": "", "category": "rice-combos", "inStock": true},
+      {"id": 95, "name": "Paneer Butter Masala + 3 Butter Naan Combo", "hindi": "पनीर बटर मसाला + 3 बटर नान कॉम्बो", "diet": "veg", "half": null, "full": null, "price": 220, "tag": "", "category": "rice-combos", "inStock": true},
+      {"id": 96, "name": "Boondi / Mix Raita", "hindi": "बूंदी / मिक्स रायता", "diet": "veg", "half": null, "full": null, "price": 50, "tag": "", "category": "sides-beverages", "inStock": true},
+      {"id": 97, "name": "Green Salad & Papad", "hindi": "ग्रीन सलाद और पापड़", "diet": "veg", "half": null, "full": null, "price": 45, "tag": "", "category": "sides-beverages", "inStock": true},
+      {"id": 98, "name": "Roasted Masala Papad", "hindi": "रोस्टेड मसाला पापड़", "diet": "veg", "half": null, "full": null, "price": 35, "tag": "", "category": "sides-beverages", "inStock": true},
+      {"id": 99, "name": "Extra Mirchi Ka Salan", "hindi": "एक्स्ट्रा मिर्ची का सालन", "diet": "veg", "half": null, "full": null, "price": 40, "tag": "", "category": "sides-beverages", "inStock": true},
+      {"id": 100, "name": "Sweet Lassi", "hindi": "मीठी लस्सी", "diet": "veg", "half": null, "full": null, "price": 60, "tag": "", "category": "sides-beverages", "inStock": true},
+      {"id": 101, "name": "Masala Chaas (Buttermilk)", "hindi": "मसाला छाछ", "diet": "veg", "half": null, "full": null, "price": 40, "tag": "", "category": "sides-beverages", "inStock": true},
+      {"id": 102, "name": "Fresh Lime Soda", "hindi": "फ्रेश लाइम सोडा", "diet": "veg", "half": null, "full": null, "price": 50, "tag": "", "category": "sides-beverages", "inStock": true},
+      {"id": 103, "name": "Cold Drink (Chilled)", "hindi": "कोल्ड ड्रिंक", "diet": "veg", "half": null, "full": null, "price": 40, "tag": "", "category": "sides-beverages", "inStock": true},
+      {"id": 104, "name": "Gulab Jamun (2 Pcs)", "hindi": "गुलाब जामुन (2 पीस)", "diet": "veg", "half": null, "full": null, "price": 55, "tag": "", "category": "sides-beverages", "inStock": true},
+      {"id": 105, "name": "Mineral Water Bottle (1L)", "hindi": "मिनरल वाटर बोतल", "diet": "veg", "half": null, "full": null, "price": 25, "tag": "", "category": "sides-beverages", "inStock": true}
+    ];
+
+    const CATS = [
+      {"id": "biryani", "name": "Royal Dum Biryanis", "hindi": "शाही दम बिरयानी", "subtitle": "Served with complimentary raita & salan"},
+      {"id": "indian-nonveg", "name": "Indian Main Course (Non-Veg)", "hindi": "इंडियन नॉन-वेज मेन कोर्स", "subtitle": "Rich slow-simmered gravies & traditional masalas"},
+      {"id": "indian-veg", "name": "Indian Main Course (Pure Veg)", "hindi": "इंडियन वेज मेन कोर्स", "subtitle": "Fresh paneer, seasonal vegetables & creamy gravies"},
+      {"id": "tandoor-breads", "name": "Tandoor Starters & Breads", "hindi": "तंदूर स्टार्टर्स और रोटियां", "subtitle": "Fresh from the clay tandoor"},
+      {"id": "chinese", "name": "Indo-Chinese Wok", "hindi": "इंडो-चाइनीज कॉर्नर", "subtitle": "Wok-tossed favourites"},
+      {"id": "rolls-momos", "name": "Kathi Rolls & Momos", "hindi": "काठी रोल्स और मोमोज", "subtitle": "Hot wraps, steamed & fried momos"},
+      {"id": "rice-combos", "name": "Rice, Thalis & Royal Combos", "hindi": "राइस, थाली और कॉम्बो मील्स", "subtitle": "Complete meals for lunch & dinner"},
+      {"id": "sides-beverages", "name": "Accompaniments & Drinks", "hindi": "रायता, सलाद और पेय पदार्थ", "subtitle": "Cooling sides & refreshing beverages"}
+    ];
+
+    const DEFAULT_COUPONS = [
+      { code: 'ROYALFREE', type: 'freebie', value: 0, min: 0, title: 'Free Raita & Salan', subtitle: 'Always Complimentary', desc: 'Every Dum Biryani order comes with fresh raita and salan at zero extra charge.', active: true },
+      { code: 'MAHAL10', type: 'percent', value: 10, min: 999, title: '10% OFF on ₹999+', subtitle: 'Royal Family Feast', desc: 'Get 10% instant discount on orders of ₹999 and above in Deoghar.', active: true },
+      { code: 'DEOGHAR75', type: 'flat', value: 75, min: 499, title: 'Flat ₹75 OFF', subtitle: 'Deoghar Special', desc: 'Get flat ₹75 off on orders of ₹499 or more using code DEOGHAR75.', active: true }
+    ];
+
+    const DEFAULT_REVIEWS = [
+      { id: 'rev_1', name: 'Ankit Mishra', phone: '9835098765', dish: 'Dum Mutton Biryani', rating: 5, comment: 'Unmatched dum biryani aroma and tender mutton pieces in Deoghar. Truly royal!', status: 'approved', createdAt: '2026-12-10T18:20:00Z' },
+      { id: 'rev_2', name: 'Sneha Verma', phone: '9123409876', dish: 'Paneer Tikka Biryani & Garlic Naan', rating: 5, comment: 'Pure veg dishes and paneer tikka biryani were super fresh and flavorful.', status: 'approved', createdAt: '2026-12-12T20:10:00Z' }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      isOpen: true,
+      openingTime: '09:30 AM',
+      closingTime: '10:30 PM',
+      hoursLabel: '09:30 AM – 10:30 PM',
+      bannerText: 'OPEN DAILY · 09:30 AM – 10:30 PM | हर बिरयानी के साथ रायता और सालन मुफ्त',
+      address: 'Kunda Bypass Road, Near Kunda More, Deoghar, Jharkhand 814143',
+      phoneDisplay: '+91 99340 02286',
+      phoneRaw: '919934002286',
+      email: 'biryanimahaldeoghar01@gmail.com',
+      instagramUrl: 'https://www.instagram.com/biryani_mahal_deoghar?jplx=b2tvZnE1amZiY3Zr',
+      googleMapsUrl: 'https://maps.app.goo.gl/YQtXzapBGJNUFQb96?g_st=ac',
+      deliveryFee: 0,
+      freeDeliveryMin: 299
+    };
+
+    const SITE_LINKS = {
+      instagram: 'https://www.instagram.com/biryani_mahal_deoghar?jplx=b2tvZnE1amZiY3Zr',
+      googleMaps: 'https://maps.app.goo.gl/YQtXzapBGJNUFQb96?g_st=ac'
+    };
+
+    // Live State
+    let MENU = [...DEFAULT_MENU];
+    let COUPONS = [...DEFAULT_COUPONS];
+    let REVIEWS = [...DEFAULT_REVIEWS];
+    let ORDERS = [];
+    let BOOKINGS = [];
+    let SETTINGS = { ...DEFAULT_SETTINGS };
+
+    let diet = 'all';
+    let category = 'all';
+    let coupon = '';
+    let cart = [];
+    let selectedRating = 5;
+    let isAdminAuth = sessionStorage.getItem('bm_admin_auth') === '1';
+    let currentAdminTab = 'overview';
+
+    let customerDetails = {
+      name: '',
+      phone: '',
+      orderType: 'Home Delivery',
+      address: '',
+      paymentMode: 'Cash on Delivery / UPI at Door'
+    };
+
+    function loadState() {
+      try {
+        const m = localStorage.getItem('bm_ultra_menu');
+        if (m) MENU = JSON.parse(m);
+        const cp = localStorage.getItem('bm_ultra_coupons');
+        if (cp) COUPONS = JSON.parse(cp);
+        const rv = localStorage.getItem('bm_ultra_reviews');
+        if (rv) REVIEWS = JSON.parse(rv);
+        const od = localStorage.getItem('bm_ultra_orders');
+        if (od) ORDERS = JSON.parse(od);
+        const bk = localStorage.getItem('bm_ultra_bookings');
+        if (bk) BOOKINGS = JSON.parse(bk);
+        const st = localStorage.getItem('bm_ultra_settings');
+        if (st) SETTINGS = { ...DEFAULT_SETTINGS, ...JSON.parse(st) };
+        const ct = localStorage.getItem('bm_ultra_cart');
+        if (ct) cart = JSON.parse(ct);
+        const cd = localStorage.getItem('bm_ultra_cust');
+        if (cd) customerDetails = { ...customerDetails, ...JSON.parse(cd) };
+      } catch (e) {}
+      SITE_LINKS.instagram = SETTINGS.instagramUrl || SITE_LINKS.instagram;
+      SITE_LINKS.googleMaps = SETTINGS.googleMapsUrl || SITE_LINKS.googleMaps;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('bm_ultra_menu', JSON.stringify(MENU));
+        localStorage.setItem('bm_ultra_coupons', JSON.stringify(COUPONS));
+        localStorage.setItem('bm_ultra_reviews', JSON.stringify(REVIEWS));
+        localStorage.setItem('bm_ultra_orders', JSON.stringify(ORDERS));
+        localStorage.setItem('bm_ultra_bookings', JSON.stringify(BOOKINGS));
+        localStorage.setItem('bm_ultra_settings', JSON.stringify(SETTINGS));
+        localStorage.setItem('bm_ultra_cart', JSON.stringify(cart));
+        localStorage.setItem('bm_ultra_cust', JSON.stringify(customerDetails));
+      } catch (e) {}
+    }
+
+    // Helpers
+    function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+    function safe(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+    function copyText(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+      toast(msg || 'Copied!');
+    }
+
+    function toggleMobileNav() { document.getElementById('mobileNav').classList.toggle('open'); }
+    function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+    document.addEventListener('click', (e) => {
+      const hdr = document.getElementById('siteHeader');
+      const mNav = document.getElementById('mobileNav');
+      if (mNav.classList.contains('open') && !hdr.contains(e.target)) closeMobileNav();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMobileNav();
+        closeCart();
+        closeTrackModal();
+        closeLoginModal();
+        closeDishModal();
+        closeCustHistory();
+      }
+    });
+
+    // Apply Settings & Links Across Entire Page
+    function applySiteSettings() {
+      const badge = document.getElementById('shopStatusBadge');
+      const statusText = document.getElementById('shopStatusText');
+      if (SETTINGS.isOpen) {
+        badge.classList.remove('closed');
+        statusText.textContent = 'OPEN NOW';
+      } else {
+        badge.classList.add('closed');
+        statusText.textContent = 'CLOSED NOW';
+      }
+
+      const hoursStr = SETTINGS.hoursLabel || `${SETTINGS.openingTime} – ${SETTINGS.closingTime}`;
+      const bannerStr = SETTINGS.bannerText || `OPEN DAILY · ${hoursStr} | हर बिरयानी के साथ रायता और सालन मुफ्त`;
+      document.getElementById('topBannerText').textContent = bannerStr;
+      const dupBanner = document.getElementById('topBannerTextDup');
+      if (dupBanner) dupBanner.textContent = bannerStr;
+      document.getElementById('heroTimingText').textContent = hoursStr;
+      document.getElementById('heroDishCount').textContent = MENU.length + '+';
+      document.getElementById('helplineAddressLine').textContent = `📍 ${SETTINGS.address} · Open ${hoursStr}`;
+      document.getElementById('helplinePhoneLabel').textContent = SETTINGS.phoneDisplay;
+      document.getElementById('topPhoneText').textContent = SETTINGS.phoneDisplay;
+      document.getElementById('contactPhoneText').textContent = SETTINGS.phoneDisplay;
+      document.getElementById('contactAddressText').textContent = SETTINGS.address;
+      document.getElementById('contactHoursText').textContent = `Opening Time: ${hoursStr} (Daily)`;
+      document.getElementById('contactEmailText').textContent = SETTINGS.email;
+      document.getElementById('bookingPhoneDisplay').textContent = `☎ ${SETTINGS.phoneDisplay}`;
+      document.getElementById('bookingHoursDisplay').textContent = `${hoursStr} · All 7 Days`;
+
+      document.getElementById('footerVisitDetails').innerHTML = `
+        ${safe(SETTINGS.address)}<br>
+        ${safe(hoursStr)} (Daily)<br>
+        <a href="tel:+${safe(SETTINGS.phoneRaw)}">${safe(SETTINGS.phoneDisplay)}</a>
+      `;
+
+      const rawPhone = String(SETTINGS.phoneRaw || '919934002286').replace(/\D/g, '');
+      document.getElementById('topPhoneLink').href = `tel:+${rawPhone}`;
+      document.getElementById('helplineCallBtn').href = `tel:+${rawPhone}`;
+      document.getElementById('helplineWaBtn').href = `https://wa.me/${rawPhone}?text=Namaste%20Biryani%20Mahal%20Helpline!`;
+      document.getElementById('contactPhoneLink').href = `tel:+${rawPhone}`;
+      document.getElementById('contactWaLink').href = `https://wa.me/${rawPhone}?text=Namaste%20Biryani%20Mahal%20Deoghar!`;
+      document.getElementById('floatingWaBtn').href = `https://wa.me/${rawPhone}?text=Namaste%20Biryani%20Mahal%20Deoghar!`;
+
+      const igUrl = SETTINGS.instagramUrl || SITE_LINKS.instagram;
+      const mapUrl = SETTINGS.googleMapsUrl || SITE_LINKS.googleMaps;
+      SITE_LINKS.instagram = igUrl;
+      SITE_LINKS.googleMaps = mapUrl;
+
+      ['topMapLink', 'heroMapBtn', 'mapsDirectLink', 'contactMapLink', 'contactReviewLink'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = mapUrl;
+      });
+      ['heroInstaBtn', 'instaDirectLink', 'contactInstaLink'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = igUrl;
+      });
+
+      const navBtn = document.getElementById('adminNavBtn');
+      const mobBtn = document.getElementById('adminMobileBtn');
+      if (isAdminAuth) {
+        navBtn.innerHTML = '♛ Admin Panel';
+        navBtn.className = 'btn btn-gold btn-sm';
+        mobBtn.textContent = '♛ Open Admin Portal';
+      } else {
+        navBtn.innerHTML = '🔐 Admin Login';
+        navBtn.className = 'btn btn-outline btn-sm';
+        mobBtn.textContent = '🔐 Admin Login';
+      }
+
+      renderQRCodes();
+    }
+
+    // QR Code Renderer with Fallback
+    function renderQRCodes() {
+      const igBox = document.getElementById('qrInstagramBox');
+      const mapBox = document.getElementById('qrMapsBox');
+      if (!igBox || !mapBox) return;
+
+      igBox.innerHTML = '';
+      mapBox.innerHTML = '';
+
+      if (typeof window.QRCode === 'function') {
+        new window.QRCode(igBox, {
+          text: SITE_LINKS.instagram,
+          width: 122,
+          height: 122,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.M
+        });
+        new window.QRCode(mapBox, {
+          text: SITE_LINKS.googleMaps,
+          width: 122,
+          height: 122,
+          colorDark: '#064e3b',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.M
+        });
+      } else {
+        igBox.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(SITE_LINKS.instagram)}" alt="Instagram QR">`;
+        mapBox.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(SITE_LINKS.googleMaps)}" alt="Google Maps QR">`;
+      }
+    }
+
+    // Menu & Cart Functions
+    function initCounts() {
+      document.getElementById('countAll').textContent = MENU.length;
+      document.getElementById('countVeg').textContent = MENU.filter(x => x.diet === 'veg').length;
+      document.getElementById('countNonVeg').textContent = MENU.filter(x => x.diet === 'nonveg').length;
+    }
+
+    function saveCart() {
+      saveState();
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+      document.getElementById('cartCount').textContent = totalQty;
+      const summary = document.getElementById('bagQuickSummary');
+      if (summary) {
+        if (totalQty > 0) {
+          const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
+          summary.innerHTML = `<a href="javascript:void(0)" onclick="openCart()">🛍 ${totalQty} item${totalQty > 1 ? 's' : ''} in bag (${money(sub)}) →</a>`;
+        } else {
+          summary.textContent = '';
+        }
+      }
+    }
+
+    function renderCats() {
+      document.getElementById('catList').innerHTML =
+        `<button class="cat-btn ${category === 'all' ? 'active' : ''}" type="button" onclick="setCat('all')">All Categories (${MENU.length})</button>` +
+        CATS.map(c => `<button class="cat-btn ${category === c.id ? 'active' : ''}" type="button" onclick="setCat('${c.id}')">${safe(c.name)}</button>`).join('');
+    }
+
+    function setCat(id) { category = id; renderCats(); renderMenu(); }
+    function setDiet(d, btn) {
+      diet = d;
+      document.querySelectorAll('[data-diet]').forEach(b => b.classList.toggle('active', b === btn));
+      renderMenu();
+    }
+
+    function getCartItem(name) { return cart.find(x => x.name === name); }
+
+    function addItem(id, variant, price) {
+      const item = MENU.find(x => String(x.id) === String(id));
+      if (!item || item.inStock === false) {
+        toast('This dish is currently Out of Stock');
+        return;
+      }
+      const name = item.name + (variant ? ' (' + variant + ')' : '');
+      const existing = getCartItem(name);
+      if (existing) existing.qty++;
+      else cart.push({ id: item.id, name, price: Number(price), qty: 1 });
+      saveCart();
+      renderMenu();
+      toast(name + ' added to bag');
+    }
+
+    function changeItemByName(name, delta) {
+      const idx = cart.findIndex(x => x.name === name);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      renderMenu();
+      if (document.getElementById('cartOverlay').classList.contains('show')) renderCart();
+    }
+
+    function renderVariantControl(item, variantLabel, price, isDark) {
+      if (item.inStock === false) return `<span class="tag tag-oos">Out of Stock</span>`;
+      const fullName = item.name + (variantLabel ? ' (' + variantLabel + ')' : '');
+      const existing = getCartItem(fullName);
+      const escaped = fullName.replace(/'/g, "\\'");
+      if (existing && existing.qty > 0) {
+        const prefix = variantLabel ? `${variantLabel}: ` : '';
+        return `
+          <div class="inline-stepper">
+            <button type="button" onclick="changeItemByName('${escaped}', -1)">−</button>
+            <span>${prefix}${existing.qty}</span>
+            <button type="button" onclick="changeItemByName('${escaped}', 1)">+</button>
+          </div>
+        `;
+      }
+      if (variantLabel) {
+        return `<button class="price-btn ${isDark ? 'dark' : ''}" type="button" onclick="addItem('${item.id}','${variantLabel}',${price})">${variantLabel} ${money(price)} +</button>`;
+      }
+      return `<button class="price-btn dark" type="button" onclick="addItem('${item.id}','',${price})">${money(price)} · Add +</button>`;
+    }
+
+    function renderMenu() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      let shown = 0;
+      let html = '';
+
+      CATS.forEach(c => {
+        if (category !== 'all' && category !== c.id) return;
+        const list = MENU.filter(x =>
+          x.category === c.id &&
+          (diet === 'all' || x.diet === diet) &&
+          (!q || (x.name + ' ' + (x.hindi || '')).toLowerCase().includes(q))
+        );
+        if (!list.length) return;
+        shown += list.length;
+
+        html += `
+          <section class="category-block">
+            <div class="category-title">
+              <div>
+                <h3>${safe(c.name)}</h3>
+                <p class="hindi">${safe(c.hindi)} · ${safe(c.subtitle)}</p>
+              </div>
+              <span>${list.length} dishes</span>
+            </div>
+            <div class="dish-grid">
+              ${list.map(x => {
+                let buttons = '';
+                let qtyInBag = 0;
+                const isOOS = x.inStock === false;
+                if (x.half && x.full) {
+                  const h = getCartItem(x.name + ' (Half)');
+                  const f = getCartItem(x.name + ' (Full)');
+                  qtyInBag = (h ? h.qty : 0) + (f ? f.qty : 0);
+                  buttons = isOOS
+                    ? `<span class="tag tag-oos">Out of Stock</span>`
+                    : renderVariantControl(x, 'Half', x.half, false) + renderVariantControl(x, 'Full', x.full, true);
+                } else {
+                  const s = getCartItem(x.name);
+                  qtyInBag = s ? s.qty : 0;
+                  buttons = renderVariantControl(x, '', x.price || x.full || x.half || 0, true);
+                }
+
+                return `
+                  <article class="dish ${qtyInBag > 0 ? 'in-bag' : ''} ${isOOS ? 'out-stock' : ''}">
+                    <div class="dish-info">
+                      <div class="dish-name">
+                        <span class="diet-dot ${x.diet}"></span>
+                        <span>${safe(x.name)}</span>
+                        ${x.tag ? `<span class="tag">${safe(x.tag)}</span>` : ''}
+                        ${qtyInBag > 0 ? `<span class="in-cart-badge">✓ ${qtyInBag} in bag</span>` : ''}
+                      </div>
+                      <div class="dish-hindi hindi">${safe(x.hindi)}</div>
+                    </div>
+                    <div class="dish-buttons">${buttons}</div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      document.getElementById('menuContainer').innerHTML = html || '<div class="empty">No dishes match your filter.</div>';
+      document.getElementById('resultCount').textContent = `Showing ${shown} of ${MENU.length} royal dishes`;
+    }
+
+    // Offers & Reviews
+    function renderPublicOffers() {
+      const active = COUPONS.filter(c => c.active !== false);
+      document.getElementById('publicOffersGrid').innerHTML = active.map(c => `
+        <article class="offer tilt-card">
+          <div>
+            <small>${safe(c.subtitle || 'Royal Coupon')}</small>
+            <h3>${safe(c.title)}</h3>
+            <p>${safe(c.desc)}</p>
+          </div>
+          <div class="coupon-code">
+            <span>CODE: ${safe(c.code)}</span>
+            <button class="btn btn-sm btn-gold" type="button" onclick="useCoupon('${safe(c.code)}')">Apply</button>
+          </div>
+        </article>
+      `).join('');
+      bindTiltCards();
+    }
+
+    function renderPublicReviews() {
+      const approved = REVIEWS.filter(r => r.status === 'approved');
+      const box = document.getElementById('publicReviewsList');
+      if (!approved.length) {
+        box.innerHTML = '<div class="empty">No approved reviews yet. Submit your review on the right!</div>';
+        return;
+      }
+      box.innerHTML = approved.map(r => `
+        <article class="review-card tilt-card">
+          <div class="review-top">
+            <strong style="color:var(--bg-wine);font-size:15px;">${safe(r.name)}</strong>
+            <span class="review-stars">${'★'.repeat(Number(r.rating) || 5)}${'☆'.repeat(5 - (Number(r.rating) || 5))}</span>
+          </div>
+          ${r.dish ? `<span class="review-dish">Dish: ${safe(r.dish)}</span>` : ''}
+          <p style="margin:0;font-size:13px;line-height:1.65;color:var(--ink);">"${safe(r.comment)}"</p>
+        </article>
+      `).join('');
+      bindTiltCards();
+    }
+
+    function setRating(v) {
+      selectedRating = v;
+      document.querySelectorAll('#starPicker .star-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.val) <= v);
+      });
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      const rv = {
+        id: 'rev_' + Date.now(),
+        name: document.getElementById('revName').value.trim(),
+        phone: document.getElementById('revPhone').value.trim(),
+        dish: document.getElementById('revDish').value.trim(),
+        rating: selectedRating,
+        comment: document.getElementById('revComment').value.trim(),
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+      REVIEWS.unshift(rv);
+      saveState();
+      e.target.reset();
+      setRating(5);
+      toast('Thank you! Your feedback has been submitted.');
+      if (isAdminAuth && document.getElementById('adminOverlay').classList.contains('show')) renderAdminPanel();
+    }
+
+    // Bag & Checkout
+    function openCart() {
+      closeMobileNav();
+      document.getElementById('cartOverlay').classList.add('show');
+      renderCart();
+    }
+    function closeCart() { document.getElementById('cartOverlay').classList.remove('show'); }
+
+    function updateQty(i, d) {
+      cart[i].qty += d;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      saveCart();
+      renderMenu();
+      renderCart();
+    }
+
+    function saveCustomerField(key, val) {
+      customerDetails[key] = val;
+      saveState();
+      if (key === 'orderType') renderCart();
+    }
+
+    function calcTotals() {
+      const subtotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const cp = COUPONS.find(x => x.code === coupon && x.active !== false);
+      let discount = 0;
+      let note = '';
+      if (cp) {
+        if (subtotal < cp.min) {
+          note = `Minimum order ${money(cp.min)} required for ${cp.code}`;
+        } else if (cp.type === 'percent') {
+          discount = Math.round((subtotal * cp.value) / 100);
+        } else if (cp.type === 'flat') {
+          discount = Math.min(subtotal, cp.value);
+        } else {
+          note = 'Complimentary Raita & Salan included';
+        }
+      }
+      let delivery = 0;
+      if (customerDetails.orderType === 'Home Delivery' && Number(SETTINGS.deliveryFee || 0) > 0 && subtotal < Number(SETTINGS.freeDeliveryMin || 0)) {
+        delivery = Number(SETTINGS.deliveryFee);
+      }
+      return { subtotal, discount, delivery, total: subtotal - discount + delivery, note };
+    }
+
+    function renderCart() {
+      const lines = document.getElementById('cartLines');
+      const bottom = document.getElementById('cartBottom');
+      if (!cart.length) {
+        lines.innerHTML = '<div class="empty">🛍 Your bag is empty. Add dishes from the 105-item menu.</div>';
+        bottom.innerHTML = '';
+        return;
+      }
+
+      lines.innerHTML = cart.map((x, i) => `
+        <div class="cart-line">
+          <div>
+            <b>${safe(x.name)}</b>
+            <div style="font-size:12px;color:var(--muted)">${money(x.price)} each</div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="updateQty(${i},-1)">−</button>
+            <b>${x.qty}</b>
+            <button type="button" onclick="updateQty(${i},1)">+</button>
+            <b style="min-width:56px;text-align:right">${money(x.price * x.qty)}</b>
+          </div>
+        </div>
+      `).join('');
+
+      const t = calcTotals();
+      bottom.innerHTML = `
+        <div class="coupon-row">
+          <input class="field" id="couponInput" placeholder="Coupon code (e.g. MAHAL10, DEOGHAR75)" value="${safe(coupon)}">
+          <button class="btn btn-wine" type="button" onclick="applyCoupon()">Apply</button>
+        </div>
+        ${t.note ? `<div class="notice">${safe(t.note)}</div>` : ''}
+
+        <div class="customer-box">
+          <h4>Customer & Delivery Details</h4>
+          <div class="customer-grid">
+            <input class="field" id="custName" placeholder="Full Name*" value="${safe(customerDetails.name)}" oninput="saveCustomerField('name', this.value)">
+            <input class="field" id="custPhone" type="tel" placeholder="Mobile Number*" value="${safe(customerDetails.phone)}" oninput="saveCustomerField('phone', this.value)">
+            <select class="field" id="custOrderType" onchange="saveCustomerField('orderType', this.value)">
+              <option value="Home Delivery" ${customerDetails.orderType === 'Home Delivery' ? 'selected' : ''}>🛵 Home Delivery</option>
+              <option value="Takeaway Pickup" ${customerDetails.orderType === 'Takeaway Pickup' ? 'selected' : ''}>🛍 Takeaway Pickup</option>
+              <option value="Dine-In" ${customerDetails.orderType === 'Dine-In' ? 'selected' : ''}>🍽 Dine-In</option>
+            </select>
+            <select class="field" id="custPayment" onchange="saveCustomerField('paymentMode', this.value)">
+              <option value="Cash / UPI on Delivery" ${customerDetails.paymentMode === 'Cash / UPI on Delivery' ? 'selected' : ''}>💵 Cash / UPI on Delivery</option>
+              <option value="Pay at Counter" ${customerDetails.paymentMode === 'Pay at Counter' ? 'selected' : ''}>🏪 Pay at Counter</option>
+            </select>
+            <input class="field full" id="custAddress" placeholder="${customerDetails.orderType === 'Home Delivery' ? 'Delivery Address in Deoghar*' : 'Pickup / Table Note (Optional)'}" value="${safe(customerDetails.address)}" oninput="saveCustomerField('address', this.value)">
+          </div>
+        </div>
+
+        <div class="totals"><span>Subtotal</span><b>${money(t.subtotal)}</b></div>
+        ${t.delivery ? `<div class="totals"><span>Delivery Charge</span><b>+${money(t.delivery)}</b></div>` : ''}
+        ${t.discount ? `<div class="totals"><span>Discount (${safe(coupon)})</span><b style="color:var(--emerald)">−${money(t.discount)}</b></div>` : ''}
+        <div class="totals grand"><span>Total Payable</span><span>${money(t.total)}</span></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:9px;margin-top:15px;">
+          <button class="btn btn-outline" style="color:var(--bg-wine);border-color:#d9cbb7;" type="button" onclick="clearCart()">Clear Bag</button>
+          <button class="btn btn-gold" type="button" onclick="checkout()">Order & WhatsApp →</button>
+        </div>
+      `;
+    }
+
+    function clearCart() {
+      cart = [];
+      coupon = '';
+      saveCart();
+      renderMenu();
+      renderCart();
+      toast('Bag cleared');
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const found = COUPONS.find(c => c.code === code && c.active !== false);
+      if (!found) { coupon = ''; toast('Invalid coupon code'); renderCart(); return; }
+      coupon = code;
+      renderCart();
+      toast('Coupon ' + code + ' applied');
+    }
+
+    function useCoupon(code) { coupon = code; openCart(); toast('Coupon ' + code + ' selected'); }
+
+    function checkout() {
+      if (!cart.length) return;
+      const name = (document.getElementById('custName')?.value || customerDetails.name).trim();
+      const phone = (document.getElementById('custPhone')?.value || customerDetails.phone).trim();
+      const address = (document.getElementById('custAddress')?.value || customerDetails.address).trim();
+      if (!name) { toast('Please enter your Name'); return; }
+      if (!phone || phone.replace(/\D/g, '').length < 10) { toast('Please enter a valid 10-digit Mobile Number'); return; }
+      if (customerDetails.orderType === 'Home Delivery' && !address) { toast('Please enter your Delivery Address'); return; }
+
+      const t = calcTotals();
+      const orderId = 'BM-' + Math.floor(1000 + Math.random() * 9000);
+      const orderObj = {
+        id: orderId,
+        customerName: name,
+        phone: phone.replace(/\s+/g, ''),
+        orderType: customerDetails.orderType,
+        paymentMode: customerDetails.paymentMode,
+        address: address || 'Dine-In / Pickup',
+        items: cart.map(x => ({ name: x.name, price: x.price, qty: x.qty })),
+        subtotal: t.subtotal,
+        discount: t.discount,
+        delivery: t.delivery,
+        total: t.total,
+        coupon: coupon || '',
+        status: 'New',
+        createdAt: new Date().toISOString()
+      };
+
+      ORDERS.unshift(orderObj);
+      saveState();
+
+      const waPhone = String(SETTINGS.phoneRaw || '919934002286').replace(/\D/g, '');
+      let msg = `Namaste Biryani Mahal! New Order (${orderId}):%0A%0A`;
+      cart.forEach(x => { msg += `• ${encodeURIComponent(x.name)} × ${x.qty} = ${money(x.price * x.qty)}%0A`; });
+      msg += `%0ASubtotal: ${money(t.subtotal)}`;
+      if (t.delivery > 0) msg += `%0ADelivery: +${money(t.delivery)}`;
+      if (t.discount > 0) msg += `%0ADiscount (${coupon}): -${money(t.discount)}`;
+      msg += `%0ATotal Payable: ${money(t.total)}`;
+      msg += `%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AType: ${encodeURIComponent(customerDetails.orderType)}%0AAddress: ${encodeURIComponent(address || 'Dine-In / Pickup')}`;
+
+      cart = [];
+      coupon = '';
+      saveCart();
+      renderMenu();
+      closeCart();
+      document.getElementById('trackQueryInput').value = phone;
+      openTrackModal();
+      toast(`Order ${orderId} recorded! Opening WhatsApp...`);
+      window.open(`https://wa.me/${waPhone}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Table Booking
+    function bookTable(e) {
+      e.preventDefault();
+      const id = 'TB-' + Math.floor(1000 + Math.random() * 9000);
+      const bk = {
+        id,
+        name: document.getElementById('bookName').value.trim(),
+        phone: document.getElementById('bookPhone').value.trim(),
+        date: document.getElementById('bookDate').value,
+        time: document.getElementById('bookTime').value,
+        guests: document.getElementById('bookGuests').value,
+        note: document.getElementById('bookNote').value.trim(),
+        status: 'Pending',
+        createdAt: new Date().toISOString()
+      };
+      BOOKINGS.unshift(bk);
+      saveState();
+      e.target.reset();
+      toast(`Booking ${id} saved!`);
+      const waPhone = String(SETTINGS.phoneRaw || '919934002286').replace(/\D/g, '');
+      const msg = `Namaste Biryani Mahal! Table booking (${id}):%0AName: ${encodeURIComponent(bk.name)}%0APhone: ${encodeURIComponent(bk.phone)}%0ADate: ${bk.date}%0ATime: ${encodeURIComponent(bk.time)}%0AGuests: ${encodeURIComponent(bk.guests)}%0ANote: ${encodeURIComponent(bk.note || 'None')}`;
+      window.open(`https://wa.me/${waPhone}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Order Tracking
+    function openTrackModal() {
+      if (!document.getElementById('trackQueryInput').value && customerDetails.phone) {
+        document.getElementById('trackQueryInput').value = customerDetails.phone;
+      }
+      document.getElementById('trackOverlay').classList.add('show');
+      renderTrackResults();
+    }
+    function closeTrackModal() { document.getElementById('trackOverlay').classList.remove('show'); }
+
+    function renderTrackResults() {
+      const q = document.getElementById('trackQueryInput').value.trim().toLowerCase();
+      const area = document.getElementById('trackResultsArea');
+      if (!q) {
+        area.innerHTML = '<div class="empty">Enter your mobile number or Order ID to view live order status.</div>';
+        return;
+      }
+      const matches = ORDERS.filter(o => o.phone.toLowerCase().includes(q) || o.id.toLowerCase().includes(q));
+      if (!matches.length) {
+        area.innerHTML = '<div class="empty">No matching orders found.</div>';
+        return;
+      }
+      area.innerHTML = matches.map(o => {
+        const cls = o.status === 'New' ? 'badge-new'
+          : o.status === 'Preparing' ? 'badge-preparing'
+          : o.status === 'Out for Delivery' ? 'badge-out'
+          : o.status === 'Delivered' ? 'badge-delivered' : 'badge-cancelled';
+        return `
+          <div class="admin-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <strong style="color:var(--bg-wine);">${safe(o.id)} · ${safe(o.orderType)}</strong>
+              <span class="badge ${cls}">${safe(o.status)}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${new Date(o.createdAt).toLocaleString('en-IN')} · ${safe(o.customerName)}</div>
+            <div style="font-size:13px;background:#fff8eb;padding:10px;border-radius:10px;margin-bottom:8px;">
+              ${o.items.map(i => `<div>• ${safe(i.name)} × ${i.qty} = ${money(i.price * i.qty)}</div>`).join('')}
+            </div>
+            <div style="display:flex;justify-content:space-between;font-weight:900;color:var(--bg-wine);">
+              <span>Total</span><span>${money(o.total)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Admin Authentication (ID: admin, Password: 8065 — no password hint)
+    function handleAdminClick() {
+      if (isAdminAuth) openAdminPanel();
+      else {
+        document.getElementById('loginOverlay').classList.add('show');
+        setTimeout(() => document.getElementById('adminIdInput').focus(), 80);
+      }
+    }
+    function closeLoginModal() { document.getElementById('loginOverlay').classList.remove('show'); }
+
+    function loginAdmin(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('adminIdInput').value.trim();
+      const pwVal = document.getElementById('adminPassInput').value;
+      if (idVal === 'admin' && pwVal === '8065') {
+        isAdminAuth = true;
+        sessionStorage.setItem('bm_admin_auth', '1');
+        document.getElementById('adminIdInput').value = '';
+        document.getElementById('adminPassInput').value = '';
+        closeLoginModal();
+        applySiteSettings();
+        openAdminPanel();
+        toast('Signed in to Admin Portal');
+      } else {
+        toast('Invalid Admin ID or Password');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuth = false;
+      sessionStorage.removeItem('bm_admin_auth');
+      closeAdminPanel();
+      applySiteSettings();
+      toast('Logged out');
+    }
+
+    function openAdminPanel() {
+      if (!isAdminAuth) return;
+      document.getElementById('adminOverlay').classList.add('show');
+      renderAdminPanel();
+    }
+    function closeAdminPanel() { document.getElementById('adminOverlay').classList.remove('show'); }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('#adminTabs .admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      renderAdminPanel();
+    }
+
+    function buildCRM() {
+      const map = new Map();
+      ORDERS.forEach(o => {
+        const key = o.phone.replace(/\D/g, '').slice(-10) || o.phone;
+        if (!map.has(key)) {
+          map.set(key, {
+            phone: o.phone,
+            name: o.customerName,
+            address: o.address,
+            orderCount: 0,
+            totalSpent: 0,
+            lastOrder: o.createdAt,
+            orders: []
+          });
+        }
+        const entry = map.get(key);
+        entry.orderCount += 1;
+        if (o.status !== 'Cancelled') entry.totalSpent += Number(o.total || 0);
+        if (o.address && o.address !== 'Dine-In / Pickup') entry.address = o.address;
+        if (new Date(o.createdAt) > new Date(entry.lastOrder)) {
+          entry.lastOrder = o.createdAt;
+          entry.name = o.customerName;
+        }
+        entry.orders.push(o);
+      });
+      return Array.from(map.values()).sort((a, b) => b.totalSpent - a.totalSpent);
+    }
+
+    function renderAdminPanel() {
+      if (!isAdminAuth) return;
+      const crm = buildCRM();
+      document.getElementById('tabOrdersCount').textContent = ORDERS.length;
+      document.getElementById('tabCrmCount').textContent = crm.length;
+      document.getElementById('tabMenuCount').textContent = MENU.length;
+      document.getElementById('tabReviewsCount').textContent = REVIEWS.length;
+      document.getElementById('tabBookingsCount').textContent = BOOKINGS.length;
+
+      const body = document.getElementById('adminBody');
+
+      if (currentAdminTab === 'overview') {
+        const valid = ORDERS.filter(o => o.status !== 'Cancelled');
+        const revenue = valid.reduce((s, o) => s + Number(o.total || 0), 0);
+        const avgRating = REVIEWS.length
+          ? (REVIEWS.reduce((s, r) => s + Number(r.rating || 5), 0) / REVIEWS.length).toFixed(1)
+          : '5.0';
+
+        body.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>Total Revenue</span><strong>${money(revenue)}</strong></div>
+            <div class="kpi-card"><span>Total Orders</span><strong>${ORDERS.length}</strong></div>
+            <div class="kpi-card"><span>CRM Customers</span><strong>${crm.length}</strong></div>
+            <div class="kpi-card"><span>Avg Rating</span><strong>★ ${avgRating}</strong></div>
+          </div>
+          <div class="admin-card">
+            <h4 style="margin:0 0 10px;color:var(--bg-wine);">Quick Admin Controls</h4>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-gold" type="button" onclick="openDishModal()">+ Add Dish</button>
+              <button class="btn btn-wine" type="button" onclick="switchAdminTab('orders')">View Orders & History</button>
+              <button class="btn btn-blue" type="button" onclick="switchAdminTab('crm')">Open Customer CRM</button>
+              <button class="btn btn-green" type="button" onclick="switchAdminTab('settings')">Edit Hours, Links & Coupons</button>
+              <button class="btn btn-silver" type="button" onclick="printCrmAndOrders()">🖨 Print CRM & Orders</button>
+            </div>
+          </div>
+        `;
+      } else if (currentAdminTab === 'orders') {
+        if (!ORDERS.length) {
+          body.innerHTML = '<div class="empty">No orders recorded yet.</div>';
+          return;
+        }
+        body.innerHTML = ORDERS.map(o => `
+          <div class="admin-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+              <div>
+                <strong style="color:var(--bg-wine);font-size:15px;">${safe(o.id)} · ${safe(o.customerName)}</strong>
+                <span style="font-size:12px;color:var(--muted);margin-left:8px;">📞 ${safe(o.phone)} · ${new Date(o.createdAt).toLocaleString('en-IN')}</span>
+              </div>
+              <select class="field" style="width:auto;min-height:36px;padding:6px 10px;font-size:12px;font-weight:800;" onchange="updateOrderStatus('${o.id}', this.value)">
+                ${['New', 'Preparing', 'Out for Delivery', 'Delivered', 'Cancelled'].map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+            <div style="font-size:13px;margin-bottom:8px;"><b>${safe(o.orderType)}</b> (${safe(o.paymentMode)}) — 📍 ${safe(o.address)}</div>
+            <div style="background:#fff8eb;padding:10px;border-radius:10px;font-size:13px;">
+              ${o.items.map(i => `<div>• ${safe(i.name)} × ${i.qty} = ${money(i.price * i.qty)}</div>`).join('')}
+              <div style="margin-top:6px;font-weight:900;color:var(--bg-wine);">Total: ${money(o.total)} ${o.coupon ? `(${safe(o.coupon)})` : ''}</div>
+            </div>
+          </div>
+        `).join('');
+      } else if (currentAdminTab === 'crm') {
+        if (!crm.length) {
+          body.innerHTML = '<div class="empty">No customer CRM records yet.</div>';
+          return;
+        }
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <span style="font-size:13px;font-weight:700;color:var(--bg-wine);">Customer CRM & Order History (${crm.length} Customers)</span>
+            <button class="btn btn-sm btn-blue" type="button" onclick="printCrmAndOrders()">🖨 Print CRM & Orders</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Address</th>
+                  <th>Orders</th>
+                  <th>Total Spend</th>
+                  <th>Order History</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${crm.map((c, idx) => `
+                  <tr>
+                    <td><b>${safe(c.name)}</b></td>
+                    <td>${safe(c.phone)}</td>
+                    <td style="font-size:12px;">${safe(c.address)}</td>
+                    <td><b>${c.orderCount}</b></td>
+                    <td><b style="color:var(--emerald);">${money(c.totalSpent)}</b></td>
+                    <td><button class="btn btn-sm btn-wine" type="button" onclick="viewCustomerHistory(${idx})">History (${c.orderCount})</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (currentAdminTab === 'menu') {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <input class="field" id="adminMenuSearch" placeholder="🔎 Search dish..." style="max-width:320px;" oninput="filterAdminMenuTable()">
+            <button class="btn btn-gold" type="button" onclick="openDishModal()">+ Add New Dish</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Dish</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="adminMenuTbody"></tbody>
+            </table>
+          </div>
+        `;
+        filterAdminMenuTable();
+      } else if (currentAdminTab === 'reviews') {
+        body.innerHTML = REVIEWS.map(r => `
+          <div class="admin-card" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+            <div>
+              <b>${safe(r.name)}</b> <span style="color:var(--orange);">${'★'.repeat(Number(r.rating) || 5)}</span>
+              <span class="badge ${r.status === 'approved' ? 'badge-approved' : 'badge-hidden'}">${safe(r.status)}</span>
+              <div style="font-size:12px;color:var(--muted);margin:4px 0;">Phone: ${safe(r.phone || '-')} · Dish: ${safe(r.dish || '-')}</div>
+              <p style="margin:0;font-size:13px;">"${safe(r.comment)}"</p>
+            </div>
+            <div style="display:flex;gap:6px;">
+              ${r.status !== 'approved'
+                ? `<button class="btn btn-sm btn-green" type="button" onclick="setReviewStatus('${r.id}','approved')">Approve</button>`
+                : `<button class="btn btn-sm btn-silver" type="button" onclick="setReviewStatus('${r.id}','hidden')">Hide</button>`}
+              <button class="btn btn-sm btn-danger" type="button" onclick="deleteReview('${r.id}')">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      } else if (currentAdminTab === 'bookings') {
+        body.innerHTML = BOOKINGS.length ? BOOKINGS.map(b => `
+          <div class="admin-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <b>${safe(b.id)} · ${safe(b.name)} (${safe(b.guests)})</b>
+              <div style="font-size:12px;color:var(--muted);">${safe(b.date)} at ${safe(b.time)} · 📞 ${safe(b.phone)}</div>
+            </div>
+            <select class="field" style="width:auto;min-height:36px;padding:6px 10px;font-size:12px;font-weight:800;" onchange="updateBookingStatus('${b.id}', this.value)">
+              ${['Pending', 'Confirmed', 'Completed', 'Cancelled'].map(st => `<option value="${st}" ${b.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+        `).join('') : '<div class="empty">No table bookings yet.</div>';
+      } else if (currentAdminTab === 'settings') {
+        body.innerHTML = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="admin-card">
+              <h4 style="margin:0 0 12px;color:var(--bg-wine);">Opening Time, Address, Links & Helpline</h4>
+              <form onsubmit="saveAdminSettings(event)" style="display:grid;gap:9px;">
+                <select class="field" id="cfgIsOpen">
+                  <option value="true" ${SETTINGS.isOpen ? 'selected' : ''}>🟢 Restaurant Open</option>
+                  <option value="false" ${!SETTINGS.isOpen ? 'selected' : ''}>🔴 Restaurant Closed</option>
+                </select>
+                <input class="field" id="cfgHours" value="${safe(SETTINGS.hoursLabel)}" placeholder="Opening Hours (e.g. 11:00 AM – 11:00 PM)" required>
+                <input class="field" id="cfgBanner" value="${safe(SETTINGS.bannerText)}" placeholder="Top Banner Text">
+                <input class="field" id="cfgAddress" value="${safe(SETTINGS.address)}" placeholder="Restaurant Address" required>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <input class="field" id="cfgPhoneDisp" value="${safe(SETTINGS.phoneDisplay)}" placeholder="Helpline Display (+91 ...)" required>
+                  <input class="field" id="cfgPhoneRaw" value="${safe(SETTINGS.phoneRaw)}" placeholder="WhatsApp Number (91...)" required>
+                </div>
+                <input class="field" id="cfgEmail" value="${safe(SETTINGS.email)}" placeholder="Contact Email">
+                <input class="field" id="cfgInsta" value="${safe(SETTINGS.instagramUrl)}" placeholder="Instagram URL" required>
+                <input class="field" id="cfgMaps" value="${safe(SETTINGS.googleMapsUrl)}" placeholder="Google Maps & Review URL" required>
+                <button class="btn btn-gold" type="submit">Save All Changes Live →</button>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <h4 style="margin:0 0 12px;color:var(--bg-wine);">Coupons & Discounts</h4>
+              <div style="display:grid;gap:8px;margin-bottom:12px;">
+                ${COUPONS.map(c => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fff8eb;border-radius:10px;font-size:12px;">
+                    <div><b>${safe(c.code)}</b> — ${safe(c.title)} (Min ₹${c.min})</div>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-sm ${c.active !== false ? 'btn-green' : 'btn-silver'}" type="button" onclick="toggleCoupon('${safe(c.code)}')">${c.active !== false ? 'Active' : 'Off'}</button>
+                      <button class="btn btn-sm btn-danger" type="button" onclick="deleteCoupon('${safe(c.code)}')">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <form onsubmit="addCoupon(event)" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #eadbc4;padding-top:12px;">
+                <input class="field" id="cpCode" placeholder="CODE" required>
+                <input class="field" id="cpTitle" placeholder="Offer Title" required>
+                <select class="field" id="cpType">
+                  <option value="percent">Percent (%)</option>
+                  <option value="flat">Flat (₹)</option>
+                </select>
+                <input class="field" id="cpVal" type="number" min="1" placeholder="Discount Value" required>
+                <input class="field" id="cpMin" type="number" min="0" placeholder="Min Order ₹" required>
+                <input class="field" id="cpDesc" placeholder="Description" required>
+                <button class="btn btn-wine full" type="submit">+ Add Coupon</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function filterAdminMenuTable() {
+      const q = (document.getElementById('adminMenuSearch')?.value || '').trim().toLowerCase();
+      const tbody = document.getElementById('adminMenuTbody');
+      if (!tbody) return;
+      const list = MENU.filter(x => !q || (x.name + ' ' + (x.hindi || '') + ' ' + x.category).toLowerCase().includes(q));
+      tbody.innerHTML = list.map(x => {
+        const priceTxt = (x.half && x.full) ? `Half ₹${x.half} / Full ₹${x.full}` : `₹${x.price}`;
+        const activeStock = x.inStock !== false;
+        return `
+          <tr>
+            <td><b>${safe(x.name)}</b><div class="hindi" style="font-size:11px;color:var(--muted);">${safe(x.hindi)}</div></td>
+            <td style="font-size:12px;">${safe(x.category)}</td>
+            <td style="font-weight:800;">${priceTxt}</td>
+            <td><button class="btn btn-sm ${activeStock ? 'btn-green' : 'btn-danger'}" type="button" onclick="toggleDishStock('${x.id}')">${activeStock ? 'In Stock' : 'Out'}</button></td>
+            <td>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm btn-wine" type="button" onclick="openDishModal('${x.id}')">Edit</button>
+                <button class="btn btn-sm btn-danger" type="button" onclick="deleteDish('${x.id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleDishStock(id) {
+      const item = MENU.find(x => String(x.id) === String(id));
+      if (!item) return;
+      item.inStock = item.inStock === false ? true : false;
+      saveState();
+      initCounts();
+      renderMenu();
+      renderAdminPanel();
+      toast('Stock status updated');
+    }
+
+    function openDishModal(id = null) {
+      const sel = document.getElementById('editDishCat');
+      sel.innerHTML = CATS.map(c => `<option value="${c.id}">${safe(c.name)}</option>`).join('');
+      if (id) {
+        const item = MENU.find(x => String(x.id) === String(id));
+        document.getElementById('dishModalTitle').textContent = 'Edit Dish';
+        document.getElementById('editDishId').value = item.id;
+        document.getElementById('editDishName').value = item.name;
+        document.getElementById('editDishHindi').value = item.hindi || '';
+        document.getElementById('editDishCat').value = item.category;
+        document.getElementById('editDishDiet').value = item.diet;
+        document.getElementById('editDishHalf').value = item.half || '';
+        document.getElementById('editDishFull').value = item.full || '';
+        document.getElementById('editDishSingle').value = item.price || '';
+        document.getElementById('editDishTag').value = item.tag || '';
+        document.getElementById('editDishStock').value = item.inStock !== false ? 'true' : 'false';
+      } else {
+        document.getElementById('dishModalTitle').textContent = 'Add New Dish';
+        document.getElementById('editDishId').value = '';
+        document.getElementById('editDishName').value = '';
+        document.getElementById('editDishHindi').value = '';
+        document.getElementById('editDishHalf').value = '';
+        document.getElementById('editDishFull').value = '';
+        document.getElementById('editDishSingle').value = '';
+        document.getElementById('editDishTag').value = '';
+        document.getElementById('editDishStock').value = 'true';
+      }
+      document.getElementById('dishEditOverlay').classList.add('show');
+    }
+    function closeDishModal() { document.getElementById('dishEditOverlay').classList.remove('show'); }
+
+    function saveDishForm(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('editDishId').value;
+      const id = existingId ? Number(existingId) : (MENU.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1);
+      const half = Number(document.getElementById('editDishHalf').value) || null;
+      const full = Number(document.getElementById('editDishFull').value) || null;
+      const price = Number(document.getElementById('editDishSingle').value) || (!half && !full ? 120 : null);
+
+      const obj = {
+        id,
+        name: document.getElementById('editDishName').value.trim(),
+        hindi: document.getElementById('editDishHindi').value.trim(),
+        category: document.getElementById('editDishCat').value,
+        diet: document.getElementById('editDishDiet').value,
+        half,
+        full,
+        price,
+        tag: document.getElementById('editDishTag').value.trim(),
+        inStock: document.getElementById('editDishStock').value === 'true'
+      };
+
+      const idx = MENU.findIndex(x => String(x.id) === String(id));
+      if (idx >= 0) MENU[idx] = obj;
+      else MENU.push(obj);
+
+      saveState();
+      closeDishModal();
+      initCounts();
+      renderCats();
+      renderMenu();
+      renderAdminPanel();
+      toast(existingId ? 'Dish updated!' : 'Dish added!');
+    }
+
+    function deleteDish(id) {
+      MENU = MENU.filter(x => String(x.id) !== String(id));
+      saveState();
+      initCounts();
+      renderCats();
+      renderMenu();
+      renderAdminPanel();
+      toast('Dish deleted');
+    }
+
+    function updateOrderStatus(id, st) {
+      const o = ORDERS.find(x => x.id === id);
+      if (!o) return;
+      o.status = st;
+      saveState();
+      renderAdminPanel();
+      toast(`Order ${id} → ${st}`);
+    }
+
+    function updateBookingStatus(id, st) {
+      const b = BOOKINGS.find(x => x.id === id);
+      if (!b) return;
+      b.status = st;
+      saveState();
+      renderAdminPanel();
+      toast(`Booking ${id} → ${st}`);
+    }
+
+    function viewCustomerHistory(idx) {
+      const c = buildCRM()[idx];
+      if (!c) return;
+      document.getElementById('custHistoryTitle').textContent = c.name;
+      document.getElementById('custHistorySub').textContent = `📞 ${c.phone} · ${c.orderCount} Orders · Total Spent: ${money(c.totalSpent)}`;
+      document.getElementById('custHistoryBody').innerHTML = c.orders.map(o => `
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <b>${safe(o.id)} (${safe(o.status)})</b>
+            <span style="font-size:12px;color:var(--muted);">${new Date(o.createdAt).toLocaleString('en-IN')}</span>
+          </div>
+          <div style="font-size:13px;">${o.items.map(i => `<div>• ${safe(i.name)} × ${i.qty} = ${money(i.price * i.qty)}</div>`).join('')}</div>
+          <div style="margin-top:6px;font-weight:900;color:var(--bg-wine);">Order Total: ${money(o.total)}</div>
+        </div>
+      `).join('');
+      document.getElementById('custHistoryOverlay').classList.add('show');
+    }
+    function closeCustHistory() { document.getElementById('custHistoryOverlay').classList.remove('show'); }
+
+    function setReviewStatus(id, status) {
+      const r = REVIEWS.find(x => x.id === id);
+      if (!r) return;
+      r.status = status;
+      saveState();
+      renderPublicReviews();
+      renderAdminPanel();
+      toast('Review updated');
+    }
+
+    function deleteReview(id) {
+      REVIEWS = REVIEWS.filter(x => x.id !== id);
+      saveState();
+      renderPublicReviews();
+      renderAdminPanel();
+      toast('Review removed');
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      SETTINGS = {
+        ...SETTINGS,
+        isOpen: document.getElementById('cfgIsOpen').value === 'true',
+        hoursLabel: document.getElementById('cfgHours').value.trim(),
+        bannerText: document.getElementById('cfgBanner').value.trim(),
+        address: document.getElementById('cfgAddress').value.trim(),
+        phoneDisplay: document.getElementById('cfgPhoneDisp').value.trim(),
+        phoneRaw: document.getElementById('cfgPhoneRaw').value.trim().replace(/\D/g, ''),
+        email: document.getElementById('cfgEmail').value.trim(),
+        instagramUrl: document.getElementById('cfgInsta').value.trim(),
+        googleMapsUrl: document.getElementById('cfgMaps').value.trim()
+      };
+      saveState();
+      applySiteSettings();
+      toast('All restaurant settings & links updated!');
+    }
+
+    function toggleCoupon(code) {
+      const cp = COUPONS.find(x => x.code === code);
+      if (!cp) return;
+      cp.active = cp.active === false ? true : false;
+      saveState();
+      renderPublicOffers();
+      renderAdminPanel();
+      toast(`Coupon ${code} updated`);
+    }
+
+    function deleteCoupon(code) {
+      COUPONS = COUPONS.filter(x => x.code !== code);
+      saveState();
+      renderPublicOffers();
+      renderAdminPanel();
+      toast(`Coupon ${code} removed`);
+    }
+
+    function addCoupon(e) {
+      e.preventDefault();
+      const code = document.getElementById('cpCode').value.trim().toUpperCase();
+      const obj = {
+        code,
+        title: document.getElementById('cpTitle').value.trim(),
+        subtitle: 'Special Discount',
+        type: document.getElementById('cpType').value,
+        value: Number(document.getElementById('cpVal').value) || 10,
+        min: Number(document.getElementById('cpMin').value) || 0,
+        desc: document.getElementById('cpDesc').value.trim(),
+        active: true
+      };
+      const idx = COUPONS.findIndex(x => x.code === code);
+      if (idx >= 0) COUPONS[idx] = obj;
+      else COUPONS.push(obj);
+      saveState();
+      renderPublicOffers();
+      renderAdminPanel();
+      toast(`Coupon ${code} saved`);
+    }
+
+    // Print CRM & Orders Report
+    function printCrmAndOrders() {
+      const crm = buildCRM();
+      const sheet = document.getElementById('printReportSheet');
+      sheet.innerHTML = `
+        <h2 style="margin:0 0 4px;">Biryani Mahal Deoghar — CRM & Order History Report</h2>
+        <p style="margin:0 0 14px;font-size:12px;">Printed on: ${new Date().toLocaleString('en-IN')} · ${safe(SETTINGS.address)}</p>
+
+        <h3 style="margin:12px 0 6px;">Customer CRM Directory (${crm.length})</h3>
+        <table class="print-table">
+          <thead>
+            <tr><th>#</th><th>Customer Name</th><th>Phone</th><th>Address</th><th>Orders</th><th>Total Spend</th></tr>
+          </thead>
+          <tbody>
+            ${crm.length ? crm.map((c, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td>${safe(c.name)}</td>
+                <td>${safe(c.phone)}</td>
+                <td>${safe(c.address)}</td>
+                <td>${c.orderCount}</td>
+                <td>${money(c.totalSpent)}</td>
+              </tr>
+            `).join('') : '<tr><td colspan="6">No CRM customers recorded yet.</td></tr>'}
+          </tbody>
+        </table>
+
+        <h3 style="margin:12px 0 6px;">Order History (${ORDERS.length})</h3>
+        <table class="print-table">
+          <thead>
+            <tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Type</th><th>Items</th><th>Total</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            ${ORDERS.length ? ORDERS.map(o => `
+              <tr>
+                <td>${safe(o.id)}</td>
+                <td>${new Date(o.createdAt).toLocaleString('en-IN')}</td>
+                <td>${safe(o.customerName)} (${safe(o.phone)})</td>
+                <td>${safe(o.orderType)}</td>
+                <td>${o.items.map(it => `${safe(it.name)} × ${it.qty}`).join(', ')}</td>
+                <td>${money(o.total)}</td>
+                <td>${safe(o.status)}</td>
+              </tr>
+            `).join('') : '<tr><td colspan="7">No orders recorded yet.</td></tr>'}
+          </tbody>
+        </table>
+      `;
+      window.print();
+    }
+
+    // Animations: Cursor Aura, 3D Tilt & Scroll Reveal
+    function initCursorAura() {
+      const aura = document.getElementById('cursorAura');
+      if (!aura) return;
+      document.addEventListener('mousemove', (e) => {
+        aura.classList.add('active');
+        aura.style.left = e.clientX + 'px';
+        aura.style.top = e.clientY + 'px';
+      });
+      document.addEventListener('mouseleave', () => aura.classList.remove('active'));
+    }
+
+    function bindTiltCards() {
+      if (window.matchMedia('(hover: none)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = '1';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('revealed'), Math.min(idx * 45, 240));
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    function initHeroParticleCanvas() {
+      const canvas = document.getElementById('heroSparkCanvas');
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const palette = ['#ffd700', '#ff7a18', '#38bdf8', '#10b981', '#e2e8f0'];
+      let particles = [];
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+
+      function seed() {
+        const count = window.innerWidth < 650 ? 24 : 52;
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.2 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -0.25 - Math.random() * 0.55,
+          alpha: 0.25 + Math.random() * 0.65,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      seed();
+      draw();
+      window.addEventListener('resize', () => { resize(); seed(); });
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const dateInput = document.getElementById('bookDate');
+      if (dateInput) dateInput.min = new Date().toISOString().slice(0, 10);
+
+      loadState();
+      applySiteSettings();
+      initCounts();
+      renderCats();
+      renderMenu();
+      renderPublicOffers();
+      renderPublicReviews();
+      saveCart();
+      initCursorAura();
+      bindTiltCards();
+      initScrollReveal();
+      initHeroParticleCanvas();
+
+      setTimeout(() => {
+        const pre = document.getElementById('royalPreloader');
+        if (pre) pre.classList.add('hidden');
+      }, 650);
+    });
+  </script>
+</body>
+</html>
